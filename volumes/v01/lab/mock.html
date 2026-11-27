@@ -1,15 +1,50 @@
 <!doctype html>
-<html lang="ja"><meta charset="utf-8"><title>架空ERP実習 E2E-001</title>
-<style>body{font:16px system-ui;max-width:760px;margin:32px auto;padding:0 16px} label{display:block;margin:12px 0}input,select,button{font:inherit}pre{background:#eee;padding:16px;overflow:auto}button{padding:8px}</style>
-<h1>架空ERP実習 E2E-001</h1><p>SAPではない教育用モック。実データ・資格情報は禁止。単一ブラウザセッション専用。</p>
-<form id="operation"><label>操作ID <input id="opId" required value="CFG-001"></label>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>架空ERP実習 E2E-001</title>
+<style>
+:root{color-scheme:light;--navy:#173a56;--blue:#23618c;--ink:#182d3c;--muted:#526779;--line:#d8e2eb;--paper:#f1f5f8;--teal:#12665b;--amber:#86520e;--radius:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:#165c83;text-underline-offset:3px}header{background:var(--navy);color:white}.bar{max-width:1100px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:750;letter-spacing:.04em}.brand small{display:block;color:#c4d9e9;font-size:11px;letter-spacing:.12em}.tag{font-size:12px;border:1px solid #9db8cc;border-radius:4px;padding:3px 9px;color:#e4eff7}.wrap{max-width:1100px;margin:auto;padding:24px 24px 44px}.intro{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.11em;color:var(--blue);margin:0}h1{font-size:clamp(23px,4vw,33px);line-height:1.3;margin:4px 0 8px}h2{font-size:17px;margin:0}h3{font-size:14px;margin:0}.sub{margin:0;color:var(--muted)}.notice{margin:18px 0;padding:10px 14px;border:1px solid #e4d1a8;border-left:4px solid #ad791f;border-radius:7px;background:#fffaf0;color:#694710;font-size:13px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.metric,.panel{background:white;border:1px solid var(--line);border-radius:var(--radius)}.metric{padding:13px 15px;min-width:0}.metric span{display:block;font-size:12px;font-weight:650;color:var(--muted)}.metric strong{display:block;font-size:clamp(19px,3vw,28px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.35;margin-top:3px}.metric strong small{font-size:12px}.metric .smallval{font-size:19px}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}.panel{overflow:hidden}.panel-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.panel-head p{margin:2px 0 0;font-size:12px;color:var(--muted)}.panel-body{padding:18px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:650;font-size:13px;min-width:0}label.full{grid-column:1/-1}input:not([type=checkbox]),select{width:100%;display:block;margin-top:5px;padding:10px 11px;border:1px solid #9eafbd;border-radius:7px;background:white;color:var(--ink);font:inherit;font-size:16px;min-height:44px}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c58b30;outline-offset:3px}.approval{display:flex;align-items:flex-start;gap:10px;padding:12px;margin:17px 0;background:#f4f7fa;border:1px solid var(--line);border-radius:8px;font-weight:500;cursor:pointer}.approval input{width:20px;height:20px;flex:none;margin:2px 0;accent-color:var(--blue)}.approval small{display:block;color:var(--muted);font-size:12px}button{font:inherit;font-weight:750;background:var(--blue);color:white;border:0;border-radius:7px;padding:12px 18px;min-height:46px;width:100%;cursor:pointer}button:hover{background:var(--navy)}#result{min-height:44px;margin:14px 0 0;padding:10px 12px;background:#eef3f7;border-radius:7px;font:12px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}#result:empty:before{content:"操作結果がここに表示されます";font:13px system-ui;color:var(--muted)}#result[data-status=ok]{background:#e7f4ee;color:#125b45}#result[data-status=error]{background:#fff0ee;color:#8b2c25}.readback{margin:0;background:#172e42;color:#e2edf5;border-radius:8px;padding:14px;overflow:auto;max-height:350px;font:12px/1.6 ui-monospace,monospace;tab-size:2}.hint{font-size:12px;color:var(--muted);margin:8px 0 12px}.steps{margin-top:16px}.steps .panel-body{padding:12px 18px 18px}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;white-space:nowrap}th{color:var(--muted);font-size:12px;background:#f4f7fa}td,th{padding:9px 8px;border-bottom:1px solid var(--line)}td:last-child{font-variant-numeric:tabular-nums}.target{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 12px;margin-top:12px;background:#eaf3f1;border-radius:7px;color:var(--teal);font-size:13px}.target b{font-weight:750}footer{font-size:12px;color:var(--muted);margin-top:20px}.status-label{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--teal)}
+@media(max-width:680px){.bar{padding:12px 16px}.wrap{padding:18px 14px 32px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:11px 12px}.layout{grid-template-columns:minmax(0,1fr);gap:12px}.panel-head{padding:12px 14px}.panel-body{padding:14px}.fields{gap:12px}.steps .panel-body{padding:10px 12px 14px}}@media(max-width:340px){.fields{grid-template-columns:1fr}.metric strong{font-size:19px}}
+
+/* Shared desktop-first workspace shell; reuse tokens and section links in later labs. */
+.bar{max-width:1600px}.wrap{max-width:1600px;padding:24px 28px 36px;min-width:0}.workspace{max-width:1600px;margin:auto;display:grid;grid-template-columns:224px minmax(0,1fr);align-items:start}.rail{position:sticky;top:0;min-height:calc(100vh - 67px);background:#fff;border-right:1px solid var(--line);padding:24px 14px}.rail-title{font-size:11px;letter-spacing:.1em;color:var(--muted);padding:0 12px;margin:0 0 12px}.rail a{display:block;text-decoration:none;color:var(--ink);font-size:14px;padding:10px 12px;border-radius:7px;margin:3px 0;border-left:3px solid transparent}.rail a:hover,.rail a:focus-visible{background:#e7eff6;border-left-color:var(--blue)}.rail .rail-note{margin:24px 10px 0;border-top:1px solid var(--line);padding-top:15px;color:var(--muted);font-size:12px}.layout{grid-template-columns:minmax(320px,1.1fr) minmax(300px,1fr)}.layout .steps{grid-column:1/-1;margin-top:0}.panel{scroll-margin-top:16px}.intro,.metrics{scroll-margin-top:12px}.metric strong{font-size:27px}.fields input,.fields select{min-height:40px}.panel-body{padding:20px}.readback{min-height:195px;max-height:390px}.steps .panel-body{padding:12px 20px 18px}.rail a:focus-visible{outline-offset:1px}.layout .panel-head{min-height:65px}
+@media(min-width:1350px){.layout{grid-template-columns:minmax(360px,1.15fr) minmax(340px,1fr)}.wrap{padding:26px 32px 40px}}
+@media(max-width:1120px){.workspace{grid-template-columns:185px minmax(0,1fr)}.wrap{padding:20px 18px}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.panel-head{flex-wrap:wrap}.status-label{font-size:10px}}
+@media(max-width:860px){.workspace{display:block}.rail{position:static;min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:4px;overflow-x:auto}.rail-title,.rail-note{display:none}.rail a{white-space:nowrap;font-size:12px;padding:7px 9px}.layout{grid-template-columns:minmax(0,1fr)}.layout .steps{grid-column:auto}.wrap{padding:18px 14px 32px}.metric strong{font-size:22px}}
+
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><small>SAP CLOUD × AI · PRACTICE LAB</small>ERP 実務ラボ</div><span class="tag">VOL. 01 / E2E-001</span></div></header>
+<div class="workspace"><nav class="rail" aria-label="実習ナビゲーション"><p class="rail-title">WORKSPACE / V01</p><a href="#overview">業務ダッシュボード</a><a href="#operation-title">設定・入庫・出庫</a><a href="#readback-title">読戻し・検収</a><a href="#steps-title">基本シナリオ</a><a href="https://github.com/YutoriKomeiji/sap-public-cloud-ai-lab/tree/main/volumes/v01">付属教材</a><p class="rail-note">E2E-001<br>架空企業・合成データ専用<br>実SAPへ接続しません。</p></nav><main class="wrap">
+<div class="intro" id="overview"><div><p class="eyebrow">業務演習 / 在庫と販売</p><h1>架空ERP実習 E2E-001</h1><p class="sub">設定・入庫・出庫を進め、結果を独立した期待値と照合する。</p></div><a href="https://yutorikomeiji.github.io/sap-public-cloud-ai-lab/">実務ラボへ戻る</a></div>
+<p class="notice"><strong>教育用モック</strong> — SAP製品ではありません。実データ・資格情報は禁止。単一ブラウザセッション専用。</p>
+<section class="metrics" aria-label="現在の読戻し概要">
+<div class="metric"><span>リビジョン</span><strong id="view-revision">—</strong></div>
+<div class="metric"><span>在庫数量</span><strong id="view-stock">—</strong></div>
+<div class="metric"><span>販売予定額（円）</span><strong id="view-sales">—</strong></div>
+<div class="metric"><span>設定状態</span><strong class="smallval" id="view-configured">—</strong></div>
+</section>
+<div class="layout">
+<section class="panel" aria-labelledby="operation-title"><div class="panel-head"><div><h2 id="operation-title">操作入力</h2><p>対象・前状態・操作内容を確認</p></div><span class="status-label">01 / EXECUTE</span></div><div class="panel-body">
+<form id="operation"><div class="fields">
+<label class="full">操作ID <input id="opId" required value="CFG-001" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
 <label>操作 <select id="kind"><option value="configure">設定</option><option value="receipt">入庫</option><option value="issue">出庫</option></select></label>
 <label>期待リビジョン <input id="rev" type="number" min="0" required value="0"></label>
 <label>数量 <input id="qty" type="number" min="0" required value="0"></label>
 <label>単価（円） <input id="price" type="number" min="0" required value="0"></label>
-<label><input id="approval" type="checkbox"> この教育用モック操作を承認する（実機権限ではない）</label>
+</div><label class="approval"><input id="approval" type="checkbox"><span>この教育用モック操作を承認する（実機権限ではない）<small>操作ごとに人間が内容を確認してください。</small></span></label>
 <button id="apply" type="submit">適用</button></form>
-<p id="result" role="status"></p><h2>読戻し状態</h2><pre id="state"></pre>
+<p id="result" role="status"></p>
+</div></section>
+<section class="panel" aria-labelledby="readback-title"><div class="panel-head"><div><h2 id="readback-title">読戻し状態</h2><p>実行後の状態をJSONで照合</p></div><span class="status-label">02 / VERIFY</span></div><div class="panel-body"><p class="hint">成功表示だけで合格にせず、revision・stock・sales・appliedを確認してください。</p><pre class="readback" id="state"></pre></div></section>
+
+<section class="panel steps" aria-labelledby="steps-title"><div class="panel-head"><div><h2 id="steps-title">基本シナリオ</h2><p>初期状態（revision 0）から順に入力する例</p></div></div><div class="panel-body"><div class="table-scroll"><table><thead><tr><th>操作ID</th><th>操作</th><th>期待rev</th><th>数量</th><th>単価</th></tr></thead><tbody><tr><td>CFG-001</td><td>設定</td><td>0</td><td>0</td><td>0</td></tr><tr><td>GR-001</td><td>入庫</td><td>1</td><td>10</td><td>0</td></tr><tr><td>GI-001</td><td>出庫</td><td>2</td><td>3</td><td>150</td></tr></tbody></table></div><div class="target"><b>最終期待値</b><span>revision 3</span><span>在庫 7</span><span>販売予定額 450円</span></div><p class="hint">販売予定額は教材上の合成計算値であり、実際の会計・売上計上ではありません。入庫の単価0は数量モデルの入力です。</p></div></section></div>
+<footer>独立した非公式教材 · SAPの標準画面や実機権限を再現するものではありません。</footer>
+</main></div>
 <script>
 function initial(){return {revision:0,configured:false,stock:0,sales:0,applied:{}}}
 function transition(s,a){
@@ -35,4 +70,23 @@ $("operation").addEventListener("submit",event=>{event.preventDefault();try{
  const a={id:$("opId").value,kind:$("kind").value,revision:Number($("rev").value),qty:Number($("qty").value),price:Number($("price").value),approved:$("approval").checked};
  const next=transition(state,a);sessionStorage.setItem(storageKey,JSON.stringify(next));state=JSON.parse(sessionStorage.getItem(storageKey));$("result").textContent="APPLIED_OR_REPLAY_VERIFIED";render()
 }catch(error){$("result").textContent="REJECTED: "+error.message}finally{$("approval").checked=false}});
-</script></html>
+</script>
+<script>
+// Presentation only: derive visible summaries from the unchanged readback, never write operational state.
+(function(){
+ const $view=id=>document.getElementById(id);
+ function refreshSummary(){
+  const s=JSON.parse($view("state").textContent);
+  $view("view-revision").textContent=String(s.revision);
+  $view("view-stock").textContent=String(s.stock);
+  $view("view-sales").textContent=String(s.sales);
+  $view("view-configured").textContent=s.configured?"設定済":"未設定";
+ }
+ function refreshResult(){const e=$view("result");e.dataset.status=e.textContent.startsWith("REJECTED:")?"error":e.textContent?"ok":"";}
+ refreshSummary();refreshResult();
+ new MutationObserver(refreshSummary).observe($view("state"),{childList:true,characterData:true,subtree:true});
+ new MutationObserver(refreshResult).observe($view("result"),{childList:true,characterData:true,subtree:true});
+})();
+</script>
+</body>
+</html>

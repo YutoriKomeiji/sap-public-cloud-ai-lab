@@ -260,7 +260,7 @@
     "fixtures": [
       {
         "path": "volumes/v01/lab/mock.html",
-        "blob": "25143525631d7e4f7f1190caf3609ff7cc12ea75"
+        "blob": "4445f8a405def9a5099fd86a6485c90630dcef8c"
       }
     ],
     "prior_record": "オフライン遷移8件、WORK HTTP配信確認の既存証拠",
