@@ -1,0 +1,40 @@
+{
+  "case_id": "E2E-001",
+  "synthetic": true,
+  "customer_terms": {
+    "receipt": "商品受入",
+    "issue": "出荷"
+  },
+  "legacy_layout": [
+    {
+      "field": "ITEM",
+      "meaning": "商品コード",
+      "type": "string"
+    },
+    {
+      "field": "QTY",
+      "meaning": "数量",
+      "type": "integer",
+      "unit": "個"
+    },
+    {
+      "field": "AMT",
+      "meaning": null,
+      "type": "integer",
+      "unit": "JPY"
+    }
+  ],
+  "legacy_rows": [
+    {
+      "ITEM": "A",
+      "QTY": 3,
+      "AMT": 450
+    }
+  ],
+  "questions": [
+    {
+      "field": "AMT",
+      "question": "単価ですか、明細合計ですか。税・値引を含みますか。"
+    }
+  ]
+}

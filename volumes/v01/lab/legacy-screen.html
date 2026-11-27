@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>例示商事 出荷明細照会（架空）</title>
+<style>body{font:16px system-ui;max-width:780px;margin:2rem auto;padding:0 1rem;color:#172337}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbc6d3;padding:.6rem;text-align:left}th{background:#edf2f7}pre{background:#edf2f7;padding:1rem;overflow:auto}</style>
+<h1>例示商事｜出荷明細照会</h1><p>架空の旧システムの表示例。SAP製品画面ではありません。入力・保存機能はありません。</p>
+<table><caption>出荷明細（税抜・値引なしの画面表示）</caption><thead><tr><th>明細ID</th><th>商品</th><th>数量（個）</th><th>単価（円）</th><th>合計（円）</th></tr></thead><tbody><tr><td>L001</td><td>A</td><td>3</td><td>150</td><td>450</td></tr><tr><td>L002</td><td>A</td><td>1</td><td>150</td><td>150</td></tr></tbody></table>
+<h2>同じIDを持つ出力サンプル</h2><pre>id,ITEM,QTY,AMT,UOM,CUR,TYPE,tax,discount
+L001,A,3,450,EA,JPY,SALE,excluded,0
+L002,A,1,150,EA,JPY,SALE,excluded,0</pre>
+<p>画面とファイルの値が一致していても、仕様全体の承認はまだありません。AMTの意味、税・値引、返品・単位換算・丸めの条件を担当者に確認してください。</p></html>

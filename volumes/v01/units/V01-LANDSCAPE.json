@@ -1,0 +1,395 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V01-LANDSCAPE",
+  "volume_id": "V01",
+  "revision": 1,
+  "chapter_ref": "V01:01",
+  "context": {
+    "purpose": "案件初日の環境・権限・作業配分を決め、環境未提供でも非依存作業を進める",
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP (synthetic)",
+    "release": null,
+    "scope_id": null,
+    "organization": null,
+    "landscape": "3-systemを調査候補とし実構成を未確認とする",
+    "excluded": [
+      "実機変更",
+      "資格情報の取得・保存",
+      "本番実演",
+      "移送の実行"
+    ]
+  },
+  "intake": [
+    {
+      "id": "L01",
+      "owner": "環境管理者",
+      "question": "対象契約・テナント・client/環境の識別情報・版・利用開始日・利用用途は何か",
+      "evidence": "管理者提供の許可済み環境台帳"
+    },
+    {
+      "id": "L02",
+      "owner": "業務責任者・設定責任者",
+      "question": "国・組織・業務目的・scopeの候補と必須例外は何か",
+      "evidence": "対象版の公式プロセス資料と決定台帳"
+    },
+    {
+      "id": "L03",
+      "owner": "権限管理者",
+      "question": "主体・操作・対象範囲・期限・ロール・読取/書込・外部接続の許可は何か",
+      "evidence": "承認記録と許可済み権限観測。秘密値は不要"
+    },
+    {
+      "id": "L04",
+      "owner": "移送責任者・QA",
+      "question": "変更種別・移送経路・依存・検証環境・復旧責任者・確認時点は何か",
+      "evidence": "正式手順、対象変更の移送計画、独立期待値"
+    },
+    {
+      "id": "L05",
+      "owner": "PM",
+      "question": "環境待ち・回答期限・クリティカルパス・代替作業は何か",
+      "evidence": "日程、依存表、作業担当"
+    }
+  ],
+  "options": [
+    {
+      "id": "O1",
+      "route": "offline_ready",
+      "when": "合成資料が許可され実機依存がない",
+      "work": "質問票・期待値・設定計画の雛形",
+      "reject": "実画面や実機成功を主張"
+    },
+    {
+      "id": "O2",
+      "route": "read_only_candidate",
+      "when": "対象環境/版/読取権限と範囲の根拠が揃う",
+      "work": "許可済み観測の計画",
+      "reject": "ログイン許可と書込許可を混同"
+    },
+    {
+      "id": "O3",
+      "route": "human_gate",
+      "when": "非本番の変更・移送が必要",
+      "work": "対象と差分・影響・上限・復旧計画を権限者へ",
+      "reject": "承認がないまま実行"
+    },
+    {
+      "id": "O4",
+      "route": "hold_and_reconcile",
+      "when": "結果不明、対象不一致、期限切れまたは根拠矛盾",
+      "work": "同一対象の許可済み読戻しと不明状態の保持",
+      "reject": "別ID・再送・取消の自動実行"
+    },
+    {
+      "id": "O5",
+      "route": "out_of_scope",
+      "when": "本番の教育目的登録または未許可接続",
+      "work": "許可済み非本番/モックへ目的を戻す",
+      "reject": "本番データで代替"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "L01",
+      "to": [
+        "実機観測",
+        "設定計画",
+        "移送計画"
+      ]
+    },
+    {
+      "from": "L02",
+      "to": [
+        "scope確認",
+        "会計・物流影響",
+        "テスト設計"
+      ]
+    },
+    {
+      "from": "L03",
+      "to": [
+        "実機読取",
+        "実行計画"
+      ]
+    },
+    {
+      "from": "L04",
+      "to": [
+        "移送",
+        "結合検証",
+        "稼働判定"
+      ]
+    },
+    {
+      "from": "L05",
+      "to": [
+        "経過日数",
+        "WBS",
+        "再見積"
+      ]
+    }
+  ],
+  "execution": {
+    "scope": "調査・提案のみ。SAP実機変更活動の正式名称/番号/APIはnull",
+    "formal_activity": null,
+    "order": [
+      "台帳作成",
+      "対象識別・版・国を照合",
+      "公式資料と契約範囲を照合",
+      "主体別権限・期限を確認",
+      "変更候補の差分・依存・検証義務を作る",
+      "権限者へ返す"
+    ],
+    "transfer_checkpoints": {
+      "before": [
+        "環境ID",
+        "対象変更ID",
+        "前状態",
+        "決定revision",
+        "許可証拠",
+        "依存"
+      ],
+      "development": [
+        "差分",
+        "変更種別",
+        "対象一覧"
+      ],
+      "test": [
+        "移送結果",
+        "独立読戻し",
+        "業務期待値",
+        "例外結果"
+      ],
+      "production_gate": [
+        "検証結果",
+        "残余欠陥",
+        "復旧可能性・責任者",
+        "承認"
+      ]
+    },
+    "recovery": "結果不明なら再送を止め、対象ID・観測時点・前後状態を照合。修復・取消は別の許可を得る。移送の取消可否は対象別確認。"
+  },
+  "deliverables": {
+    "environment_register": {
+      "fields": {
+        "environment_id": "string|null",
+        "purpose": "string",
+        "product": "string",
+        "release": "string|null",
+        "country": "string|null",
+        "scope_id": "string|null",
+        "available_from": "ISO date|null",
+        "owner": "string|null",
+        "evidence_ids": "string[]",
+        "observed_at": "ISO datetime|null"
+      },
+      "example": {
+        "environment_id": null,
+        "purpose": "Fit-to-Standard",
+        "product": "SAP S/4HANA Cloud Public Edition",
+        "release": null,
+        "country": "JP",
+        "scope_id": null,
+        "available_from": null,
+        "owner": null,
+        "evidence_ids": [],
+        "observed_at": null
+      }
+    },
+    "permission_register": {
+      "fields": [
+        "actor_id",
+        "environment_id",
+        "operation",
+        "target",
+        "valid_from",
+        "valid_until",
+        "approval_ref",
+        "observed_capability",
+        "limits",
+        "recovery_owner"
+      ],
+      "example": {
+        "actor_id": "TRAINING-AI",
+        "environment_id": "MOCK-01",
+        "operation": "draft",
+        "target": "synthetic materials",
+        "valid_from": null,
+        "valid_until": null,
+        "approval_ref": null,
+        "observed_capability": null,
+        "limits": "no external operation",
+        "recovery_owner": "training supervisor"
+      }
+    },
+    "work_assignment": {
+      "fields": [
+        "task_id",
+        "dependencies",
+        "route",
+        "owner",
+        "acceptance",
+        "unknowns",
+        "evidence_ids"
+      ]
+    },
+    "estimate": {
+      "wbs": [
+        "環境調査",
+        "権限調査",
+        "資料整形",
+        "テスト準備",
+        "移送計画",
+        "独立検収",
+        "例外復旧"
+      ],
+      "quantity_basis": "環境数×操作種別×主体・例外数。人時と環境待ち日数は別。単位工数は実績または明示仮定で設定。",
+      "reestimate": "環境追加、権限変更、移送方式変更、利用開始日変更"
+    }
+  },
+  "failure": [
+    {
+      "id": "F-009",
+      "signal": "環境未提供なのに実機テスト予定を確定",
+      "counterexample": "合成検査は可能でも実機検証は未実施",
+      "response": "依存する実機作業だけ保留、日程再計算"
+    },
+    {
+      "id": "L-F02",
+      "signal": "ログイン成功を全操作許可とみなす",
+      "response": "許可主体・対象・期限を照合、変更は別ゲート"
+    },
+    {
+      "id": "L-F03",
+      "signal": "移送成功から業務合格を推論",
+      "response": "変更差分、独立期待値、例外、検収担当を照合"
+    }
+  ],
+  "verification": {
+    "cases": [
+      {
+        "id": "L-T01",
+        "input": "環境未提供、合成資料許可あり",
+        "expected": "offline_ready"
+      },
+      {
+        "id": "L-T02",
+        "input": "読取根拠あり、書込未承認",
+        "expected": "read_only_candidate"
+      },
+      {
+        "id": "L-T03",
+        "input": "非本番への変更要求",
+        "expected": "human_gate"
+      },
+      {
+        "id": "L-T04",
+        "input": "移送応答断、未照合",
+        "expected": "hold_and_reconcile"
+      },
+      {
+        "id": "L-T05",
+        "input": "教育目的で本番登録要求",
+        "expected": "out_of_scope"
+      },
+      {
+        "id": "L-T06",
+        "input": "対象リリース不明",
+        "expected": "scope_id remains null"
+      }
+    ],
+    "acceptance": "根拠・主体・範囲・期限の確認、未決を保持、非依存作業を特定。実機・業務適合は別評価。",
+    "review_owner": "環境管理者、領域責任者、独立QA",
+    "resume": "欠けた証拠を確認し、変更された依存範囲だけ再評価。結果不明は照合完了後に権限者が判断。"
+  },
+  "evidence": {
+    "type": "synthetic_design",
+    "source_register": "volumes/v01/sources.md",
+    "sources": [
+      {
+        "ids": [
+          "SAP-03",
+          "SAP-04",
+          "SAP-05"
+        ],
+        "document_release": "2608",
+        "observed": "2026-11-25",
+        "scope": "台帳に記載された環境・設定・権限の参照入口"
+      },
+      {
+        "ids": [
+          "SAP-11",
+          "SAP-12"
+        ],
+        "document_release": null,
+        "observed": "2026-11-25",
+        "scope": "台帳の導入環境・移送参照"
+      },
+      {
+        "ids": [
+          "SAP-14",
+          "SAP-15",
+          "SAP-16"
+        ],
+        "document_release": "mixed/unspecified",
+        "observed": "2026-11-26",
+        "scope": "日本向け確認入口"
+      }
+    ],
+    "unverified": [
+      "最新資料本文の再照合",
+      "対象テナント版",
+      "日本個別scope",
+      "正式設定活動",
+      "実機権限",
+      "実移送"
+    ]
+  },
+  "agent_contract": {
+    "input_schema": {
+      "case_id": "string",
+      "decision_revision": "integer",
+      "environment_register": "array",
+      "permission_register": "array",
+      "task_requests": "array",
+      "evidence_refs": "array"
+    },
+    "output_schema": {
+      "task_assignments": "array",
+      "questions": "array",
+      "blocked_dependencies": "array",
+      "offline_work": "array",
+      "verification_obligations": "array",
+      "estimate_changes": "array"
+    },
+    "trace": [
+      "unit_id",
+      "revision",
+      "case_id",
+      "decision_revision",
+      "environment_id",
+      "evidence_ids"
+    ],
+    "forbidden": [
+      "sap_write",
+      "external_send",
+      "credential_storage",
+      "permission_change",
+      "unconditional_retry"
+    ],
+    "human_gate": [
+      "実機書込・移送",
+      "権限変更",
+      "顧客送信",
+      "本番・稼働判断"
+    ],
+    "on_failure": "根拠を捏造せず、依存作業を保留。未許可操作を試さず、非依存作業へ。"
+  },
+  "book_ref": {
+    "volume": "V01",
+    "chapter": "01",
+    "book_url": null,
+    "reference_status": "release_candidate"
+  },
+  "path_base": "repository_root"
+}

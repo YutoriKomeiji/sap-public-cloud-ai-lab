@@ -1,0 +1,280 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V01-BUSINESS",
+  "volume_id": "V01",
+  "revision": 1,
+  "chapter_ref": "V01:00",
+  "context": {
+    "purpose": "案件初日に業務の終点と検証可能な期待値を作る",
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "case_ref": "cases/e2e-001/unit.json",
+    "country": "JP",
+    "release": null,
+    "scope_id": null,
+    "organization": "架空の例示商事",
+    "excluded": [
+      "SAP実行",
+      "会計仕訳確定",
+      "税・評価・返品の確定"
+    ]
+  },
+  "intake": [
+    {
+      "id": "B01",
+      "owner": "購買・受入担当",
+      "question": "発注、入庫、受入検査、所有権移転をどの事象と資料で確認するか",
+      "evidence": "代表取引と例外"
+    },
+    {
+      "id": "B02",
+      "owner": "在庫・営業担当",
+      "question": "数量単位、出庫、引渡し、過剰出庫、取消の条件は何か",
+      "evidence": "在庫・出荷記録"
+    },
+    {
+      "id": "B03",
+      "owner": "経理責任者",
+      "question": "請求時点・税・評価・勘定・返品・値引の条件は何か",
+      "evidence": "業務規程、承認された取引・仕訳例"
+    },
+    {
+      "id": "B04",
+      "owner": "設定責任者",
+      "question": "対象版・国・scope・組織・権限の正式根拠は何か",
+      "evidence": "公式資料と許可済みテナント情報"
+    }
+  ],
+  "options": [
+    {
+      "route": "quantity_model",
+      "when": "数量条件だけ確認済み",
+      "work": "合成入出庫・在庫検証",
+      "exclude": "実機と会計"
+    },
+    {
+      "route": "sales_amount_model",
+      "when": "教材内の単価・数量・除外条件が確認済み",
+      "work": "販売予定額を独立計算",
+      "exclude": "実際の請求・売上計上"
+    },
+    {
+      "route": "fit_candidate",
+      "when": "標準と目的の対応が根拠付きで調査可能",
+      "work": "V01-DECISIONへ判断候補を渡す",
+      "exclude": "設定確定"
+    },
+    {
+      "route": "hold",
+      "when": "会計・税・返品などの判断者または根拠なし",
+      "work": "質問・独立作業・影響表",
+      "exclude": "推測で補完"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "B01",
+      "to": [
+        "入庫期待値",
+        "在庫評価調査"
+      ]
+    },
+    {
+      "from": "B02",
+      "to": [
+        "出庫期待値",
+        "在庫数量",
+        "例外試験"
+      ]
+    },
+    {
+      "from": "B03",
+      "to": [
+        "請求",
+        "会計",
+        "税",
+        "返品",
+        "関連テスト"
+      ]
+    },
+    {
+      "from": "B04",
+      "to": [
+        "正式設定計画",
+        "実機検証"
+      ]
+    }
+  ],
+  "execution": {
+    "formal_activity": null,
+    "sequence": [
+      "案件資料と許可範囲を確認",
+      "業務イベントと責任者を対応",
+      "決定・仮定・未決を分離",
+      "E2E-001の合成データと独立期待値を照合",
+      "正常/例外の検査",
+      "未決を領域責任者へ返す"
+    ],
+    "case_owner": "cases/e2e-001/unit.json（数量・金額の固定教材値はここから参照する）",
+    "allowed": "offline_only",
+    "recovery": "期待値不一致なら元取引・数量・単価・対象版を照合して原因を切り分け、合格値を実測値へ合わせて書換えない。"
+  },
+  "deliverables": {
+    "question_sheet": {
+      "fields": [
+        "question_id",
+        "owner",
+        "question",
+        "evidence",
+        "answer",
+        "impact",
+        "due",
+        "status"
+      ]
+    },
+    "process_map": {
+      "fields": [
+        "event_id",
+        "predecessors",
+        "business_owner",
+        "input_ref",
+        "expected_effect",
+        "exceptions",
+        "unresolved_ids"
+      ]
+    },
+    "case_output": {
+      "fields": [
+        "case_id",
+        "fixture_ref",
+        "expected_ref",
+        "verification_scope",
+        "accounting_status",
+        "unresolved_ids"
+      ]
+    },
+    "estimate": {
+      "wbs": [
+        "要件・scope",
+        "組織と会計",
+        "データと移行",
+        "テスト",
+        "例外と復旧",
+        "AI準備・検査",
+        "教育と切替"
+      ],
+      "quantity_basis": "業務イベント、例外、組織、テスト、未決の数と難易度",
+      "status": "not_measured",
+      "reestimate": "会計・返品・税・scope確定時に影響範囲再評価"
+    }
+  },
+  "failure": [
+    {
+      "id": "B-F01",
+      "signal": "出庫モデルの売上予定額を会計売上と呼ぶ",
+      "response": "請求・売上・原価の効果を未確定へ戻す"
+    },
+    {
+      "id": "B-F02",
+      "signal": "数量合格を全業務の合格に拡張",
+      "response": "検証範囲を数量・販売予定額に限定"
+    },
+    {
+      "id": "B-F03",
+      "signal": "教材の入庫単価とモック入力0を同一の価格条件と解釈",
+      "response": "E2E-001の価格仮定とモックの数量専用入力を区別"
+    },
+    {
+      "id": "B-F04",
+      "signal": "未決会計があるため全作業停止",
+      "response": "非依存の合成数量検査を継続"
+    }
+  ],
+  "verification": {
+    "fixture_ref": "cases/e2e-001/unit.json#/fixture",
+    "expected_ref": "cases/e2e-001/unit.json#/expected",
+    "validator_ref": "cases/e2e-001/validate.mjs",
+    "rules": [
+      "入庫後=期首+入庫合計",
+      "出庫後=入庫後-出庫合計",
+      "販売予定額=出庫数量×教材上の単価",
+      "会計仕訳・正式設定・scopeは未確認ならnull",
+      "同一明細ID重複と負在庫は拒否"
+    ],
+    "negative": [
+      "数量不一致",
+      "売上モデル不一致",
+      "未承認実機書込",
+      "架空scope"
+    ],
+    "review_owner": "業務責任者・経理責任者・QA",
+    "resume": "未決の根拠を権限者が確認した時点で依存成果物のみ再検収"
+  },
+  "evidence": {
+    "type": "synthetic_design",
+    "fixtures": [
+      {
+        "path": "cases/e2e-001/unit.json",
+        "blob": "15c58916e1af913b6774a484dad26ed41b1798f9"
+      }
+    ],
+    "source_refs": [
+      "SAP-02",
+      "SAP-03",
+      "SAP-04",
+      "SAP-06"
+    ],
+    "source_register": "volumes/v01/sources.md",
+    "prior_observed": "2026-11-25 公式資料台帳の記録を継承",
+    "unverified": [
+      "対象テナント版",
+      "個別scope",
+      "実SAP会計",
+      "保存Node CLIの今回再実行",
+      "実AI評価"
+    ]
+  },
+  "agent_contract": {
+    "input_schema": {
+      "case_id": "string",
+      "approved_material": "array",
+      "decision_refs": "array",
+      "fixture_ref": "string",
+      "permissions": "object"
+    },
+    "output_schema": {
+      "questions": "array",
+      "process_map": "array",
+      "decision_candidates": "array",
+      "test_plan": "array",
+      "unresolved": "array",
+      "estimate_impact": "array"
+    },
+    "trace": [
+      "case_id",
+      "decision_id",
+      "evidence_id",
+      "fixture_ref"
+    ],
+    "forbidden": [
+      "sap_write",
+      "external_send",
+      "invent_scope",
+      "invent_accounting",
+      "unconditional_retry"
+    ],
+    "human_gate": [
+      "業務決定",
+      "会計・税の判断",
+      "SAP実機変更",
+      "顧客送信"
+    ],
+    "on_failure": "欠落根拠と影響範囲を返し、非依存の作業を続ける"
+  },
+  "book_ref": {
+    "volume": "V01",
+    "chapter": "00",
+    "book_url": null,
+    "reference_status": "release_candidate"
+  },
+  "path_base": "repository_root"
+}

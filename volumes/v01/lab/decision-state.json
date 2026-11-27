@@ -1,0 +1,55 @@
+{
+  "case_id": "E2E-001",
+  "environment": "synthetic_only",
+  "decision": {
+    "id": "D-003",
+    "revision": 1,
+    "status": "approved_for_mock",
+    "owner": "fictional-business-owner",
+    "receipt_qty": 10,
+    "sales_qty": 3,
+    "sales_price_jpy": 150
+  },
+  "unresolved": [
+    "D-002",
+    "D-004"
+  ],
+  "artifacts": [
+    {
+      "role": "CONFIG",
+      "decision_id": "D-003",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "role": "DATA",
+      "decision_id": "D-003",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "role": "DOC",
+      "decision_id": "D-003",
+      "revision": 1,
+      "status": "draft"
+    },
+    {
+      "role": "IF",
+      "decision_id": "D-003",
+      "revision": 1,
+      "status": "not_started"
+    },
+    {
+      "role": "ASIS",
+      "decision_id": "D-003",
+      "revision": 1,
+      "status": "not_started"
+    },
+    {
+      "role": "QA",
+      "decision_id": "D-003",
+      "revision": 1,
+      "status": "draft"
+    }
+  ]
+}

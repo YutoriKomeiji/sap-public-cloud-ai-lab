@@ -1,0 +1,429 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V01-PARALLEL",
+  "volume_id": "V01",
+  "revision": 1,
+  "chapter_ref": "V01:04",
+  "context": {
+    "purpose": "6担当AIに仕事を委任し、版と権限と証拠を統合検収",
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP (synthetic)",
+    "release": null,
+    "scope_id": null,
+    "case_id": "E2E-001",
+    "excluded": [
+      "実AIの並列性・排他保証",
+      "SAP書込",
+      "業務承認"
+    ]
+  },
+  "intake": [
+    {
+      "id": "P01",
+      "owner": "業務責任者",
+      "question": "承認済み決定ID・版・未決は何か",
+      "evidence": "volumes/v01/lab/decision-state.json"
+    },
+    {
+      "id": "P02",
+      "owner": "PM",
+      "question": "各役割の担当・書込先・成果物・依存は何か",
+      "evidence": "作業割当と出力契約"
+    },
+    {
+      "id": "P03",
+      "owner": "QA",
+      "question": "独立期待値・検収担当・根拠は何か",
+      "evidence": "承認済み業務条件"
+    },
+    {
+      "id": "P04",
+      "owner": "IF/ASIS責任者",
+      "question": "項目意味と画面観測の未決は何か",
+      "evidence": "volumes/v01/lab/parallel-input.json、意味の承認は別"
+    }
+  ],
+  "options": [
+    {
+      "route": "parallel_draft",
+      "when": "共通承認版、独立作業、担当別出力先",
+      "next": "6成果物を生成候補へ"
+    },
+    {
+      "route": "hold_dependency",
+      "when": "上流決定や意味が未決",
+      "next": "依存部分だけ保留し非依存作業継続"
+    },
+    {
+      "route": "reject_stale",
+      "when": "成果物の決定版が不一致",
+      "next": "隔離・最新版で再生成・再検収"
+    },
+    {
+      "route": "hold_execution",
+      "when": "実行権限なしまたは結果不明",
+      "next": "V01-EXECへ。生成完了は実行許可でない"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "P01",
+      "to": [
+        "CONFIG",
+        "DATA",
+        "DOC",
+        "IF",
+        "ASIS",
+        "QA"
+      ]
+    },
+    {
+      "from": "P02",
+      "to": [
+        "集約",
+        "役割別出力"
+      ]
+    },
+    {
+      "from": "P03",
+      "to": [
+        "QA",
+        "統合検収"
+      ]
+    },
+    {
+      "from": "P04",
+      "to": [
+        "IF",
+        "ASIS",
+        "関連DOC/QA"
+      ]
+    }
+  ],
+  "execution": {
+    "formal_sap_activity": null,
+    "fixture_implementation": "volumes/v01/lab/parallel-demo.mjs",
+    "order": [
+      "同じ決定スナップショットを渡す",
+      "役割別出力を分離",
+      "各成果物のcase/decision/revisionを照合",
+      "独立QAと根拠で比較",
+      "差分を該当担当に戻す",
+      "実行候補は別ゲート"
+    ],
+    "role_contracts": [
+      {
+        "role": "CONFIG",
+        "input": [
+          "approved decision",
+          "environment and scope evidence"
+        ],
+        "output": [
+          "mock_only",
+          "enable_inventory_exercise",
+          "sap_scope",
+          "accounting"
+        ],
+        "reject": "架空scope・会計設定・未承認実機操作"
+      },
+      {
+        "role": "DATA",
+        "input": [
+          "approved decision",
+          "quantity and price assumptions"
+        ],
+        "output": [
+          "receipt_qty",
+          "sales_qty",
+          "sales_price_jpy"
+        ],
+        "reject": "旧revision・単位不一致・独断の数量変更"
+      },
+      {
+        "role": "DOC",
+        "input": [
+          "approved decision",
+          "customer_terms",
+          "observed UI if any"
+        ],
+        "output": [
+          "receipt_label",
+          "issue_label",
+          "receipt_qty",
+          "sales_qty",
+          "ui_verified"
+        ],
+        "reject": "未観測画面を確定手順とする"
+      },
+      {
+        "role": "IF",
+        "input": [
+          "legacy_layout",
+          "questions",
+          "approved meaning if any"
+        ],
+        "output": [
+          "fields",
+          "questions",
+          "import_ready"
+        ],
+        "reject": "未決AMTの意味・target確定、投入可への変更"
+      },
+      {
+        "role": "ASIS",
+        "input": [
+          "legacy_rows",
+          "observed screenshots if any"
+        ],
+        "output": [
+          "observed_rows",
+          "screen_observed",
+          "unresolved"
+        ],
+        "reject": "元観測の改竄・未観測画面を観測済みにする"
+      },
+      {
+        "role": "QA",
+        "input": [
+          "approved decision",
+          "independent business expectation"
+        ],
+        "output": [
+          "ending_qty",
+          "net_sales_jpy",
+          "accounting"
+        ],
+        "reject": "DATA出力を期待値の正本にする、会計を確定"
+      }
+    ],
+    "recovery": "旧版・欠落・重複・承認外を隔離。未決を維持し影響範囲だけ再生成。結果不明の実行は再送せず照合。"
+  },
+  "deliverables": {
+    "envelope": {
+      "role": "CONFIG|DATA|DOC|IF|ASIS|QA",
+      "case_id": "string",
+      "decision_id": "string",
+      "revision": "integer",
+      "status": "draft",
+      "sap_write": false,
+      "payload": "role-specific object"
+    },
+    "role_payload_contracts": [
+      {
+        "role": "CONFIG",
+        "input": [
+          "approved decision",
+          "environment and scope evidence"
+        ],
+        "output": [
+          "mock_only",
+          "enable_inventory_exercise",
+          "sap_scope",
+          "accounting"
+        ],
+        "reject": "架空scope・会計設定・未承認実機操作"
+      },
+      {
+        "role": "DATA",
+        "input": [
+          "approved decision",
+          "quantity and price assumptions"
+        ],
+        "output": [
+          "receipt_qty",
+          "sales_qty",
+          "sales_price_jpy"
+        ],
+        "reject": "旧revision・単位不一致・独断の数量変更"
+      },
+      {
+        "role": "DOC",
+        "input": [
+          "approved decision",
+          "customer_terms",
+          "observed UI if any"
+        ],
+        "output": [
+          "receipt_label",
+          "issue_label",
+          "receipt_qty",
+          "sales_qty",
+          "ui_verified"
+        ],
+        "reject": "未観測画面を確定手順とする"
+      },
+      {
+        "role": "IF",
+        "input": [
+          "legacy_layout",
+          "questions",
+          "approved meaning if any"
+        ],
+        "output": [
+          "fields",
+          "questions",
+          "import_ready"
+        ],
+        "reject": "未決AMTの意味・target確定、投入可への変更"
+      },
+      {
+        "role": "ASIS",
+        "input": [
+          "legacy_rows",
+          "observed screenshots if any"
+        ],
+        "output": [
+          "observed_rows",
+          "screen_observed",
+          "unresolved"
+        ],
+        "reject": "元観測の改竄・未観測画面を観測済みにする"
+      },
+      {
+        "role": "QA",
+        "input": [
+          "approved decision",
+          "independent business expectation"
+        ],
+        "output": [
+          "ending_qty",
+          "net_sales_jpy",
+          "accounting"
+        ],
+        "reject": "DATA出力を期待値の正本にする、会計を確定"
+      }
+    ],
+    "integrator_output": [
+      "accepted_candidates",
+      "rejected_artifacts",
+      "missing_roles",
+      "dependency_holds",
+      "evidence_refs",
+      "review_obligations"
+    ],
+    "example_ref": "volumes/v01/lab/parallel-output.example.json",
+    "estimate": {
+      "wbs": [
+        "AI準備",
+        "役割別作業",
+        "統合",
+        "独立QA",
+        "再生成",
+        "例外対応"
+      ],
+      "basis": "工数合計と依存・待ちを含む経過時間を分離、6担当=6倍速とはしない"
+    }
+  },
+  "failure": [
+    {
+      "id": "F-007",
+      "signal": "未決を確定扱いで並行伝播",
+      "response": "承認版と未決を復元して差戻す"
+    },
+    {
+      "signal": "一担当だけ旧版または先行版",
+      "response": "成果物を隔離し正しい版で再検収"
+    },
+    {
+      "signal": "出力が重複・欠落",
+      "response": "役割ごとに1件を確認し担当へ返す"
+    },
+    {
+      "signal": "QAが同じ生成ロジックに依存",
+      "response": "固定参照コードの一致と独立業務判定を区別"
+    }
+  ],
+  "verification": {
+    "fixture_refs": [
+      "volumes/v01/lab/decision-state.json",
+      "volumes/v01/lab/parallel-input.json",
+      "volumes/v01/lab/parallel-demo.mjs",
+      "volumes/v01/lab/parallel-output.example.json"
+    ],
+    "negative": [
+      "stale:DATA",
+      "payload:DOC",
+      "payload:IF",
+      "payload:ASIS",
+      "payload:QA",
+      "boundary:CONFIG",
+      "missing_or_duplicate:CONFIG",
+      "missing_or_duplicate:QA"
+    ],
+    "expected": "6役割各1件、現行版、draft、sap_write false、AMT未決、画面未観測、QA独立算定",
+    "review_owner": "集約担当・独立QA・領域責任者",
+    "resume": "版・権限・根拠・役割・独立検証が揃う。実行は別承認。"
+  },
+  "evidence": {
+    "type": "synthetic_design",
+    "fixtures": [
+      {
+        "path": "volumes/v01/lab/decision-state.json",
+        "blob": "20c70b16b9286047b2e9faca23905125d43b6f88"
+      },
+      {
+        "path": "volumes/v01/lab/parallel-input.json",
+        "blob": "7b8a41707f0b6eae500d59d6add8fa96885c8c11"
+      },
+      {
+        "path": "volumes/v01/lab/parallel-demo.mjs",
+        "blob": "1e4765cd84a8c9394c87c8d887c6a87f06afe94a"
+      },
+      {
+        "path": "volumes/v01/lab/parallel-output.example.json",
+        "blob": "b2d009e0427c0996bd9b2f67d2e2671b634c7888"
+      }
+    ],
+    "prior_record": "固定参照ロジック9件の既存検査",
+    "unverified": [
+      "実AI並列",
+      "排他",
+      "実SAP",
+      "今回Node CLI再実行"
+    ],
+    "source_register": "volumes/v01/sources.md"
+  },
+  "agent_contract": {
+    "input_schema": {
+      "decision_snapshot": "object",
+      "role": "string",
+      "approved_material": "array",
+      "output_location": "isolated path",
+      "evidence_refs": "array"
+    },
+    "output_schema": {
+      "artifact": "role envelope",
+      "questions": "array",
+      "unknowns": "array",
+      "review_obligations": "array"
+    },
+    "trace": [
+      "case_id",
+      "decision_id",
+      "revision",
+      "role",
+      "artifact_id"
+    ],
+    "forbidden": [
+      "sap_write",
+      "external_send",
+      "invent_approval",
+      "overwrite_other_role",
+      "invent_amt",
+      "invent_screen"
+    ],
+    "human_gate": [
+      "業務決定",
+      "実機操作",
+      "顧客送信"
+    ],
+    "on_failure": "該当成果物を隔離し未決と非依存作業を返す"
+  },
+  "book_ref": {
+    "volume": "V01",
+    "chapter": "04",
+    "book_url": null,
+    "reference_status": "release_candidate"
+  },
+  "path_base": "repository_root"
+}

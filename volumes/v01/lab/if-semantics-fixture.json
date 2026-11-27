@@ -1,0 +1,82 @@
+{
+  "synthetic": true,
+  "case_id": "E2E-001",
+  "screen": [
+    {
+      "id": "L001",
+      "qty": 3,
+      "unit_price": 150,
+      "total": 450
+    },
+    {
+      "id": "L002",
+      "qty": 1,
+      "unit_price": 150,
+      "total": 150
+    }
+  ],
+  "rows": [
+    {
+      "id": "L001",
+      "ITEM": "A",
+      "QTY": 3,
+      "AMT": 450,
+      "UOM": "EA",
+      "CUR": "JPY",
+      "TYPE": "SALE",
+      "tax": "excluded",
+      "discount": 0
+    },
+    {
+      "id": "L002",
+      "ITEM": "A",
+      "QTY": 1,
+      "AMT": 150,
+      "UOM": "EA",
+      "CUR": "JPY",
+      "TYPE": "SALE",
+      "tax": "excluded",
+      "discount": 0
+    }
+  ],
+  "unresolved_contract": {
+    "case_id": "E2E-001",
+    "status": "proposed",
+    "revision": 1,
+    "owner": "fictional-business-owner",
+    "meaning": "line_total",
+    "scope": "SALE_EA_JPY_NO_TAX_NO_DISCOUNT",
+    "evidence": [
+      "L001",
+      "L002"
+    ]
+  },
+  "approved_example": {
+    "case_id": "E2E-001",
+    "status": "approved_for_fixture_only",
+    "revision": 1,
+    "owner": "fictional-business-owner",
+    "meaning": "line_total",
+    "scope": "SALE_EA_JPY_NO_TAX_NO_DISCOUNT",
+    "evidence": [
+      "L001",
+      "L002"
+    ]
+  },
+  "expected": [
+    {
+      "source_id": "L001",
+      "item": "A",
+      "quantity_ea": 3,
+      "unit_price_jpy": 150,
+      "line_total_jpy": 450
+    },
+    {
+      "source_id": "L002",
+      "item": "A",
+      "quantity_ea": 1,
+      "unit_price_jpy": 150,
+      "line_total_jpy": 150
+    }
+  ]
+}

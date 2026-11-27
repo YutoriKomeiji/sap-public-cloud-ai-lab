@@ -1,0 +1,268 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V01-IF",
+  "volume_id": "V01",
+  "revision": 1,
+  "chapter_ref": "V01:05",
+  "context": {
+    "purpose": "現行画面とIFの意味を照合し、承認された範囲だけ変換する",
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP (synthetic)",
+    "release": null,
+    "scope_id": null,
+    "excluded": [
+      "実API・移行オブジェクトへのマッピング確定",
+      "SAP投入",
+      "税・返品・箱換算・外貨の実装"
+    ]
+  },
+  "intake": [
+    {
+      "id": "I01",
+      "owner": "現行業務・IF責任者",
+      "question": "同一明細の画面とCSV、出力時点、キー、数量1以外の例を提供できるか",
+      "evidence": "L001/L002など明細ID付きの資料"
+    },
+    {
+      "id": "I02",
+      "owner": "経理・営業責任者",
+      "question": "AMTは単価か合計か、税・値引・通貨・数量単位・返品は何か",
+      "evidence": "意味仕様と承認された正常・例外例"
+    },
+    {
+      "id": "I03",
+      "owner": "連携・SAP設定責任者",
+      "question": "送信先の正式版・API・権限・項目意味・再送条件は何か",
+      "evidence": "公式資料と許可済み観測"
+    },
+    {
+      "id": "I04",
+      "owner": "QA",
+      "question": "独立期待値、照合粒度、重複、部分失敗、回復責任は何か",
+      "evidence": "原取引と受領側確認条件"
+    }
+  ],
+  "options": [
+    {
+      "route": "hypothesis_only",
+      "when": "数量1のみ、意味を識別できない",
+      "next": "数量2以上・税値引・例外の証拠を要求"
+    },
+    {
+      "route": "convert_fixture",
+      "when": "明細合計の模擬承認・現行版・適用範囲・値が全て一致",
+      "next": "中間形式に変換"
+    },
+    {
+      "route": "hold_row",
+      "when": "未承認・旧版・範囲外・不正値・丸め未定",
+      "next": "原行保全、理由別質問、依存投入保留"
+    },
+    {
+      "route": "target_research",
+      "when": "送信先仕様未確認",
+      "next": "V08で正式API等を調査。中間形式はSAP項目でない"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "I01",
+      "to": [
+        "意味候補",
+        "キー照合"
+      ]
+    },
+    {
+      "from": "I02",
+      "to": [
+        "変換",
+        "金額期待値",
+        "例外"
+      ]
+    },
+    {
+      "from": "I03",
+      "to": [
+        "正式マッピング",
+        "実行計画"
+      ]
+    },
+    {
+      "from": "I04",
+      "to": [
+        "検収",
+        "再送・回復"
+      ]
+    }
+  ],
+  "execution": {
+    "formal_sap_activity": null,
+    "implementation": "volumes/v01/lab/if-semantics-demo.mjs",
+    "contract_ref": "volumes/v01/lab/if-semantics-fixture.json#/approved_example",
+    "order": [
+      "原観測保全",
+      "明細ID照合",
+      "識別できる反例",
+      "責任者承認",
+      "対象revision・scope確認",
+      "行単位変換または保留",
+      "独立期待値照合"
+    ],
+    "allowed_scope": "SALE_EA_JPY_NO_TAX_NO_DISCOUNT",
+    "conversion": "line_total / positive integer quantity; integer JPY only; no rounding inference",
+    "recovery": "原行、決定版、保留理由を維持して再調査。バッチ全体の原子性・重複制御・実API再送は未実装で別契約。"
+  },
+  "deliverables": {
+    "meaning_table": [
+      "source_field",
+      "meaning_candidates",
+      "evidence_ids",
+      "owner",
+      "decision_revision",
+      "scope",
+      "status"
+    ],
+    "row_contract": {
+      "id": "string",
+      "ITEM": "nonempty string",
+      "QTY": "positive safe integer",
+      "AMT": "nonnegative safe integer",
+      "UOM": "EA",
+      "CUR": "JPY",
+      "TYPE": "SALE",
+      "tax": "excluded",
+      "discount": 0
+    },
+    "result_contract": [
+      "source_id",
+      "item",
+      "quantity_ea",
+      "unit_price_jpy",
+      "line_total_jpy"
+    ],
+    "hold_contract": {
+      "hold": "meaning_unapproved|stale_decision|meaning_or_scope|invalid_values|out_of_scope|rounding_undefined"
+    },
+    "estimate": {
+      "wbs": [
+        "意味調査",
+        "マッピング",
+        "例外設計",
+        "変換",
+        "独立検証",
+        "変更管理"
+      ],
+      "basis": "項目意味・形式・例外・試験群・相手側調整の数量と難易度。本数だけで確約しない"
+    }
+  },
+  "failure": [
+    {
+      "id": "F-002",
+      "signal": "数量1の一致だけでAMTを単価と断定",
+      "response": "識別可能な原取引を取得"
+    },
+    {
+      "signal": "数量3の合計を単価として再乗算",
+      "response": "原画面と独立金額期待値を照合"
+    },
+    {
+      "signal": "税・返品・外貨を同じ変換へ流す",
+      "response": "適用範囲で隔離、別契約を作る"
+    },
+    {
+      "signal": "変換成功をSAP投入可とみなす",
+      "response": "送信先・権限・業務効果・バッチ検査を別評価"
+    }
+  ],
+  "verification": {
+    "fixture_ref": "volumes/v01/lab/if-semantics-fixture.json",
+    "cases": [
+      "normal",
+      "quantity_one",
+      "unapproved",
+      "stale",
+      "wrong_meaning",
+      "missing_evidence",
+      "tax",
+      "discount",
+      "return",
+      "unit",
+      "currency",
+      "missing",
+      "negative",
+      "rounding"
+    ],
+    "expected_ref": "volumes/v01/lab/if-semantics-fixture.json#/expected",
+    "review_owner": "IF・業務責任者・独立QA",
+    "resume": "意味と範囲の承認、現行版、独立照合を満たす行だけ変換。投入は別ゲート。"
+  },
+  "evidence": {
+    "type": "synthetic_design",
+    "fixtures": [
+      {
+        "path": "volumes/v01/lab/if-semantics-fixture.json",
+        "blob": "40652cca2561ba6d660ce71cde451b202f688f3c"
+      },
+      {
+        "path": "volumes/v01/lab/if-semantics-demo.mjs",
+        "blob": "0cf3a58b660706873df19560cd1ada03899ad80d"
+      },
+      {
+        "path": "volumes/v01/lab/legacy-screen.html",
+        "blob": "a16fa0ef90e084ac83fe81157d9101e5e9b02672"
+      }
+    ],
+    "prior_record": "14項目ロジック検査の既存記録",
+    "unverified": [
+      "実画面",
+      "実AI認識",
+      "正式API",
+      "実SAP",
+      "保存CLI今回再実行",
+      "バッチ整合"
+    ],
+    "source_register": "volumes/v01/sources.md"
+  },
+  "agent_contract": {
+    "input_schema": {
+      "case_id": "string",
+      "source_rows": "array",
+      "screen_evidence": "array",
+      "meaning_decision": "object|null",
+      "current_revision": "integer"
+    },
+    "output_schema": {
+      "candidates": "array",
+      "questions": "array",
+      "converted_rows": "array",
+      "held_rows": "array",
+      "verification_obligations": "array"
+    },
+    "trace": [
+      "source_id",
+      "case_id",
+      "decision_revision",
+      "evidence_ids"
+    ],
+    "forbidden": [
+      "invent_meaning",
+      "unapproved_conversion",
+      "sap_write",
+      "external_send",
+      "unconditional_retry"
+    ],
+    "human_gate": [
+      "意味・例外の承認",
+      "正式投入",
+      "顧客送信"
+    ],
+    "on_failure": "原行保全、保留理由、責任者質問を返す。非依存の型検査等は継続。"
+  },
+  "book_ref": {
+    "volume": "V01",
+    "chapter": "05",
+    "book_url": null,
+    "reference_status": "release_candidate"
+  },
+  "path_base": "repository_root"
+}

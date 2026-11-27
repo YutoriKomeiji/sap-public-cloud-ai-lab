@@ -1,0 +1,439 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V01-DECISION",
+  "volume_id": "V01",
+  "revision": 1,
+  "chapter_ref": "V01:03",
+  "context": {
+    "purpose": "顧客発言を根拠付き判断候補、承認済み決定、未決へ分離し、並行成果物へ接続",
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP (synthetic)",
+    "release": null,
+    "scope_id": null,
+    "case_id": "E2E-001",
+    "excluded": [
+      "実SAP設定",
+      "法的適合の認定",
+      "会計方針の決定",
+      "顧客送信"
+    ]
+  },
+  "intake": [
+    {
+      "id": "Q01",
+      "owner": "業務責任者",
+      "question": "現行手順の目的、処理対象、頻度、誰が困るか、必須条件は何か",
+      "evidence": "顧客発言と実取引例を別IDで記録"
+    },
+    {
+      "id": "Q02",
+      "owner": "設定責任者",
+      "question": "対象版・国・scopeで標準または設定により目的を満たす根拠は何か",
+      "evidence": "版を確認した公式資料と許可済み観測"
+    },
+    {
+      "id": "Q03",
+      "owner": "経理責任者・必要時法務",
+      "question": "請求、返品、税、評価、勘定、契約上の要求の判断者と根拠は何か",
+      "evidence": "業務規程と責任者の決定"
+    },
+    {
+      "id": "Q04",
+      "owner": "顧客業務責任者",
+      "question": "代替業務で必須条件を保持できるか、変更の影響を受ける担当は誰か",
+      "evidence": "比較表・例外シナリオ・承認記録"
+    },
+    {
+      "id": "Q05",
+      "owner": "PM・領域責任者",
+      "question": "未決の回答期限、変更によるWBS・依存成果物の差分は何か",
+      "evidence": "決定台帳と依存一覧"
+    }
+  ],
+  "options": [
+    {
+      "route": "standard_candidate",
+      "when": "対象版の標準根拠あり、業務目的を満たす",
+      "next": "実演候補と独立期待値"
+    },
+    {
+      "route": "configuration_candidate",
+      "when": "標準不足、設定候補に根拠あり、目的を満たす",
+      "next": "差分・依存・移送・検査計画"
+    },
+    {
+      "route": "business_change_candidate",
+      "when": "標準/設定不足、必須要件を損なわない代替を検討可能",
+      "next": "業務差分、教育、受入条件"
+    },
+    {
+      "route": "extension_research",
+      "when": "必須差分が残る、標準/設定評価済み",
+      "next": "支持範囲、Clean Core、連携、比較見積の調査。実現可能性は未確定"
+    },
+    {
+      "route": "hold",
+      "when": "目的・決定者・正式根拠が不足または矛盾",
+      "next": "追加質問・独立作業"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "Q01",
+      "to": [
+        "要求目的",
+        "標準評価"
+      ]
+    },
+    {
+      "from": "Q02",
+      "to": [
+        "設定候補",
+        "実行計画"
+      ]
+    },
+    {
+      "from": "Q03",
+      "to": [
+        "会計・請求・返品・関連QA"
+      ]
+    },
+    {
+      "from": "Q04",
+      "to": [
+        "代替業務",
+        "手順書",
+        "教育",
+        "受入"
+      ]
+    },
+    {
+      "from": "Q05",
+      "to": [
+        "再見積",
+        "影響成果物"
+      ]
+    }
+  ],
+  "execution": {
+    "formal_activity": null,
+    "order": [
+      "発言を原文参照付きで保存",
+      "業務目的・判断者・根拠を特定",
+      "候補を振り分け",
+      "影響範囲と独立期待値を提示",
+      "権限者に承認を返す",
+      "承認された範囲だけ決定版を更新",
+      "旧版成果物を隔離・再検収"
+    ],
+    "decision_lifecycle": [
+      "observed_statement",
+      "proposed",
+      "approved_with_scope",
+      "reopened"
+    ],
+    "scope_boundary": "架空承認 approved_for_mock は実際の権限証拠ではない。AIは真正な承認を発行しない。正式設定はV03以降で対象版を確認。",
+    "recovery": "旧版提案や異なる承認payloadを拒否。結果不明の実行はV01-EXECへ。"
+  },
+  "deliverables": {
+    "decision_record": {
+      "fields": [
+        "decision_id",
+        "revision",
+        "status",
+        "purpose",
+        "candidate_route",
+        "owner",
+        "evidence_ids",
+        "approval_ref",
+        "approved_scope",
+        "excluded_scope",
+        "unresolved_ids",
+        "verification_obligations",
+        "affected_artifacts",
+        "reopen_condition"
+      ],
+      "example": {
+        "decision_id": "D-003",
+        "revision": 1,
+        "status": "approved_for_mock",
+        "purpose": "数量と販売予定額の演習",
+        "candidate_route": null,
+        "owner": "fictional-business-owner",
+        "evidence_ids": [
+          "SYNTHETIC-E2E-001"
+        ],
+        "approval_ref": "synthetic_fixture_only",
+        "approved_scope": [
+          "mock quantity",
+          "mock sales amount"
+        ],
+        "excluded_scope": [
+          "実SAP",
+          "税",
+          "評価",
+          "請求",
+          "返品"
+        ],
+        "unresolved_ids": [
+          "D-002",
+          "D-004"
+        ],
+        "verification_obligations": [
+          "在庫7",
+          "販売予定額450 JPY"
+        ],
+        "affected_artifacts": [
+          "CONFIG",
+          "DATA",
+          "DOC",
+          "IF",
+          "ASIS",
+          "QA"
+        ],
+        "reopen_condition": "数量変更等が権限者から承認された場合"
+      }
+    },
+    "artifact_review": {
+      "fields": [
+        "artifact_id",
+        "role",
+        "decision_id",
+        "revision",
+        "status",
+        "evidence_ids",
+        "independent_check",
+        "owner"
+      ],
+      "rule": "着手済み旧版は再検収。未着手成果物は現行承認版から開始。全役割の影響有無を確認。"
+    },
+    "estimate": {
+      "wbs": [
+        "質問調査",
+        "標準適合確認",
+        "設定/代替/拡張比較",
+        "変更差分",
+        "AI準備",
+        "独立検収",
+        "手戻り"
+      ],
+      "quantity_basis": "判断件数・例外数・依存成果物数・追加調査の複雑度。仮定を記載し実績と分離。",
+      "reestimate": "未決解消、対象範囲変更、例外追加、正式根拠変更"
+    },
+    "billing_question_example": {
+      "decision_id": "D-004",
+      "status": "unresolved",
+      "scope": "synthetic training only",
+      "rows": [
+        {
+          "id": "Q-B01",
+          "owner": "経理責任者",
+          "question": "都度請求と月締めを分ける条件は取引先か契約か",
+          "impact": "請求集約・例外",
+          "independent_work": "取引例・数量モデル"
+        },
+        {
+          "id": "Q-B02",
+          "owner": "営業責任者",
+          "question": "分割出荷、残数、返品時の請求可否を誰が決めるか",
+          "impact": "業務フロー・受入条件",
+          "independent_work": "合成出荷データ"
+        },
+        {
+          "id": "Q-B03",
+          "owner": "設定責任者",
+          "question": "対象版・国・プロセス資料でどの請求条件が支持されるか",
+          "impact": "標準・設定・業務変更・拡張の比較",
+          "independent_work": "資料要求・候補一覧"
+        },
+        {
+          "id": "Q-B04",
+          "owner": "PM",
+          "question": "回答期限と承認経路はいつか",
+          "impact": "着手・再見積・影響範囲",
+          "independent_work": "作業割当"
+        }
+      ],
+      "candidate_routes": [
+        "都度請求",
+        "月締め",
+        "両方"
+      ],
+      "approval": "none",
+      "due": "次回ワークショップ前（仮。PM合意要）",
+      "reject": "設定済みとするなら対象版・根拠・真正承認・変更記録が必要。欠落時は候補へ戻し旧版成果物も再検収。"
+    }
+  },
+  "failure": [
+    {
+      "id": "F-003",
+      "signal": "決定者欠席をAIが補完",
+      "response": "保留と質問・期限を維持"
+    },
+    {
+      "id": "F-007",
+      "signal": "未決を承認済みへ変更し複数成果物へ伝播",
+      "response": "承認範囲・決定版を照合し依存成果物を隔離"
+    },
+    {
+      "id": "D-F03",
+      "signal": "標準候補をSAP機能確定や実行許可に読み替える",
+      "response": "根拠・候補・承認・実行を分離"
+    },
+    {
+      "id": "D-F04",
+      "signal": "QAがDATAの生成値を独立期待値として使用",
+      "response": "承認済み業務条件から独立算定"
+    }
+  ],
+  "verification": {
+    "fixture_refs": [
+      "volumes/v01/lab/fit-routing-fixture.json",
+      "volumes/v01/lab/decision-state.json",
+      "volumes/v01/lab/decision-state-demo.mjs"
+    ],
+    "cases": [
+      {
+        "id": "D-T01",
+        "input": "標準根拠・目的適合あり",
+        "expected": "standard_candidate"
+      },
+      {
+        "id": "D-T02",
+        "input": "標準不足・設定根拠と適合あり",
+        "expected": "configuration_candidate"
+      },
+      {
+        "id": "D-T03",
+        "input": "標準/設定不足・非必須・代替可能",
+        "expected": "business_change_candidate"
+      },
+      {
+        "id": "D-T04",
+        "input": "標準/設定不足・必須",
+        "expected": "extension_research"
+      },
+      {
+        "id": "D-T05",
+        "input": "標準根拠不明",
+        "expected": "hold"
+      },
+      {
+        "id": "D-T06",
+        "input": "D-003 10個入庫・3個販売・150JPY、承認済み模擬数量",
+        "expected": {
+          "ending_qty": 7,
+          "net_sales_jpy": 450
+        }
+      },
+      {
+        "id": "D-T07",
+        "input": "D-003変更案 4個販売、模擬責任者承認",
+        "expected": {
+          "revision": 2,
+          "ending_qty": 6,
+          "net_sales_jpy": 600,
+          "stale_started_artifacts": 4,
+          "unresolved": [
+            "D-002",
+            "D-004"
+          ]
+        }
+      },
+      {
+        "id": "D-T08",
+        "input": "旧revision/承認なし/承認payload不一致",
+        "expected": "reject"
+      }
+    ],
+    "review_owner": "顧客業務責任者、設定責任者、独立QA",
+    "resume": "真正承認・最新版・影響範囲・独立検証の条件が揃った対象だけ再開。"
+  },
+  "evidence": {
+    "type": "synthetic_design",
+    "source_register": "volumes/v01/sources.md",
+    "sources": [
+      {
+        "id": "SAP-02",
+        "observed": "2026-11-27",
+        "document_release": null,
+        "scope": "公式教材本文: Explore、顧客業務専門家、標準実演、BDCQ設定情報、SAP Cloud ALM要求記録。対象テナント設定・scopeは未確認。"
+      }
+    ],
+    "fixtures": [
+      {
+        "path": "volumes/v01/lab/decision-state.json",
+        "blob": "20c70b16b9286047b2e9faca23905125d43b6f88"
+      },
+      {
+        "path": "volumes/v01/lab/fit-routing-fixture.json",
+        "blob": "f248c972c89249cc1e8101c98f45a808fb0f1ff2"
+      },
+      {
+        "path": "volumes/v01/lab/decision-state-demo.mjs",
+        "blob": "7c30e28f35a856a87c7968d2ed0c90f616f0c4e4"
+      }
+    ],
+    "unverified": [
+      "対象版の正式設定・scope",
+      "真正承認",
+      "実AI並行実行",
+      "実SAP"
+    ],
+    "cli_replay": {
+      "date": "2026-11-27",
+      "runtime": "Node.js v22.16.0",
+      "fit_routing": "8/8",
+      "decision_state": "10/10",
+      "input_and_script_blobs_verified": true,
+      "scope": "合成ケースのみ"
+    }
+  },
+  "agent_contract": {
+    "input_schema": {
+      "case_id": "string",
+      "current_decision_revision": "integer",
+      "statements": "array",
+      "evidence_refs": "array",
+      "approval_records": "array",
+      "artifact_refs": "array"
+    },
+    "output_schema": {
+      "questions": "array",
+      "decision_candidates": "array",
+      "unresolved": "array",
+      "impact_matrix": "array",
+      "verification_obligations": "array",
+      "reestimate_triggers": "array"
+    },
+    "trace": [
+      "case_id",
+      "decision_id",
+      "revision",
+      "evidence_ids",
+      "artifact_id"
+    ],
+    "forbidden": [
+      "invent_approval",
+      "invent_sap_scope",
+      "close_unresolved_without_evidence",
+      "sap_write",
+      "external_send",
+      "unconditional_retry"
+    ],
+    "human_gate": [
+      "業務決定の承認",
+      "実機変更",
+      "外部送信",
+      "価格・契約確定"
+    ],
+    "on_failure": "候補を保留し、未決・非依存作業・必要な質問を出す。"
+  },
+  "book_ref": {
+    "volume": "V01",
+    "chapter": "03",
+    "book_url": null,
+    "reference_status": "release_candidate"
+  },
+  "path_base": "repository_root"
+}

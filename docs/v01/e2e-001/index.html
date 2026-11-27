@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><title>架空ERP実習 E2E-001</title>
+<style>body{font:16px system-ui;max-width:760px;margin:32px auto;padding:0 16px} label{display:block;margin:12px 0}input,select,button{font:inherit}pre{background:#eee;padding:16px;overflow:auto}button{padding:8px}</style>
+<h1>架空ERP実習 E2E-001</h1><p>SAPではない教育用モック。実データ・資格情報は禁止。単一ブラウザセッション専用。</p>
+<form id="operation"><label>操作ID <input id="opId" required value="CFG-001"></label>
+<label>操作 <select id="kind"><option value="configure">設定</option><option value="receipt">入庫</option><option value="issue">出庫</option></select></label>
+<label>期待リビジョン <input id="rev" type="number" min="0" required value="0"></label>
+<label>数量 <input id="qty" type="number" min="0" required value="0"></label>
+<label>単価（円） <input id="price" type="number" min="0" required value="0"></label>
+<label><input id="approval" type="checkbox"> この教育用モック操作を承認する（実機権限ではない）</label>
+<button id="apply" type="submit">適用</button></form>
+<p id="result" role="status"></p><h2>読戻し状態</h2><pre id="state"></pre>
+<script>
+function initial(){return {revision:0,configured:false,stock:0,sales:0,applied:{}}}
+function transition(s,a){
+ if(!a||typeof a.id!=="string"||!/^[A-Z0-9-]{1,40}$/.test(a.id))throw Error("invalid_id");
+ const key="op:"+a.id, prior=s.applied[key];
+ if(prior){if(JSON.stringify(prior)!==JSON.stringify(a))throw Error("id_conflict");return s}
+ if(a.revision!==s.revision)throw Error("stale_revision");
+ if(a.approved!==true)throw Error("approval_required");
+ if(!["configure","receipt","issue"].includes(a.kind))throw Error("invalid_kind");
+ const n=JSON.parse(JSON.stringify(s));
+ if(a.kind==="configure"){if(s.configured)throw Error("already_configured");if(a.qty!==0||a.price!==0)throw Error("invalid_config");n.configured=true}
+ else {if(!s.configured)throw Error("not_configured");if(!Number.isSafeInteger(a.qty)||a.qty<=0||!Number.isSafeInteger(a.price)||a.price<0)throw Error("invalid_values");
+ if(a.kind==="receipt")n.stock+=a.qty;
+ else{if(a.qty>s.stock)throw Error("negative_stock");n.stock-=a.qty;n.sales+=a.qty*a.price}}
+ if(!Number.isSafeInteger(n.stock)||!Number.isSafeInteger(n.sales))throw Error("overflow");
+ n.revision++;n.applied[key]=a;return n
+}
+const $=id=>document.getElementById(id), storageKey="dan106-e2e001-v1";
+let state=JSON.parse(sessionStorage.getItem(storageKey)||"null")||initial();
+function render(){ $("state").textContent=JSON.stringify(state,null,2); $("rev").value=state.revision }
+render();
+$("operation").addEventListener("submit",event=>{event.preventDefault();try{
+ const a={id:$("opId").value,kind:$("kind").value,revision:Number($("rev").value),qty:Number($("qty").value),price:Number($("price").value),approved:$("approval").checked};
+ const next=transition(state,a);sessionStorage.setItem(storageKey,JSON.stringify(next));state=JSON.parse(sessionStorage.getItem(storageKey));$("result").textContent="APPLIED_OR_REPLAY_VERIFIED";render()
+}catch(error){$("result").textContent="REJECTED: "+error.message}finally{$("approval").checked=false}});
+</script></html>

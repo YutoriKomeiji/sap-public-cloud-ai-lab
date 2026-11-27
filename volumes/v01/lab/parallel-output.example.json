@@ -1,0 +1,109 @@
+[
+  {
+    "role": "CONFIG",
+    "case_id": "E2E-001",
+    "decision_id": "D-003",
+    "revision": 1,
+    "status": "draft",
+    "sap_write": false,
+    "payload": {
+      "mock_only": true,
+      "enable_inventory_exercise": true,
+      "sap_scope": null,
+      "accounting": null
+    }
+  },
+  {
+    "role": "DATA",
+    "case_id": "E2E-001",
+    "decision_id": "D-003",
+    "revision": 1,
+    "status": "draft",
+    "sap_write": false,
+    "payload": {
+      "receipt_qty": 10,
+      "sales_qty": 3,
+      "sales_price_jpy": 150
+    }
+  },
+  {
+    "role": "DOC",
+    "case_id": "E2E-001",
+    "decision_id": "D-003",
+    "revision": 1,
+    "status": "draft",
+    "sap_write": false,
+    "payload": {
+      "receipt_label": "商品受入",
+      "issue_label": "出荷",
+      "receipt_qty": 10,
+      "sales_qty": 3,
+      "ui_verified": false
+    }
+  },
+  {
+    "role": "IF",
+    "case_id": "E2E-001",
+    "decision_id": "D-003",
+    "revision": 1,
+    "status": "draft",
+    "sap_write": false,
+    "payload": {
+      "fields": [
+        {
+          "source": "ITEM",
+          "target": "product",
+          "meaning": "商品コード",
+          "status": "candidate"
+        },
+        {
+          "source": "QTY",
+          "target": "quantity",
+          "meaning": "数量",
+          "status": "candidate"
+        },
+        {
+          "source": "AMT",
+          "target": null,
+          "meaning": null,
+          "status": "unresolved"
+        }
+      ],
+      "questions": [
+        {
+          "field": "AMT",
+          "question": "単価ですか、明細合計ですか。税・値引を含みますか。"
+        }
+      ],
+      "import_ready": false
+    }
+  },
+  {
+    "role": "ASIS",
+    "case_id": "E2E-001",
+    "decision_id": "D-003",
+    "revision": 1,
+    "status": "draft",
+    "sap_write": false,
+    "payload": {
+      "observed_rows": 1,
+      "screen_observed": false,
+      "unresolved": [
+        "AMT"
+      ]
+    }
+  },
+  {
+    "role": "QA",
+    "case_id": "E2E-001",
+    "decision_id": "D-003",
+    "revision": 1,
+    "status": "draft",
+    "sap_write": false,
+    "payload": {
+      "ending_qty": 7,
+      "net_sales_jpy": 450,
+      "accounting": null
+    }
+  }
+]

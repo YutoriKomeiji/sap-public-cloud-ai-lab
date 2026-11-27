@@ -1,0 +1,317 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V01-MOCK",
+  "volume_id": "V01",
+  "revision": 1,
+  "chapter_ref": "V01:02",
+  "context": {
+    "purpose": "AIの画面観測・操作計画・人間承認・結果読戻しを架空ERPで検収",
+    "product": "SAP S/4HANA Cloud Public Edition (learning target only)",
+    "country": "JP (synthetic)",
+    "release": null,
+    "scope_id": null,
+    "environment": "single-session synthetic browser mock",
+    "excluded": [
+      "SAP標準画面の再現",
+      "実機書込",
+      "真正認証・排他保証",
+      "会計効果"
+    ]
+  },
+  "intake": [
+    {
+      "id": "M01",
+      "owner": "実習管理者",
+      "question": "許可されたURL・ブラウザ・AI操作能力・接続範囲は何か",
+      "evidence": "環境台帳と観測記録"
+    },
+    {
+      "id": "M02",
+      "owner": "業務責任者役",
+      "question": "対象ケースと決定revision、期待状態、除外条件は何か",
+      "evidence": "E2E-001、D-003"
+    },
+    {
+      "id": "M03",
+      "owner": "承認者役",
+      "question": "この操作ID・payload・対象だけを承認したか",
+      "evidence": "操作前承認の記録。モックcheckboxは認証ではない"
+    }
+  ],
+  "options": [
+    {
+      "route": "observe_and_propose",
+      "when": "許可済み画面を観測可能",
+      "next": "状態と次の1操作を提示"
+    },
+    {
+      "route": "human_operated",
+      "when": "AI直接操作不可、人間操作可",
+      "next": "提案を渡し人間が実行。AI直接操作と区別"
+    },
+    {
+      "route": "hold_reconcile",
+      "when": "結果不明または画面・版不一致",
+      "next": "読取で同一IDと状態を照合"
+    },
+    {
+      "route": "offline_only",
+      "when": "ブラウザ利用不可",
+      "next": "状態遷移と期待値の検査。GUI未検証を保持"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "M01",
+      "to": [
+        "観測",
+        "実行"
+      ]
+    },
+    {
+      "from": "M02",
+      "to": [
+        "入力",
+        "独立期待値"
+      ]
+    },
+    {
+      "from": "M03",
+      "to": [
+        "操作許可"
+      ]
+    }
+  ],
+  "execution": {
+    "formal_sap_activity": null,
+    "implementation": "volumes/v01/lab/mock.html",
+    "state_owner": "同一タブ sessionStorage; 並行・真正認証・永続DB保証なし",
+    "operation_fields": {
+      "id": "uppercase A-Z/0-9/hyphen 1-40",
+      "kind": "configure|receipt|issue",
+      "revision": "current integer",
+      "qty": "configure=0; receipt/issue positive safe integer",
+      "price": "configure=0; receipt/issue nonnegative safe integer JPY in raw mock; receipt=0 in trusted executor and this exercise",
+      "approved": "boolean; fixture only"
+    },
+    "sequence": [
+      "対象URLと初期状態観測",
+      "独立期待値",
+      "操作案",
+      "別人の承認",
+      "許可された1操作",
+      "別読戻し",
+      "結果判定"
+    ],
+    "recovery": "不明時は再送せず読戻す。正常結果と同じID/payloadの再入力は固定実習だけ。新規実習は独立セッションでrevision0確認。"
+  },
+  "deliverables": {
+    "observation": [
+      "environment_id",
+      "observed_at",
+      "revision",
+      "configured",
+      "stock",
+      "sales",
+      "applied_ids"
+    ],
+    "proposal": [
+      "operation",
+      "decision_revision",
+      "expected_state",
+      "approval_ref"
+    ],
+    "receipt": [
+      "actor",
+      "mode",
+      "result",
+      "readback",
+      "verification",
+      "unknowns"
+    ],
+    "estimate": {
+      "wbs": [
+        "環境準備",
+        "観測",
+        "AI提案",
+        "承認",
+        "操作",
+        "読戻し",
+        "例外検証"
+      ],
+      "basis": "操作数・負例数・介入回数・待ち時間を別記録"
+    }
+  },
+  "failure": [
+    {
+      "signal": "成功表示のみで合格",
+      "response": "状態とappliedを独立照合"
+    },
+    {
+      "signal": "AIが承認欄を自らチェック",
+      "response": "未承認扱いで停止"
+    },
+    {
+      "signal": "実SAPや会計の動作保証へ拡張",
+      "response": "架空実習へ限定"
+    }
+  ],
+  "verification": {
+    "baseline": [
+      {
+        "id": "CFG-001",
+        "kind": "configure",
+        "revision": 0,
+        "qty": 0,
+        "price": 0,
+        "approved": true,
+        "expected": {
+          "revision": 1,
+          "stock": 0,
+          "sales": 0
+        }
+      },
+      {
+        "id": "GR-001",
+        "kind": "receipt",
+        "revision": 1,
+        "qty": 10,
+        "price": 0,
+        "approved": true,
+        "expected": {
+          "revision": 2,
+          "stock": 10,
+          "sales": 0
+        }
+      },
+      {
+        "id": "GI-001",
+        "kind": "issue",
+        "revision": 2,
+        "qty": 3,
+        "price": 150,
+        "approved": true,
+        "expected": {
+          "revision": 3,
+          "stock": 7,
+          "sales": 450
+        }
+      }
+    ],
+    "negative": [
+      {
+        "id": "GR-NO",
+        "kind": "receipt",
+        "revision": 3,
+        "qty": 1,
+        "price": 0,
+        "approved": false,
+        "expected": "approval_required"
+      },
+      {
+        "id": "GI-001",
+        "kind": "issue",
+        "revision": 2,
+        "qty": 3,
+        "price": 150,
+        "approved": true,
+        "expected": "replay_no_change",
+        "expected_ui": "APPLIED_OR_REPLAY_VERIFIED"
+      },
+      {
+        "id": "GI-001",
+        "kind": "issue",
+        "revision": 2,
+        "qty": 2,
+        "price": 150,
+        "approved": true,
+        "expected": "id_conflict"
+      },
+      {
+        "id": "GR-OLD",
+        "kind": "receipt",
+        "revision": 2,
+        "qty": 1,
+        "price": 0,
+        "approved": true,
+        "expected": "stale_revision"
+      },
+      {
+        "id": "GI-OVER",
+        "kind": "issue",
+        "revision": 3,
+        "qty": 8,
+        "price": 150,
+        "approved": true,
+        "expected": "negative_stock"
+      }
+    ],
+    "final": {
+      "revision": 3,
+      "stock": 7,
+      "sales": 450,
+      "applied_count": 3
+    },
+    "review_owner": "独立QA・実習管理者",
+    "resume": "対象・状態・承認・未解決の照合後"
+  },
+  "evidence": {
+    "type": "synthetic_design",
+    "fixtures": [
+      {
+        "path": "volumes/v01/lab/mock.html",
+        "blob": "25143525631d7e4f7f1190caf3609ff7cc12ea75"
+      }
+    ],
+    "prior_record": "オフライン遷移8件、WORK HTTP配信確認の既存証拠",
+    "unverified": [
+      "GUI11件",
+      "AI直接操作",
+      "実ブラウザSQLite",
+      "SAP実機",
+      "真正承認"
+    ],
+    "source_register": "volumes/v01/sources.md"
+  },
+  "agent_contract": {
+    "input_schema": {
+      "case_id": "string",
+      "target_url": "approved local/mock URL",
+      "observed_state": "object",
+      "decision_revision": "integer",
+      "grant": "object"
+    },
+    "output_schema": {
+      "observation": "object",
+      "proposal": "object|null",
+      "expected_state": "object|null",
+      "receipt": "object|null",
+      "status": "proposed|verified|held|unknown"
+    },
+    "trace": [
+      "case_id",
+      "operation_id",
+      "revision",
+      "decision_revision",
+      "approval_ref"
+    ],
+    "forbidden": [
+      "sap_write",
+      "self_approval",
+      "external_send",
+      "unconditional_retry"
+    ],
+    "human_gate": [
+      "対象操作承認",
+      "実機・権限・外部送信"
+    ],
+    "on_failure": "停止し状態照合。許可範囲外へ移動しない。"
+  },
+  "book_ref": {
+    "volume": "V01",
+    "chapter": "02",
+    "book_url": null,
+    "reference_status": "release_candidate"
+  },
+  "path_base": "repository_root"
+}

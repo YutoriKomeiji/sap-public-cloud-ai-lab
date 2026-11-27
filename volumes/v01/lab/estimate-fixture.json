@@ -1,0 +1,166 @@
+{
+  "case_id": "E2E-001",
+  "estimate_id": "V01-EST-001",
+  "revision": 1,
+  "classification": "synthetic_assumptions_not_actuals",
+  "hours_per_day": 8,
+  "scope": "1 IF; SALE EA JPY; tax excluded; no discount; design and local validation only",
+  "exclusions": [
+    "環境構築・実SAP接続・ライセンス",
+    "返品・箱換算・税・外貨の実装",
+    "稼働支援"
+  ],
+  "open_decisions": [
+    {
+      "id": "AMT-MEANING",
+      "owner": "顧客業務責任者",
+      "due": "設計確定前",
+      "status": "open",
+      "impact": "W03〜W06の確定を保留"
+    },
+    {
+      "id": "TARGET-API",
+      "owner": "導入担当と顧客責任者",
+      "due": "設計確定前",
+      "status": "open",
+      "impact": "正式API・版・国・権限確認まで実装確定不可"
+    }
+  ],
+  "rows": [
+    {
+      "id": "W01",
+      "task": "業務・意味確認",
+      "deliverable": "質問票・承認記録",
+      "owner": "顧客業務責任者＋導入担当",
+      "quantity": 4,
+      "traditional_unit_hours": 4,
+      "ai_unit_hours": 4,
+      "basis": "4論点×4人時",
+      "depends_on": []
+    },
+    {
+      "id": "W02",
+      "task": "標準適合・送信先仕様調査",
+      "deliverable": "適合表・API候補・適用条件",
+      "owner": "導入担当",
+      "quantity": 3,
+      "traditional_unit_hours": 4,
+      "ai_unit_hours": 4,
+      "basis": "3調査単位×4人時",
+      "depends_on": []
+    },
+    {
+      "id": "W03",
+      "task": "マッピング設計",
+      "deliverable": "項目意味・変換・保留条件",
+      "owner": "IF設計担当",
+      "quantity": 4,
+      "traditional_unit_hours": 3,
+      "ai_unit_hours": 2,
+      "basis": "4ルール群×単位工数",
+      "depends_on": [
+        "W01",
+        "W02"
+      ]
+    },
+    {
+      "id": "W04",
+      "task": "変換実装",
+      "deliverable": "変換コード・エラー処理",
+      "owner": "実装担当",
+      "quantity": 2,
+      "traditional_unit_hours": 8,
+      "ai_unit_hours": 5,
+      "basis": "2実装単位×単位工数",
+      "depends_on": [
+        "W03"
+      ]
+    },
+    {
+      "id": "W05",
+      "task": "正常・例外テスト",
+      "deliverable": "独立期待値・検査記録",
+      "owner": "テスト担当",
+      "quantity": 4,
+      "traditional_unit_hours": 4,
+      "ai_unit_hours": 3,
+      "basis": "4試験群×単位工数",
+      "depends_on": [
+        "W04"
+      ]
+    },
+    {
+      "id": "W06",
+      "task": "独立レビュー・照合",
+      "deliverable": "差分・未解決・承認資料",
+      "owner": "検証担当",
+      "quantity": 2,
+      "traditional_unit_hours": 4,
+      "ai_unit_hours": 5,
+      "basis": "2レビュー単位×単位工数",
+      "depends_on": [
+        "W05"
+      ]
+    },
+    {
+      "id": "W07",
+      "task": "AI利用準備・運用",
+      "deliverable": "許可・環境・指示・記録",
+      "owner": "AI運用担当",
+      "quantity": 2,
+      "traditional_unit_hours": 0,
+      "ai_unit_hours": 4,
+      "basis": "2準備運用単位×4人時（AIのみ）",
+      "depends_on": []
+    },
+    {
+      "id": "W08",
+      "task": "変更管理・調整",
+      "deliverable": "前提差分・期限・判断記録",
+      "owner": "PM",
+      "quantity": 2,
+      "traditional_unit_hours": 4,
+      "ai_unit_hours": 4,
+      "basis": "2調整単位×4人時",
+      "depends_on": []
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "BASE",
+      "both_add": 0,
+      "ai_add": 0,
+      "expected": [
+        88,
+        84
+      ]
+    },
+    {
+      "id": "MEANING",
+      "both_add": 12,
+      "ai_add": 0,
+      "expected": [
+        100,
+        96
+      ]
+    },
+    {
+      "id": "AI_REVIEW",
+      "both_add": 0,
+      "ai_add": 12,
+      "expected": [
+        88,
+        96
+      ]
+    },
+    {
+      "id": "BOTH",
+      "both_add": 12,
+      "ai_add": 12,
+      "expected": [
+        100,
+        108
+      ]
+    }
+  ]
+}

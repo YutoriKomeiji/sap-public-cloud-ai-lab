@@ -1,0 +1,401 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V01-EXEC",
+  "volume_id": "V01",
+  "revision": 1,
+  "chapter_ref": "V01:06",
+  "context": {
+    "purpose": "承認済み業務判断を制御付き操作と結果照合へ接続する",
+    "product": "SAP S/4HANA Cloud Public Edition (learning target only)",
+    "country": "JP (synthetic)",
+    "release": null,
+    "scope_id": null,
+    "environment": "synthetic_only",
+    "excluded": [
+      "SAP実機操作",
+      "真正承認の認証",
+      "並行dispatch",
+      "汎用クラッシュ耐性の保証"
+    ]
+  },
+  "intake": [
+    {
+      "id": "X01",
+      "owner": "業務責任者",
+      "question": "対象決定・版・業務期待値・未決は何か",
+      "evidence": "承認済み決定台帳"
+    },
+    {
+      "id": "X02",
+      "owner": "実習ホスト管理者",
+      "question": "対象インスタンス・journal・ブラウザの排他所有・許可範囲は何か",
+      "evidence": "実行環境記録"
+    },
+    {
+      "id": "X03",
+      "owner": "独立承認者",
+      "question": "操作前状態・正確なplan・期待効果・対象を承認するか",
+      "evidence": "人間承認。真正性は外部責務"
+    },
+    {
+      "id": "X04",
+      "owner": "QA・復旧担当",
+      "question": "結果不明/不一致時に何を照合し誰が修復・再開を決めるか",
+      "evidence": "操作ID・journal・読戻し・期待値"
+    }
+  ],
+  "options": [
+    {
+      "route": "plan_only",
+      "when": "承認なし/ホスト準備前",
+      "next": "差分・期待状態の提案"
+    },
+    {
+      "route": "synthetic_dispatch_candidate",
+      "when": "対象・版・承認・履歴・事前状態一致",
+      "next": "信頼ホストが予約→単一操作→照合"
+    },
+    {
+      "route": "reconcile_only",
+      "when": "同一IDの未解決intentあり",
+      "next": "読取と照合のみ。再送しない"
+    },
+    {
+      "route": "hold",
+      "when": "対象違い・履歴不一致・他ID未解決・結果不明",
+      "next": "証拠保全、権限者へ"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "X01",
+      "to": [
+        "plan",
+        "expected"
+      ]
+    },
+    {
+      "from": "X02",
+      "to": [
+        "port",
+        "journal",
+        "target"
+      ]
+    },
+    {
+      "from": "X03",
+      "to": [
+        "dispatch"
+      ]
+    },
+    {
+      "from": "X04",
+      "to": [
+        "verification",
+        "repair",
+        "resume"
+      ]
+    }
+  ],
+  "execution": {
+    "formal_sap_activity": null,
+    "implementations": {
+      "python": {
+        "path": "volumes/v01/lab/trusted-executor.py",
+        "keys": [
+          "environment",
+          "target",
+          "decision_id",
+          "decision_revision",
+          "id",
+          "kind",
+          "revision",
+          "qty",
+          "price"
+        ],
+        "approval": "trusted host callback; not AI payload",
+        "target": "port.target",
+        "journal": "volumes/v01/lab/operation-journal.py"
+      },
+      "javascript": {
+        "path": "volumes/v01/lab/approved-operation.mjs",
+        "keys": [
+          "environment",
+          "decision_id",
+          "decision_revision",
+          "id",
+          "kind",
+          "revision",
+          "qty",
+          "price"
+        ],
+        "approval": "fixture approval object",
+        "limits": "初期参照モデル、targetなし、永続化は呼出側責務"
+      }
+    },
+    "operation_fields": {
+      "environment": "synthetic_only",
+      "target": "host-owned instance ID (Python only)",
+      "decision_id": "string",
+      "decision_revision": "nonnegative safe integer",
+      "id": "A-Z/0-9/hyphen 1-40",
+      "kind": "configure|receipt|issue",
+      "revision": "nonnegative safe integer",
+      "qty": "nonnegative safe integer; positive movement",
+      "price": "nonnegative safe integer; receipt/configure=0"
+    },
+    "sequence": [
+      "決定と対象・履歴を確認",
+      "操作前状態から独立期待値を生成",
+      "人間の承認",
+      "状態変化を再確認（Python）",
+      "journal予約",
+      "単一dispatch",
+      "応答とは独立した読戻し",
+      "検証または保留"
+    ],
+    "statuses_python": [
+      {
+        "status": "human_gate",
+        "next": "別の承認者へ。dispatchなし"
+      },
+      {
+        "status": "stale_or_unapproved_decision",
+        "next": "現行決定・承認を照合"
+      },
+      {
+        "status": "decision_mismatch",
+        "next": "業務条件に合う提案を作り直す"
+      },
+      {
+        "status": "target_hold",
+        "next": "同一対象とjournalの対応を調査"
+      },
+      {
+        "status": "history_hold",
+        "next": "既存確定履歴と現在状態を照合"
+      },
+      {
+        "status": "lane_hold",
+        "next": "未解決操作を先に照合"
+      },
+      {
+        "status": "result_unknown",
+        "next": "同一IDを読み戻す。再送禁止"
+      },
+      {
+        "status": "effect_mismatch",
+        "next": "実際の影響と期待値差分を保全、修復は別承認"
+      },
+      {
+        "status": "effect_verified",
+        "next": "操作結果を記録。業務合格は別"
+      },
+      {
+        "status": "already_verified",
+        "next": "再dispatchなし"
+      },
+      {
+        "status": "unattributed_effect",
+        "next": "未知の外部効果を調査"
+      },
+      {
+        "status": "state_changed",
+        "next": "前提が変わったため再計画"
+      }
+    ],
+    "status_js_only": "stale_or_changed",
+    "recovery": "未解決intentは同一ID照合のみ。他IDを止める。取消や修復・再開は別判断。ホストの認証・排他・決定/対象凍結・永続的対象結合を別途実装検証。",
+    "reader_route": "基本: AIの操作提案と独立期待値を人間が照合、モック操作は人間が実施。Pythonオフライン実行制御を再現。発展: 実GUI統合は未検証、許可済み環境に限る。AI直接操作の保証なし。"
+  },
+  "deliverables": {
+    "plan_contract": {
+      "python": [
+        "environment",
+        "target",
+        "decision_id",
+        "decision_revision",
+        "id",
+        "kind",
+        "revision",
+        "qty",
+        "price"
+      ],
+      "javascript": [
+        "environment",
+        "decision_id",
+        "decision_revision",
+        "id",
+        "kind",
+        "revision",
+        "qty",
+        "price"
+      ]
+    },
+    "expected_state": [
+      "revision",
+      "configured",
+      "stock",
+      "sales"
+    ],
+    "journal_fields": [
+      "id",
+      "plan",
+      "expected",
+      "verified"
+    ],
+    "receipt": [
+      "operation_id",
+      "target",
+      "decision_revision",
+      "status",
+      "observed_state",
+      "verification_obligations",
+      "remaining_responsibility"
+    ],
+    "estimate": {
+      "wbs": [
+        "対象環境・権限準備",
+        "承認UI",
+        "操作・journal",
+        "独立照合",
+        "障害再現",
+        "修復計画",
+        "運用"
+      ],
+      "basis": "操作種類、例外、照合対象、承認介入回数。削減率は未測定"
+    }
+  },
+  "failure": [
+    {
+      "signal": "通信切断を未実行と判断して再送",
+      "response": "intent保留、同一IDを読み戻す"
+    },
+    {
+      "signal": "別IDに変えれば実行できると考える",
+      "response": "lane_hold維持"
+    },
+    {
+      "signal": "成功応答だけで業務合格",
+      "response": "状態・payload・独立業務期待値を分離検査"
+    },
+    {
+      "signal": "journalの予約を外部排他保証とみなす",
+      "response": "信頼ホスト単一所有・排他・対象結合を別検証"
+    },
+    {
+      "signal": "AIが承認を生成",
+      "response": "人間ゲートへ戻す"
+    }
+  ],
+  "verification": {
+    "source_refs": [
+      "volumes/v01/lab/trusted-executor.py",
+      "volumes/v01/lab/approved-operation.mjs",
+      "volumes/v01/lab/operation-journal.py",
+      "volumes/v01/lab/browser-port.py",
+      "volumes/v01/lab/human-operated-lab.py"
+    ],
+    "normal": "予約前dispatchなし、同一ID・payload・期待状態一致でeffect_verified",
+    "negative": [
+      "human_gate",
+      "stale_or_unapproved_decision",
+      "decision_mismatch",
+      "target_hold",
+      "history_hold",
+      "lane_hold",
+      "result_unknown",
+      "effect_mismatch",
+      "unattributed_effect",
+      "state_changed"
+    ],
+    "prior_results": {
+      "sqlite": "11/11",
+      "fake_port": "17/17",
+      "browser_integration_fake_port": "14/14",
+      "fixed_gui": "not_run 11",
+      "real_browser_sqlite": "not_run 14",
+      "real_ai": "not_run",
+      "sap": "not_run"
+    },
+    "review_owner": "独立QA・実習ホスト管理者",
+    "resume": "未解決効果の照合と履歴整合、残余影響の判断、必要な再承認後。"
+  },
+  "evidence": {
+    "type": "synthetic_design",
+    "fixtures": [
+      {
+        "path": "volumes/v01/lab/trusted-executor.py",
+        "blob": "4bb26cd677f6887fa09f6fe6dd5af9255fe070e9"
+      },
+      {
+        "path": "volumes/v01/lab/approved-operation.mjs",
+        "blob": "5b1390e0bf520ad3d3e59fd1d8d3893cadabb9a7"
+      },
+      {
+        "path": "volumes/v01/lab/operation-journal.py",
+        "blob": "d663f15ae15fa54af1ac57bd88d67fb11fadb51b"
+      },
+      {
+        "path": "volumes/v01/lab/browser-port.py",
+        "blob": "df758726dec968b2212696bba1c60028b91e1378"
+      },
+      {
+        "path": "volumes/v01/lab/human-operated-lab.py",
+        "blob": "5b15b7076e5bb75e1a42ae1e6fc691b26de09f0d"
+      }
+    ],
+    "unverified": [
+      "今回Python/JS再実行",
+      "真正承認",
+      "排他強制",
+      "対象IDの外部永続結合",
+      "実GUI",
+      "実AI",
+      "SAP実機"
+    ],
+    "source_register": "volumes/v01/sources.md"
+  },
+  "agent_contract": {
+    "input_schema": {
+      "decision": "object",
+      "observed_state": "object",
+      "target": "host-provided",
+      "grant": "object"
+    },
+    "output_schema": {
+      "plan": "exact Python nine keys or explicit JS eight-key model",
+      "expected": "object",
+      "verification": "object",
+      "unknowns": "array"
+    },
+    "trace": [
+      "operation_id",
+      "target",
+      "decision_id",
+      "decision_revision",
+      "revision",
+      "approval_ref"
+    ],
+    "forbidden": [
+      "sap_write",
+      "self_approval",
+      "unconditional_retry",
+      "parallel_dispatch",
+      "external_send"
+    ],
+    "human_gate": [
+      "操作の承認",
+      "修復・再開判断",
+      "実SAP・権限・外部送信"
+    ],
+    "on_failure": "停止、同一ID読戻し、証拠保全。非依存の設計作業は継続。"
+  },
+  "book_ref": {
+    "volume": "V01",
+    "chapter": "06",
+    "book_url": null,
+    "reference_status": "release_candidate"
+  },
+  "path_base": "repository_root"
+}

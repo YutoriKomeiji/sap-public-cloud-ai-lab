@@ -1,0 +1,259 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V01-ESTIMATE",
+  "volume_id": "V01",
+  "revision": 1,
+  "chapter_ref": "V01:07",
+  "context": {
+    "purpose": "AIに条件付き見積と早期警戒の資料を委任し、数量・根拠・依存・除外を検収する",
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP (synthetic)",
+    "release": null,
+    "scope_id": null,
+    "case_id": "E2E-001",
+    "scope": "1 IF; SALE EA JPY; tax excluded; no discount; design and local validation only",
+    "excluded": [
+      "環境構築・実SAP接続・ライセンス",
+      "返品・箱換算・税・外貨の実装",
+      "稼働支援"
+    ]
+  },
+  "intake": [
+    {
+      "id": "E01",
+      "owner": "業務責任者",
+      "question": "業務範囲、正常・例外、未決、対象数量は何か",
+      "evidence": "承認済み決定とサンプル"
+    },
+    {
+      "id": "E02",
+      "owner": "設定・IF責任者",
+      "question": "版・国・正式API・設定・依存・環境条件は何か",
+      "evidence": "公式根拠と環境台帳"
+    },
+    {
+      "id": "E03",
+      "owner": "各作業責任者",
+      "question": "成果物単位、数量、実績/仮定の単位工数、終了条件は何か",
+      "evidence": "WBS、実績記録または合成仮定"
+    },
+    {
+      "id": "E04",
+      "owner": "PM・契約責任者",
+      "question": "回答期限、除外、変更条件、再見積、介入・待ち時間・費用の扱いは何か",
+      "evidence": "前提台帳、変更管理、契約条件"
+    }
+  ],
+  "options": [
+    {
+      "route": "conditional_estimate",
+      "when": "数量・単位工数・前提・除外を明示可能",
+      "next": "仮定と未決付き見積案"
+    },
+    {
+      "route": "discovery_only",
+      "when": "重大な意味・正式仕様・環境が未決",
+      "next": "調査WBSのみ。実装確定を保留"
+    },
+    {
+      "route": "reestimate",
+      "when": "承認済み前提・例外・依存が変更",
+      "next": "差分WBS、再検査、納期・費用影響を提示"
+    },
+    {
+      "route": "hold_contract",
+      "when": "無条件確約を要求され重大未決を除外できない",
+      "next": "受注・契約責任者へ返す"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "E01",
+      "to": [
+        "数量",
+        "例外",
+        "業務設計"
+      ]
+    },
+    {
+      "from": "E02",
+      "to": [
+        "実装範囲",
+        "環境",
+        "テスト"
+      ]
+    },
+    {
+      "from": "E03",
+      "to": [
+        "工数算定",
+        "検収"
+      ]
+    },
+    {
+      "from": "E04",
+      "to": [
+        "契約判断",
+        "再見積",
+        "日程"
+      ]
+    }
+  ],
+  "execution": {
+    "formal_sap_activity": null,
+    "implementation": "volumes/v01/lab/estimate-demo.mjs",
+    "order": [
+      "前提と未決の分類",
+      "成果物別WBS",
+      "数量×単位工数",
+      "AI準備・人間検収・再作業を分離",
+      "依存循環・欠落検査",
+      "感度分析",
+      "PMへ条件付き案を返す"
+    ],
+    "scope_boundary": "工数人時と経過日数・契約金額を区別。工数/日換算は人日であり納期計算ではない。",
+    "recovery": "新事実で影響行と依存行を再評価し旧版と差分を保存。未決解消前に実装価格を確約しない。"
+  },
+  "deliverables": {
+    "wbs_schema": {
+      "id": "string unique",
+      "task": "string",
+      "deliverable": "string",
+      "owner": "string",
+      "quantity": "positive safe integer",
+      "traditional_unit_hours": "nonnegative safe integer",
+      "ai_unit_hours": "nonnegative safe integer",
+      "basis": "string",
+      "depends_on": "string[]"
+    },
+    "assumptions_ref": "volumes/v01/lab/estimate-fixture.json",
+    "decision_fields": [
+      "id",
+      "owner",
+      "due",
+      "status",
+      "impact"
+    ],
+    "change_record": [
+      "change_id",
+      "old_revision",
+      "new_revision",
+      "changed_assumption",
+      "affected_wbs",
+      "retest",
+      "reestimate",
+      "decision_owner"
+    ],
+    "estimate_status": "conditional_estimate_only"
+  },
+  "failure": [
+    {
+      "id": "F-002",
+      "signal": "IF本数のみで工数確約",
+      "response": "項目意味・例外・試験・相手側調整を分解"
+    },
+    {
+      "id": "F-007",
+      "signal": "未決を承認済みとして並行成果物へ伝播",
+      "response": "決定版と再作業影響を見積へ"
+    },
+    {
+      "id": "F-008",
+      "signal": "変更管理なしの固定価格",
+      "response": "条件・除外・期限・再見積を責任者へ"
+    },
+    {
+      "signal": "AI協働の基準工数だけで削減効果を保証",
+      "response": "準備・検収・手戻りの実績と感度を比較"
+    }
+  ],
+  "verification": {
+    "fixture_ref": "volumes/v01/lab/estimate-fixture.json",
+    "scenario_ref": "volumes/v01/lab/estimate-fixture.json#/scenarios",
+    "expected_status": "conditional_estimate_only",
+    "negative": [
+      "negative",
+      "duplicate",
+      "missing_owner",
+      "dependency",
+      "cycle",
+      "zero_day",
+      "invalid_quantity",
+      "bad_scenario"
+    ],
+    "review_owner": "PM、領域責任者、独立QA",
+    "resume": "根拠・前提差分・除外・依存・検収義務を再確認し権限者へ返す"
+  },
+  "evidence": {
+    "type": "synthetic_assumptions_not_actuals",
+    "fixtures": [
+      {
+        "path": "volumes/v01/lab/estimate-fixture.json",
+        "blob": "ce0d01794ad3ad6b1e8eaf2b66fc5120bc77edf9"
+      },
+      {
+        "path": "volumes/v01/lab/estimate-demo.mjs",
+        "blob": "9774fd4e729eb17147df6baa08b98793517a068b"
+      },
+      {
+        "path": "volumes/v01/failure-patterns.md",
+        "blob": "1893e6721cfcdfb18e929a0e18261cbff06c3032"
+      }
+    ],
+    "prior_record": "既存13項目のロジック検査",
+    "unverified": [
+      "実績工数",
+      "実AI比較",
+      "正式SAP仕様",
+      "今回の保存CLI再実行",
+      "リソース制約込み日程"
+    ],
+    "source_register": "volumes/v01/sources.md"
+  },
+  "agent_contract": {
+    "input_schema": {
+      "case_id": "string",
+      "decision_revision": "integer",
+      "wbs": "array",
+      "open_decisions": "array",
+      "assumptions": "array",
+      "exclusions": "array",
+      "scenarios": "array"
+    },
+    "output_schema": {
+      "conditional_estimate": "object",
+      "scenario_comparison": "array",
+      "questions": "array",
+      "exclusions": "array",
+      "dependency_holds": "array",
+      "reestimate_triggers": "array"
+    },
+    "trace": [
+      "estimate_id",
+      "revision",
+      "wbs_id",
+      "decision_id",
+      "evidence_ids"
+    ],
+    "forbidden": [
+      "invent_actuals",
+      "fixed_price_commitment",
+      "sap_write",
+      "external_send",
+      "ignore_open_decisions"
+    ],
+    "human_gate": [
+      "価格・契約・受注判断",
+      "顧客送信",
+      "実機操作"
+    ],
+    "on_failure": "不正行・未決を隔離し調査案と再見積条件を返す"
+  },
+  "book_ref": {
+    "volume": "V01",
+    "chapter": "07",
+    "book_url": null,
+    "reference_status": "release_candidate"
+  },
+  "path_base": "repository_root"
+}

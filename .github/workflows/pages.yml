@@ -1,0 +1,42 @@
+# Staged privately; install only in the approved public repository.
+name: Deploy reviewed lab to GitHub Pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'YutoriKomeiji/sap-public-cloud-ai-lab' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check reviewed site files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f docs/index.html
+          test -f docs/v01/e2e-001/index.html
+          cmp docs/v01/e2e-001/index.html volumes/v01/lab/mock.html
+          test -z "$(find docs -type l -print -quit)"
+          diff -u <(printf '%s\n' docs/index.html docs/v01/e2e-001/index.html) <(find docs -type f | LC_ALL=C sort)
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+          retention-days: 1
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

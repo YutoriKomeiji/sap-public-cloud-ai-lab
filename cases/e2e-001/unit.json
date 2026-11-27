@@ -1,0 +1,101 @@
+{
+  "unit_id": "E2E-001",
+  "status": "SYNTHETIC_NOT_SAP_EXECUTED",
+  "purpose": "国内卸売の仕入・在庫・販売を一貫して照合する",
+  "context": {
+    "country": "JP",
+    "currency": "JPY",
+    "release_candidate": "2608",
+    "tenant_release": null,
+    "scope_ids": null,
+    "company": "例示商事"
+  },
+  "sources": [
+    "SAP-02",
+    "SAP-03",
+    "SAP-04",
+    "SAP-06"
+  ],
+  "prerequisites": [
+    "業務責任者による取引順序の確認",
+    "対象国・scope・権限の確認"
+  ],
+  "questions": [
+    "受入検査は必要か",
+    "所有権移転と請求締めはいつか",
+    "評価・税・返品の扱いは何か"
+  ],
+  "decisions": [
+    {
+      "id": "D-001",
+      "decision": "教材上の税・諸掛・値引を除外",
+      "status": "synthetic_assumption"
+    },
+    {
+      "id": "D-002",
+      "decision": "SAP勘定決定・評価方法",
+      "status": "unresolved"
+    }
+  ],
+  "configuration": {
+    "status": "unverified",
+    "values": null
+  },
+  "fixture": {
+    "product": "A",
+    "supplier": "V",
+    "customer": "C",
+    "opening_qty": 0,
+    "receipts": [
+      {
+        "id": "GR-001",
+        "qty": 10,
+        "unit_price_jpy": 100
+      }
+    ],
+    "issues": [
+      {
+        "id": "GI-001",
+        "qty": 3,
+        "unit_price_jpy": 150
+      }
+    ]
+  },
+  "expected": {
+    "after_receipt_qty": 10,
+    "ending_qty": 7,
+    "net_sales_jpy": 450,
+    "accounting_entries": null
+  },
+  "estimate": {
+    "status": "not_measured",
+    "work_packages": [
+      "要件・scope",
+      "組織と会計",
+      "データと移行",
+      "テスト",
+      "例外と復旧",
+      "AI準備・検査",
+      "教育と切替"
+    ]
+  },
+  "risk": [
+    "未確認のscope・SAP項目を確定扱い",
+    "税・評価の単純化を実案件へ転用",
+    "結果不明の書込を再送"
+  ],
+  "execution": {
+    "allowed": "offline_only",
+    "sap_write_authorized": false,
+    "unknown_write_result": "stop_and_reconcile",
+    "human_gate": [
+      "SAP実機書込",
+      "顧客業務判断",
+      "本番反映"
+    ]
+  },
+  "evidence": {
+    "offline": "8_case_validation_pass",
+    "sap": "not_executed"
+  }
+}
