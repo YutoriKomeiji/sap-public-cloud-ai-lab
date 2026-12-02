@@ -10,7 +10,10 @@
 - [公式資料の参照一覧](volumes/v01/sources.md)
 - [失敗案件の合成ケース集](volumes/v01/failure-patterns.md)
 
-書籍へのリンク、GitHub PagesのURL、公開版の識別子は実公開を確認してから追記します。
+- 書籍：[『SAP Cloud × AI コンサル実務の虎の巻』第1巻「AIと始めるSAP導入」（Zenn Books）](https://zenn.dev/dantarg/books/sap-public-cloud-ai-v01)
+- 実習サイト：[SAP Public Cloud AI Lab](https://yutorikomeiji.github.io/sap-public-cloud-ai-lab/)
+
+公開版の識別子は実公開を確認してから追記します。
 
 ## AIへ渡す教材を選ぶ
 
