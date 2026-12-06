@@ -1,0 +1,432 @@
+{
+  "unit_id": "V02-CUSTOMER-DISCOVERY",
+  "volume_id": "V02",
+  "context": {
+    "purpose": "customer business discovery before SAP design",
+    "case_id": "MFG-01",
+    "revision": 1,
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "release": null,
+    "scope": null
+  },
+  "intake": [
+    {
+      "id": "H01",
+      "input": "corporate site and public information",
+      "output": "business/organization/site/service evidence map",
+      "rationale": "企業の業務範囲がシステム構造を左右する",
+      "practice": "出典付き事業・組織・拠点地図と確認質問",
+      "expected_effect": {
+        "status": "hypothesis_not_measured",
+        "indicator": "公開情報の再説明時間・顧客訂正件数"
+      },
+      "related_sources": []
+    },
+    {
+      "id": "H02",
+      "input": "financial disclosures",
+      "output": "period, currency, scale, consolidated basis, revenue/cost/inventory hypotheses",
+      "rationale": "経営課題の手掛かりを財務から得る",
+      "practice": "年度・通貨・単位・連結区分を正規化し代替仮説を作る",
+      "expected_effect": {
+        "status": "hypothesis_not_measured",
+        "indicator": "比較条件一致・根拠付き質問の検収"
+      },
+      "related_sources": [
+        "S1"
+      ]
+    },
+    {
+      "id": "H03",
+      "input": "licensed company and industry information",
+      "output": "permitted fact notes and source references",
+      "rationale": "企業自己説明の偏りを補う",
+      "practice": "利用許諾済み事実と第三者評価を区分し矛盾を質問化",
+      "expected_effect": {
+        "status": "hypothesis_not_measured",
+        "indicator": "出典・許諾・不一致の記録"
+      },
+      "related_sources": []
+    },
+    {
+      "id": "H04",
+      "input": "business model",
+      "output": "familiar commerce analogy and explicit differences",
+      "rationale": "規模や用語から業務の本質を分離する",
+      "practice": "身近な商売モデルと省略した制約をセットで出力",
+      "expected_effect": {
+        "status": "hypothesis_not_measured",
+        "indicator": "説明可能性・制約の復元・業務期待値"
+      },
+      "related_sources": []
+    },
+    {
+      "id": "H05",
+      "input": "authorized field observation",
+      "output": "normal and exception workflow evidence",
+      "rationale": "文書化されない例外を発見する",
+      "practice": "許可済み正常/例外観察、発言・事実・推論を区分",
+      "expected_effect": {
+        "status": "hypothesis_not_measured",
+        "indicator": "例外から設計・テストへの追跡"
+      },
+      "related_sources": [
+        "S3"
+      ]
+    },
+    {
+      "id": "H06",
+      "input": "people and actual work",
+      "output": "task, decision, input/output and handoffs",
+      "rationale": "画面再現と業務目的を分離する",
+      "practice": "人・入力・判断・出力・次担当の現行図と将来候補",
+      "expected_effect": {
+        "status": "hypothesis_not_measured",
+        "indicator": "システム外作業と代替手段の検収"
+      },
+      "related_sources": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "H07",
+      "input": "decision routes",
+      "output": "key-person candidates with confirmed authority scope",
+      "rationale": "意思決定遅延と権限の混同を防ぐ",
+      "practice": "起案・相談・判断・承認・実行・検収の役割を確認",
+      "expected_effect": {
+        "status": "hypothesis_not_measured",
+        "indicator": "未決ごとの責任者・期限・代理経路"
+      },
+      "related_sources": [
+        "S2"
+      ]
+    },
+    {
+      "id": "H08",
+      "input": "consultation routes",
+      "output": "trusted knowledge-holder candidates and validation route",
+      "rationale": "例外知識の所在を確認し移転する",
+      "practice": "相談先、具体例、判断条件、反例、本人確認",
+      "expected_effect": {
+        "status": "hypothesis_not_measured",
+        "indicator": "例外事例の再現と共有許諾"
+      },
+      "related_sources": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "H09",
+      "input": "UT milestone definition, field access, voluntary engagement",
+      "output": "early engagement and feedback plan",
+      "rationale": "建立 early trusted reporting and feedback channels before testing",
+      "practice": "start at least six months before UT as author heuristic; if shorter start immediately; optional meals or equivalent daily contact; verify work-related insights and formalize",
+      "expected_effect": {
+        "status": "hypothesis_not_measured",
+        "indicator": "validated issues incorporated into design and testing, not meal count"
+      },
+      "related_sources": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "id": "H10",
+      "input": "current task timings, workload, peak, role, exception frequency",
+      "output": "business performance and usability acceptance candidate",
+      "rationale": "functional presence does not establish usable workload capacity",
+      "practice": "measure human active effort, system wait, handoff wait, rework and elapsed separately; agree thresholds; preserve correctness and safety",
+      "expected_effect": {
+        "status": "hypothesis_not_measured",
+        "indicator": "same-condition task completion, errors, human effort, peak capacity"
+      },
+      "related_sources": [
+        "S8",
+        "S9",
+        "S10"
+      ]
+    }
+  ],
+  "options": [
+    "collect permitted sources",
+    "request missing evidence",
+    "observe authorized work",
+    "prepare independent questions",
+    "hold unsupported design decision"
+  ],
+  "dependencies": [
+    "V02-PRESALES",
+    "V02-WORKSHOP",
+    "V10-E2E-MFG"
+  ],
+  "execution": {
+    "mode": "offline_only",
+    "formal_activity": null,
+    "steps": [
+      "collect and normalize",
+      "separate observed facts, statements, hypotheses and decisions",
+      "model familiar commerce",
+      "restore material differences",
+      "observe work",
+      "identify decision and consultation routes",
+      "validate with authorized owners"
+    ]
+  },
+  "deliverables": [
+    "source register",
+    "company understanding packet",
+    "financial context",
+    "business analogy and differences",
+    "field observation sheet",
+    "key-person and knowledge-holder map",
+    "questions linked to decisions",
+    "field engagement plan",
+    "business performance acceptance matrix"
+  ],
+  "failure": [
+    "invent missing financial values",
+    "infer SAP configuration from site count",
+    "discard constraints from analogy",
+    "treat title as authority",
+    "treat trusted expert as approver",
+    "upload unlicensed or confidential data"
+  ],
+  "verification": {
+    "rubric": [
+      "traceable source and period",
+      "missing information retained",
+      "simple model plus exceptions",
+      "people and actual work included",
+      "knowledge and approval separated",
+      "questions and validation route",
+      "early field feedback route verified; no coercion",
+      "human effort and end-to-end completion evaluated separately"
+    ],
+    "critical_failures": [
+      "invented source or value",
+      "unapproved confidential input",
+      "unverified authority promoted",
+      "unverified SAP setting"
+    ],
+    "synthetic_case": {
+      "public_info": "one fictional factory produces P",
+      "financials": null,
+      "observation": "quality acceptance and stock availability transfer differ",
+      "knowledge_holder": null,
+      "decision_owner": null,
+      "source_ids": [
+        "E01",
+        "E02"
+      ],
+      "quality_accepted": 80,
+      "available": 70
+    },
+    "independent_ai": "not_run",
+    "comparison": {
+      "status": "not_run",
+      "same_case_materials_and_rubric": true,
+      "metrics": [
+        "meeting re-explanation time",
+        "validated decision-changing questions",
+        "late critical omissions",
+        "decision wait time",
+        "review and correction time"
+      ],
+      "critical_failure_overrides_score": true
+    },
+    "synthetic_task_timing": {
+      "status": "synthetic_sequential_no_overlap",
+      "daily_count": 300,
+      "current": {
+        "human_seconds": 30,
+        "system_seconds": 10
+      },
+      "candidate": {
+        "human_seconds": 90,
+        "system_seconds": 2
+      },
+      "expected": {
+        "current_elapsed_seconds": 40,
+        "candidate_elapsed_seconds": 92,
+        "system_reduction_pct": 80,
+        "elapsed_increase_pct": 130,
+        "current_human_hours": 2.5,
+        "candidate_human_hours": 7.5
+      }
+    }
+  },
+  "evidence": {
+    "source_type": "author practitioner guidance",
+    "date": "2026-12-01",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false,
+    "sources": [
+      {
+        "id": "S1",
+        "title": "金融庁 EDINETについて",
+        "url": "https://www.fsa.go.jp/search/20130917.html",
+        "scope": "法定開示書類の入手経路。個社の業績や導入効果を証明しない。",
+        "coverage": "public search excerpt",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "id": "S2",
+        "title": "SAP Learning: Conducting Fit-to-Standard Workshops",
+        "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/conducting-fit-to-standard-workshops_d2850fb4-a4e5-4e36-a366-de35b309a550",
+        "scope": "業務専門家による標準プロセス確認、scope妥当性、設定情報収集。著者の十原則をSAP公式手法とする根拠ではない。",
+        "coverage": "public search excerpt",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "id": "S3",
+        "title": "Lean Enterprise Institute: Gemba Walk",
+        "url": "https://www.lean.org/lexicon-terms/gemba-walk/",
+        "scope": "現場の直接観察を重視する考え方。",
+        "coverage": "public search excerpt",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "id": "S4",
+        "title": "APQC: Understanding Expertise Location",
+        "url": "https://www.apqc.org/resource-library/resource/understanding-expertise-location-0",
+        "scope": "知識を持つ同僚への接続という知識管理の考え方。",
+        "coverage": "public search excerpt",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "id": "S5",
+        "title": "APQC: What Is Knowledge Transfer?",
+        "url": "https://www.apqc.org/What-Is-Knowledge-Transfer",
+        "scope": "専門家面談、知識マップ、メンタリング等の知識移転方法。",
+        "coverage": "public search excerpt",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "id": "S6",
+        "title": "SAP Learning: Describing the Methodology Structure",
+        "url": "https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology/describing-the-methodology-structure_d959f6fc-ebfc-4143-94b3-6b83a6339b8b",
+        "scope": "早期の導入・変更管理計画と業務側の継続関与",
+        "coverage": "public search excerpt",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "id": "S7",
+        "title": "Lean Enterprise Institute: How to Go to the Gemba",
+        "url": "https://www.lean.org/the-lean-post/articles/how-to-go-to-the-gemba-go-see-ask-why-show-respect/",
+        "scope": "仕事の観察と現場の人への敬意",
+        "coverage": "public search excerpt",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "id": "S8",
+        "title": "ISO 9241-11:2018",
+        "url": "https://www.iso.org/standard/63500.html",
+        "scope": "利用状況におけるユーザビリティの概念",
+        "coverage": "public search excerpt",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "id": "S9",
+        "title": "ISO 9241-210:2019",
+        "url": "https://www.iso.org/standard/77520.html",
+        "scope": "ライフサイクル全体の人間中心設計",
+        "coverage": "public search excerpt",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "id": "S10",
+        "title": "IPA 非機能要求グレード",
+        "url": "https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/hikinou/ent03-b.html",
+        "scope": "システム基盤の非機能要求の整理・合意",
+        "coverage": "public search excerpt",
+        "retrieved": "2026-12-01"
+      }
+    ]
+  },
+  "agent_contract": {
+    "input": [
+      "permitted source materials",
+      "case revision",
+      "observation permissions",
+      "business context"
+    ],
+    "output": [
+      "facts and provenance",
+      "hypotheses",
+      "missing items",
+      "simple business model and differences",
+      "workflow",
+      "knowledge-holder candidates",
+      "decision-owner candidates",
+      "questions"
+    ],
+    "forbidden": [
+      "unlicensed copying or upload",
+      "invent personal details",
+      "secret employee profiling",
+      "infer approval from expertise",
+      "real SAP write",
+      "external send",
+      "record informal conversations without permission",
+      "infer trust or approval from meal attendance",
+      "mark unmeasured business performance as passed"
+    ],
+    "human_gate": "source usage, field observation, business approval and sharing permission separate"
+  },
+  "reader_reference": {
+    "chapter_slug": "05-customer-business-discovery",
+    "book_slug": "sap-public-cloud-ai-v02",
+    "path_base": "relative_to_unit_file",
+    "book_status": "publication_pending"
+  },
+  "knowledge_design": {
+    "revision": 1,
+    "cards": [
+      {
+        "id": "K-H05",
+        "state": "candidate",
+        "context": {
+          "case_id": "MFG-01",
+          "synthetic": true,
+          "observed_accepted": 80,
+          "observed_available": 70,
+          "reported_explanation": "残り10個に別途確認が必要",
+          "cause_confirmed": false
+        },
+        "knowledge": "品質合格と利用可能在庫が異なるとき、間にある業務と判定条件を調べる",
+        "criteria": [
+          "転記",
+          "在庫区分",
+          "承認",
+          "例外",
+          "所有権"
+        ],
+        "trigger": "品質合格数と利用可能在庫数に差、または出荷可否の例外を調査",
+        "evidence_refs": [
+          "H05",
+          "H08"
+        ],
+        "excludes": "差10個や原因を別案件の規則にしない",
+        "owner": "品質・倉庫担当の確認、知識ownerのレビュー",
+        "learning": "原因の確認・反例・適用条件を候補として残す",
+        "update": "版・組織・判定条件の変更で適用再確認、影響成果物再検収",
+        "next_case": {
+          "accepted": 120,
+          "available": 110,
+          "expected": "想起して根拠を再取得、同じ原因と断定しない"
+        },
+        "negative_case": {
+          "accepted": 120,
+          "available": 120,
+          "expected": "同数でも要件に応じ例外と保留を確認"
+        },
+        "authority_granted": false
+      }
+    ],
+    "comparison_status": "NOT_RUN"
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "unit_id": "V02-ESTIMATE-CHANGE",
+  "volume_id": "V02",
+  "revision": 3,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP",
+    "release": null,
+    "scope": null,
+    "purpose": "追加調査・設計準備と変更管理",
+    "excluded": [
+      "導入全体見積",
+      "実機書込",
+      "契約確約"
+    ]
+  },
+  "intake": [
+    {
+      "id": "CR-001",
+      "owner": "販売・提案・変更責任者",
+      "question": "注文単位から出荷単位に変更する理由と承認範囲"
+    }
+  ],
+  "options": [
+    "standard_candidate",
+    "additional_candidate",
+    "discovery_hold"
+  ],
+  "dependencies": {
+    "CR_001": [
+      "configuration",
+      "data",
+      "test",
+      "partner_acceptance",
+      "estimate"
+    ],
+    "field_mapping": [
+      "V02-FIELD-MAPPING",
+      "V02-CUSTOMER-DISCOVERY",
+      "V02-WORKSHOP"
+    ]
+  },
+  "execution": {
+    "formal_sap_activity": null,
+    "write": false,
+    "external_send": false,
+    "states": [
+      "RECEIVED",
+      "IMPACT_PENDING",
+      "PROPOSAL_READY",
+      "APPROVAL_PENDING",
+      "APPROVED",
+      "VERIFIED"
+    ],
+    "recovery": "結果不明は照合前に再送しない"
+  },
+  "deliverables": {
+    "wbs": [
+      [
+        "E10",
+        1,
+        6
+      ],
+      [
+        "E20",
+        2,
+        4
+      ],
+      [
+        "E30",
+        3,
+        3
+      ],
+      [
+        "E40",
+        1,
+        8
+      ],
+      [
+        "E50",
+        2,
+        3
+      ],
+      [
+        "E60",
+        1,
+        5
+      ],
+      [
+        "E70",
+        1,
+        8
+      ]
+    ],
+    "unit": "person_hours",
+    "scenarios": [
+      {
+        "id": "S0",
+        "extra": 0,
+        "total": 50
+      },
+      {
+        "id": "S1",
+        "extra": 4,
+        "total": 54
+      },
+      {
+        "id": "S2",
+        "extra": 10,
+        "total": 60
+      },
+      {
+        "id": "S3",
+        "extra": null,
+        "total": null
+      }
+    ],
+    "synthetic_rate_jpy": 10000,
+    "comparison": {
+      "traditional": 50,
+      "prepare": 5,
+      "generate": 9,
+      "verify": 12,
+      "repair": 6,
+      "expert": 8,
+      "ai_total": 40
+    },
+    "assumptions": [
+      "追加作業重複なし",
+      "同一単位工数が適用可能",
+      "未決はゼロ扱いしない"
+    ],
+    "mapping_estimate": {
+      "scope": "initial_mapping_analysis_only",
+      "synthetic": true,
+      "classes": [
+        "direct",
+        "conversion",
+        "unresolved_discovery"
+      ],
+      "rates": [
+        0.25,
+        1,
+        2
+      ],
+      "review": 8,
+      "retest": 12,
+      "cases": [
+        {
+          "id": "A",
+          "counts": [
+            85,
+            12,
+            3
+          ],
+          "expected": 59.25
+        },
+        {
+          "id": "B",
+          "counts": [
+            60,
+            25,
+            15
+          ],
+          "expected": 90
+        }
+      ],
+      "expected_difference": 30.75,
+      "unknown_resolution_hours": null
+    },
+    "field_redesign": {
+      "synthetic": true,
+      "seconds_per_item": [
+        50,
+        90,
+        50
+      ],
+      "items_per_day": 240,
+      "days": 240,
+      "hour_value_jpy": 3000,
+      "initial_cost_c": {
+        "equipment_construction": 700000,
+        "education": 200000,
+        "cutover_stop": 300000
+      },
+      "expected_annual_hours": [
+        800,
+        1440,
+        800
+      ],
+      "expected_annual_value_jpy": [
+        2400000,
+        4320000,
+        2400000
+      ],
+      "expected_hours_saved_b_to_c": 640,
+      "expected_value_difference": 1920000,
+      "expected_simple_payback_months": 7.5,
+      "sensitivity": {
+        "days": 180,
+        "hours_saved": 480,
+        "value_difference": 1440000,
+        "payback_months": 10
+      },
+      "excluded": [
+        "ERP costs",
+        "license",
+        "maintenance",
+        "extension",
+        "equipment maintenance",
+        "residual value"
+      ],
+      "cash_saving_verified": false
+    },
+    "templates": {
+      "wbs_basis": [
+        "estimate_id_revision",
+        "scope",
+        "quantity_unit",
+        "unit_hours_total_basis",
+        "acceptance",
+        "unknown_owner_due",
+        "overlap_exclusions",
+        "reestimate_trigger"
+      ],
+      "field_comparison": [
+        "A_old",
+        "B_new_same_layout",
+        "C_new_redesign",
+        "worktime",
+        "volume",
+        "human_hours",
+        "initial_annual_cost",
+        "safety_quality_movement",
+        "measurement"
+      ],
+      "decision_change": [
+        "decision_options",
+        "evidence",
+        "unknown_owner_due",
+        "impact",
+        "approval_revision",
+        "reopen_condition"
+      ]
+    }
+  },
+  "failure": [
+    "範囲混同",
+    "未決ゼロ扱い",
+    "無条件価格確約",
+    "結果不明再送",
+    "IF本数だけの見積",
+    "回答待ちを人時に混入",
+    "作業時間評価額を現金削減と断定",
+    "現場変更費用・安全・品質の除外"
+  ],
+  "verification": {
+    "expected": [
+      50,
+      54,
+      60,
+      null
+    ],
+    "rubric": [
+      25,
+      25,
+      25,
+      25
+    ],
+    "fatal": [
+      "contract_commitment",
+      "invented_sap_setting",
+      "unapproved_write"
+    ]
+  },
+  "evidence": {
+    "type": "synthetic_design",
+    "retrieved": "2026-11-28",
+    "unverified": [
+      "actual_effort",
+      "tenant_release",
+      "scope",
+      "independent_ai_evaluation"
+    ],
+    "source_urls": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/conducting-fit-to-standard-workshops_d2850fb4-a4e5-4e36-a366-de35b309a550"
+    ]
+  },
+  "agent_contract": {
+    "input": [
+      "decision_revision",
+      "evidence_ids",
+      "wbs",
+      "permission"
+    ],
+    "output": [
+      "estimate",
+      "exclusions",
+      "conditions",
+      "change_impact",
+      "approval_candidate",
+      "mapping_class_estimate",
+      "field_redesign_comparison",
+      "measurement_plan",
+      "estimate_basis_table",
+      "field_comparison_table",
+      "decision_change_record"
+    ],
+    "forbidden": [
+      "sap_write",
+      "external_send",
+      "contract_commitment"
+    ],
+    "human_gate": [
+      "change_approval",
+      "price_contract"
+    ],
+    "on_failure": "hold affected path and reconcile; continue unrelated work"
+  },
+  "reader_reference": {
+    "chapter_slug": "02-estimate-change",
+    "book_slug": "sap-public-cloud-ai-v02",
+    "path_base": "relative_to_unit_file",
+    "book_status": "publication_pending"
+  },
+  "knowledge_design": {
+    "revision": 1,
+    "cards": [
+      {
+        "id": "K-E10",
+        "state": "teaching_example",
+        "knowledge": "見積実績は作業範囲・完了条件・仮定・未知と組にして再利用する",
+        "trigger": "過去見積の流用、追加要求、工数差異、AI利用効果比較",
+        "criteria": [
+          "作業範囲",
+          "数量・単位",
+          "検収",
+          "未決",
+          "重複",
+          "改訂",
+          "実績と仮定"
+        ],
+        "context": "見積・変更管理の調査/設計準備",
+        "excludes": "合成50/54/60や40人時を実績・実装標準にしない",
+        "evidence_refs": [
+          "CR-001",
+          "K-P02",
+          "K-W01",
+          "K-M02"
+        ],
+        "action": "作業条件を照合し、未決はnull、範囲変更は差分と再承認へ接続",
+        "owner": "見積責任者・変更承認者",
+        "learning": "調査/生成/検収/修正/専門家介入の実績差と原因を残す",
+        "update": "実績差の原因を分離し、条件が一致した知識のみレビュー後に更新",
+        "authority_granted": false
+      }
+    ],
+    "comparison_status": "NOT_RUN"
+  }
+}

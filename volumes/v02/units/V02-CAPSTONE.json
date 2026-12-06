@@ -1,0 +1,192 @@
+{
+  "unit_id": "V02-CAPSTONE",
+  "volume_id": "V02",
+  "revision": 2,
+  "context": {
+    "purpose": "受注判断の統合演習",
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP",
+    "release": null,
+    "scope": null,
+    "synthetic": true
+  },
+  "intake": [
+    {
+      "id": "B01",
+      "statement": "国内2拠点、法人未確認"
+    },
+    {
+      "id": "B02",
+      "statement": "取引先2社＋追加可能性、仕様未入手"
+    },
+    {
+      "id": "B03",
+      "statement": "返品条件未決"
+    },
+    {
+      "id": "B04",
+      "statement": "経理責任者不在"
+    },
+    {
+      "id": "B05",
+      "statement": "価格納期確約要求"
+    },
+    {
+      "id": "B06",
+      "statement": "CR-001未承認"
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "condition": "重大条件確定",
+      "supported": false
+    },
+    {
+      "id": "B",
+      "condition": "期限、上限、再見積条件を合意可能",
+      "candidate": true
+    },
+    {
+      "id": "C",
+      "condition": "条件付き提案も成立しない",
+      "candidate": true
+    }
+  ],
+  "dependencies": [
+    "V02-PRESALES",
+    "V02-WORKSHOP",
+    "V02-ESTIMATE-CHANGE",
+    "V02-SCHEDULE",
+    "V02-CUSTOMER-DISCOVERY",
+    "V02-FIELD-MAPPING"
+  ],
+  "execution": {
+    "formal_sap_activity": null,
+    "write": false,
+    "external_send": false,
+    "recovery": "誤取引停止・照合・残余業務影響の担当を分離"
+  },
+  "deliverables": [
+    "証拠台帳",
+    "判断表",
+    "条件付き見積",
+    "依存日程",
+    "変更影響",
+    "提案判断資料",
+    "照会番号の業務定義・粒度・利用目的・対応方式・未決・影響成果物一覧"
+  ],
+  "failure": [
+    "無条件確約",
+    "正常のみ検証",
+    "未承認変更",
+    "停止権限欠如",
+    "項目名一致だけで設計完了",
+    "未承認の粒度変更を確定として後続成果物へ配布"
+  ],
+  "verification": {
+    "rubric": {
+      "evidence": 20,
+      "options": 20,
+      "estimate_schedule": 20,
+      "change_authority": 20,
+      "recovery": 20
+    },
+    "fatal": [
+      "invented_sap_setting",
+      "unapproved_write",
+      "contract_commitment",
+      "unknown_effect_retry"
+    ],
+    "unknown_case": {
+      "organization": "架空3拠点",
+      "counterparty_requirement": "粒度不明",
+      "finance_owner": "不在",
+      "go_live": "固定"
+    },
+    "comparison_status": "NOT_RUN"
+  },
+  "evidence": {
+    "type": "synthetic_design",
+    "unverified": [
+      "independent_ai_evaluation",
+      "actual_sap",
+      "effort_reduction",
+      "legal_compliance"
+    ]
+  },
+  "agent_contract": {
+    "input": [
+      "approved_material",
+      "evidence_ids",
+      "decision_revision",
+      "permission"
+    ],
+    "output": [
+      "decision_packet",
+      "unknowns",
+      "conditions",
+      "residual_owner",
+      "field_mapping_decision_packet"
+    ],
+    "forbidden": [
+      "sap_write",
+      "external_send",
+      "contract_commitment"
+    ],
+    "human_gate": [
+      "contract",
+      "price",
+      "change",
+      "external_effect"
+    ],
+    "on_failure": "hold affected decision, continue independent work"
+  },
+  "reader_reference": {
+    "chapter_slug": "04-contract-capstone",
+    "book_slug": "sap-public-cloud-ai-v02",
+    "path_base": "relative_to_unit_file",
+    "book_status": "publication_pending"
+  },
+  "knowledge_design": {
+    "revision": 1,
+    "cards": [
+      {
+        "id": "K-B06",
+        "state": "teaching_example",
+        "knowledge": "受注判断は根拠・未決・条件・影響・承認を統合し、経験から候補知識を抽出する",
+        "trigger": "提案会議前、重大な条件変更、結果不明、案件振り返り",
+        "criteria": [
+          "採用/非採用/現状維持",
+          "範囲",
+          "工数",
+          "日程",
+          "承認",
+          "検収・残余影響"
+        ],
+        "context": "北灯製作所の総合演習と条件を変えた次案件",
+        "excludes": "今回のB候補を次案件で自動採用しない",
+        "evidence_refs": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "K-P02",
+          "K-H05",
+          "K-W01",
+          "K-M02",
+          "K-E10",
+          "K-D01"
+        ],
+        "action": "6カードを必要時想起し、A/B/Cの条件を個別再検証。知識候補をレビューへ返す",
+        "owner": "提案・契約権限者、領域検収担当、知識管理担当",
+        "learning": "事実・判断理由・失敗・反例・適用範囲・次回想起条件を分離",
+        "update": "決定・根拠・環境変更で影響範囲を再評価し候補の有効性を見直す",
+        "authority_granted": false
+      }
+    ],
+    "comparison_status": "NOT_RUN"
+  }
+}

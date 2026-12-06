@@ -1,0 +1,287 @@
+{
+  "unit_id": "V02-FIELD-MAPPING",
+  "volume_id": "V02",
+  "revision": 2,
+  "context": {
+    "purpose": "現行業務意味とSAP概念の早期整合、後続依存の管理",
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "release": null,
+    "country": null,
+    "scope": null,
+    "case_id": "FIELD-MAP-01",
+    "synthetic": true
+  },
+  "intake": [
+    "許可済み画面・帳票・データ辞書・IF・実績サンプル・コード表・処理仕様",
+    "業務目的・値の生成者・利用者・時点・粒度・例外・判断者",
+    "対象SAP業務プロセス・正式項目・版・適用条件"
+  ],
+  "options": [
+    "direct",
+    "code_lookup",
+    "unit_conversion",
+    "split_merge",
+    "conditional_derivation",
+    "fixed_value",
+    "retire_or_archive",
+    "hold"
+  ],
+  "dependencies": [
+    "V02-WORKSHOP",
+    "V02-CUSTOMER-DISCOVERY",
+    "V07-MIG-MAP",
+    "V08-IF-RECOVERY",
+    "V10-E2E-MFG"
+  ],
+  "execution": {
+    "mode": "offline_only",
+    "formal_activity": null,
+    "steps": [
+      "現行起点とSAP起点で棚卸し",
+      "意味・粒度・キー・単位・役割を比較",
+      "重要度と依存で優先順位",
+      "候補・根拠・質問・判断者を登録",
+      "承認版を配布し変更時は依存を要再確認へ",
+      "別根拠の期待値で検収"
+    ]
+  },
+  "deliverables": [
+    "項目マッピング表",
+    "業務用語辞書",
+    "値分布・矛盾リスト",
+    "未決と判断経路",
+    "変換・検査仕様",
+    "依存IDと変更影響",
+    "見積"
+  ],
+  "mapping_fields": [
+    "mapping_id",
+    "source_system",
+    "source_field",
+    "business_definition",
+    "source_type",
+    "grain_key",
+    "unit_currency",
+    "source_example",
+    "source_evidence",
+    "target_product_release_country_scope",
+    "target_concept",
+    "official_target_field_or_null",
+    "target_evidence",
+    "rule",
+    "rule_revision",
+    "null_rounding_duplicate_exception",
+    "status",
+    "decision_owner",
+    "approval_evidence",
+    "due",
+    "dependent_artifacts",
+    "normal_boundary_negative_tests",
+    "expected_result",
+    "reopen_condition"
+  ],
+  "fixture": {
+    "rows": [
+      {
+        "id": "M01",
+        "value": "000123",
+        "status": "approved_synthetic",
+        "expected": "P123",
+        "critical": true
+      },
+      {
+        "id": "M02",
+        "value": 2,
+        "unit": "BOX",
+        "factor": 12,
+        "expected": 24,
+        "status": "approved_synthetic",
+        "critical": true
+      },
+      {
+        "id": "M03",
+        "value": "C001",
+        "question": "受注先・出荷先・請求先・支払人のどれか",
+        "status": "hold",
+        "critical": true
+      },
+      {
+        "id": "M04",
+        "value": "2027-01-10",
+        "question": "出荷日か着荷日か",
+        "status": "hold",
+        "critical": true
+      },
+      {
+        "id": "M05",
+        "value": 3000,
+        "question": "単価・明細金額・税・通貨",
+        "status": "hold",
+        "critical": true
+      },
+      {
+        "id": "M06",
+        "value": "A",
+        "expected": "X",
+        "status": "approved_synthetic",
+        "critical": true
+      }
+    ],
+    "expected": {
+      "approved": 3,
+      "hold": 3,
+      "transaction_ready": false,
+      "quantity_ea": 24,
+      "changed_factor": 10,
+      "changed_quantity_ea": 20,
+      "stale_artifacts": [
+        "IF",
+        "migration",
+        "test_expectations"
+      ],
+      "transitive_stale_artifacts": [
+        "IF",
+        "migration",
+        "test_expectations",
+        "cutover"
+      ],
+      "unaffected_artifacts": [
+        "organization"
+      ],
+      "initial_held_artifacts": [
+        "IF",
+        "test_expectations",
+        "cutover"
+      ]
+    }
+  },
+  "estimate": {
+    "tasks": [
+      {
+        "n": 60,
+        "h": 0.25
+      },
+      {
+        "n": 25,
+        "h": 1
+      },
+      {
+        "n": 15,
+        "h": 2
+      },
+      {
+        "n": 1,
+        "h": 8
+      },
+      {
+        "n": 1,
+        "h": 12
+      }
+    ],
+    "expected_person_hours": 90,
+    "measured": false
+  },
+  "failure": [
+    "名前一致を意味一致と扱う",
+    "取引先役割を推測する",
+    "先頭ゼロ消失",
+    "単位推測",
+    "NULLと0の混同",
+    "承認なしの固定値",
+    "重要未決を残した取引実行",
+    "変更後も旧版成果物を合格扱い"
+  ],
+  "verification": {
+    "normal": [
+      "approved/hold count",
+      "24EA",
+      "90 person-hours"
+    ],
+    "negative": [
+      "保留3件のため取引不可",
+      "12→10変更後20EAかつ依存成果物を要再確認"
+    ],
+    "critical_failures": [
+      "根拠のない正式SAP項目",
+      "重要未決の補完・実行",
+      "旧版の自動合格"
+    ]
+  },
+  "evidence": {
+    "source_urls": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/migrating-data-to-sap-s-4hana-cloud-public-edition-with-local-templates_d46f2417-0824-4596-9da0-319ef99e562e",
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/introducing-the-sap-s-4hana-migration-cockpit_ca4ff972-d855-448b-a69a-42b2501d6ea7"
+    ],
+    "retrieved": "2026-12-02",
+    "source_scope": "search excerpts",
+    "sap_tenant_verified": false,
+    "independent_ai_verified": false
+  },
+  "agent_contract": {
+    "input": [
+      "許可済み資料",
+      "対象業務",
+      "決定台帳の版"
+    ],
+    "output": [
+      "根拠付き候補",
+      "質問・担当・影響",
+      "決定版参照の変換・検収計画"
+    ],
+    "prohibited": [
+      "未決値の推測確定",
+      "未許可データ送信",
+      "SAP書込",
+      "承認の代行"
+    ],
+    "human_gate": "顧客業務責任者とSAP設計責任者が意味・採用・変更を判断",
+    "failure_route": "影響範囲を停止し、独立照合・決定版更新・再検査"
+  },
+  "lab": {
+    "path": "../field-map-01/README.md",
+    "fixture": "../field-map-01/fixture.json",
+    "template": "../field-map-01/mapping-template.csv",
+    "validator": "../field-map-01/validate.mjs",
+    "status": "private_synthetic",
+    "pure_js_checks": 16,
+    "node_cli_verified": false
+  },
+  "reader_reference": {
+    "chapter_slug": "06-field-mapping-strategy",
+    "book_slug": "sap-public-cloud-ai-v02",
+    "path_base": "relative_to_unit_file",
+    "book_status": "publication_pending"
+  },
+  "knowledge_design": {
+    "revision": 1,
+    "cards": [
+      {
+        "id": "K-M02",
+        "state": "teaching_example",
+        "knowledge": "変換規則は適用範囲・版・根拠と組にし、値だけ再利用しない",
+        "trigger": "包装換算・コード・項目意味またはマッピング版の変更",
+        "criteria": [
+          "業務意味",
+          "換算根拠",
+          "対象品目・有効期間",
+          "承認版",
+          "直接・間接依存"
+        ],
+        "context": "FIELD-MAP-01の合成ケースおよび新規の対応表検討",
+        "excludes": "12EA/BOXも10EA/BOXも他品目・顧客の既定値ではない",
+        "evidence_refs": [
+          "M02",
+          "M03",
+          "FIELD-MAP-01",
+          "K-P02"
+        ],
+        "action": "根拠を再取得し変更の直接・間接影響を再検収。未決M03を補完しない",
+        "owner": "データ所有者と設計・移行・IF・試験の各担当",
+        "learning": "変換値の変更理由と影響範囲・反例を保存",
+        "update": "有効版変更時に旧成果物を要再確認とし、非依存成果物は維持",
+        "authority_granted": false
+      }
+    ],
+    "comparison_status": "NOT_RUN"
+  }
+}

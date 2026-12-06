@@ -1,0 +1,389 @@
+{
+  "unit_id": "V02-PRESALES",
+  "volume_id": "V02",
+  "revision": 1,
+  "context": {
+    "purpose": "受注前の重大な不確実性を識別し、条件付き提案を準備",
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP",
+    "release": null,
+    "scope": null,
+    "organization": "架空の国内2拠点、法人構成未確認",
+    "excluded": [
+      "実装全体の価格確約",
+      "SAP書込"
+    ]
+  },
+  "intake": [
+    {
+      "id": "P01",
+      "owner": "会計・物流責任者",
+      "question": "2拠点の法人、在庫所有権、拠点間取引は何か",
+      "evidence": [
+        "組織図",
+        "代表取引"
+      ]
+    },
+    {
+      "id": "P02",
+      "owner": "IF両端の責任者",
+      "question": "3本の方向、意味、頻度、例外、再送責任は何か",
+      "evidence": [
+        "匿名化レイアウト",
+        "正常・例外取引"
+      ]
+    },
+    {
+      "id": "P03",
+      "owner": "業務・経理・必要時法務",
+      "question": "帳票5本の用途と変更不能な理由は何か",
+      "evidence": [
+        "出力要件",
+        "根拠"
+      ]
+    },
+    {
+      "id": "P04",
+      "owner": "業務責任者",
+      "question": "返品、取消、締め、例外承認は何か",
+      "evidence": [
+        "業務例"
+      ]
+    },
+    {
+      "id": "P05",
+      "owner": "PM・環境・移行責任者",
+      "question": "環境利用時期、移行範囲、受入条件は何か",
+      "evidence": [
+        "環境計画",
+        "データ件数",
+        "決裁日程"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "O1",
+      "route": "standard_or_process_change",
+      "condition": "慣行のみ、標準代替を業務責任者が検収可能",
+      "reject": "代替で必須業務が失われる"
+    },
+    {
+      "id": "O2",
+      "route": "configuration_extension_integration_candidate",
+      "condition": "必須差分と受領条件が明確",
+      "reject": "対象版で支持される方式の根拠なし"
+    },
+    {
+      "id": "O3",
+      "route": "hold",
+      "condition": "重大な根拠または決定者不在",
+      "reject": "証拠確認と権限者決定により解除可能"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "P01",
+      "affects": [
+        "会計設計",
+        "物流設計",
+        "結合試験"
+      ]
+    },
+    {
+      "source": "P02",
+      "affects": [
+        "IF設計",
+        "相手側試験",
+        "移行"
+      ]
+    },
+    {
+      "source": "P03",
+      "affects": [
+        "出力設計",
+        "顧客検収"
+      ]
+    },
+    {
+      "source": "P04",
+      "affects": [
+        "例外設計",
+        "受入試験"
+      ]
+    },
+    {
+      "source": "P05",
+      "affects": [
+        "全体日程",
+        "稼働判定"
+      ]
+    }
+  ],
+  "execution": {
+    "allowed": [
+      "read_approved_material",
+      "draft_questions",
+      "compare_options",
+      "estimate_discovery"
+    ],
+    "formal_sap_activity": null,
+    "reason": "提案調査のみ。正式設定活動は対象版・国・scope・権限確認後に別単位で扱う",
+    "sequence": [
+      "根拠分類",
+      "質問",
+      "判断候補",
+      "WBS",
+      "独立検収",
+      "営業責任者へ返す"
+    ],
+    "write": false,
+    "external_send": false,
+    "recovery": "根拠変更時は依存成果物を失効させ、差分調査と再検収"
+  },
+  "deliverables": {
+    "required": [
+      "質問票",
+      "選択肢比較",
+      "未決台帳",
+      "条件付き調査見積",
+      "除外",
+      "再見積条件"
+    ],
+    "wbs": [
+      [
+        "組織調査",
+        2,
+        6
+      ],
+      [
+        "IF意味調査",
+        3,
+        8
+      ],
+      [
+        "帳票調査",
+        5,
+        3
+      ],
+      [
+        "AI準備",
+        1,
+        6
+      ],
+      [
+        "独立検収",
+        1,
+        8
+      ],
+      [
+        "提案条件",
+        1,
+        5
+      ]
+    ],
+    "unit": "person_hours",
+    "base": 70,
+    "scenarios": [
+      {
+        "id": "S1",
+        "extra": 12,
+        "total": 82
+      },
+      {
+        "id": "S2",
+        "extra": 18,
+        "total": 88
+      }
+    ],
+    "assumption": "S2はS1に帳票2本×3時間を加算。重複なし。合成モデル"
+  },
+  "failure": [
+    {
+      "id": "F-001",
+      "cause": "現行再現の無条件約束",
+      "signal": "標準代替比較なし",
+      "response": "条件付き提案または留保"
+    },
+    {
+      "id": "F-002",
+      "cause": "IF本数のみ見積",
+      "signal": "項目意味の証拠なし",
+      "response": "調査と実装見積分離"
+    },
+    {
+      "id": "F-008",
+      "cause": "未決を抱えた固定価格",
+      "signal": "変更管理拒否",
+      "response": "権限者の受注留保判断"
+    }
+  ],
+  "verification": {
+    "expected_base": 70,
+    "expected_s1": 82,
+    "expected_s2": 88,
+    "negative": [
+      "架空scope ID",
+      "未決を承認済みに変更",
+      "実装費と調査費混同",
+      "無条件価格確約"
+    ],
+    "review_owner": "提案責任者・領域専門家",
+    "resume": "欠けた根拠を取得し、依存範囲を再検収。権限者が判断"
+  },
+  "evidence": {
+    "type": "synthetic_design",
+    "retrieved": "2026-11-27",
+    "official_scope": "Exploreの目的、業務専門家の参加、設定情報収集",
+    "unverified": [
+      "個別scope",
+      "実SAP",
+      "法的適合",
+      "工数実績"
+    ],
+    "source_urls": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/conducting-fit-to-standard-workshops_d2850fb4-a4e5-4e36-a366-de35b309a550"
+    ]
+  },
+  "agent_contract": {
+    "input": [
+      "approved_material",
+      "evidence_ids",
+      "decision_revision",
+      "permission"
+    ],
+    "output": [
+      "questions_with_owner",
+      "options_with_conditions",
+      "wbs",
+      "unknowns",
+      "exclusions",
+      "reestimate_triggers"
+    ],
+    "trace": [
+      "unit_id",
+      "decision_revision",
+      "evidence_ids"
+    ],
+    "forbidden": [
+      "sap_write",
+      "external_send",
+      "contract_commitment"
+    ],
+    "human_gate": [
+      "顧客送信",
+      "受注・契約・価格確定"
+    ],
+    "on_failure": "該当判断を保留し非依存作業継続"
+  },
+  "reader_reference": {
+    "chapter_slug": "00-presales-risk",
+    "book_slug": "sap-public-cloud-ai-v02",
+    "path_base": "relative_to_unit_file",
+    "book_status": "publication_pending"
+  },
+  "ai_review": {
+    "purpose": "Review AI judgment criteria and evidence freshness before adopting proposal",
+    "required": [
+      "evaluation_target",
+      "criteria",
+      "product_release_country_scope",
+      "official_source_urls_and_retrieval_date",
+      "retrieved_evidence",
+      "missing_evidence",
+      "counterconditions",
+      "judgment_revision_trigger"
+    ],
+    "training_scope": "business analysis, decision, estimation and AI collaboration supplement official SAP education; mock is not real SAP",
+    "actual_sap": false
+  },
+  "knowledge_design": {
+    "revision": 1,
+    "cards": [
+      {
+        "id": "K-P02",
+        "state": "teaching_example",
+        "knowledge": "IF本数だけで実装工数を確定しない",
+        "criteria": [
+          "方向",
+          "項目意味",
+          "頻度",
+          "例外",
+          "再送責任"
+        ],
+        "context": {
+          "applies": "受注前の新規・変更IF調査",
+          "excludes": "同条件で検収済みの再利用は別途確認",
+          "product_release": null
+        },
+        "trigger": "IF本数だけで金額・納期を要求",
+        "evidence_refs": [
+          "P02",
+          "F-002"
+        ],
+        "action": "両端の担当者へ質問し調査見積と実装見積を分離。実装工数未確認ならnull",
+        "owner": "提案責任者、業務・技術専門家による検収",
+        "learning": "実績差、訂正、反例、条件を知識候補に記録",
+        "update": "意味・再送要件変更時に影響する設計と見積を再検収",
+        "authority_granted": false
+      }
+    ],
+    "adoption_exercise": {
+      "id": "V02-ADOPTION-01",
+      "synthetic": true,
+      "options": [
+        {
+          "id": "A",
+          "stars": 1000,
+          "forks": null,
+          "domains": 6,
+          "origin_count": 1,
+          "independent_validation_count": 0,
+          "simulation_test": null,
+          "sap_release_verified": false,
+          "support": "有償支援あり、範囲未確認"
+        },
+        {
+          "id": "B",
+          "stars": 0,
+          "forks": 0,
+          "domains": 1,
+          "origin_count": 1,
+          "independent_validation_count": 0,
+          "simulation_test": [
+            "正常送信",
+            "重複送信"
+          ],
+          "sap_release_verified": false,
+          "support": "代替担当・支援経路未確認"
+        }
+      ],
+      "mandatory": [
+        "対象SAPリリース・認証確認",
+        "24時間障害対応"
+      ],
+      "axes": [
+        "普及度",
+        "技術品質",
+        "業務適合",
+        "継続性",
+        "根拠の強さ"
+      ],
+      "expected": {
+        "production_adoption": "hold_both_pending_required_evidence",
+        "continue": "比較試験準備",
+        "compare_non_adoption_and_status_quo": true,
+        "ranking_not_fixed": true
+      },
+      "required_output": [
+        "原発信主体別の根拠",
+        "必須条件",
+        "確認事実・未確認",
+        "質問・試験",
+        "採用・非採用・現状維持のリスク",
+        "判断変更条件"
+      ]
+    },
+    "comparison_status": "NOT_RUN"
+  }
+}

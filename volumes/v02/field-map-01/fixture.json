@@ -1,0 +1,96 @@
+{
+  "case_id": "FIELD-MAP-01",
+  "synthetic": true,
+  "rows": [
+    {
+      "id": "M01",
+      "critical": true,
+      "status": "approved_synthetic",
+      "revision": 1,
+      "value": "000123",
+      "evidence": "CASE-AGREEMENT-M01"
+    },
+    {
+      "id": "M02",
+      "critical": true,
+      "status": "approved_synthetic",
+      "revision": 1,
+      "value": 2,
+      "unit": "BOX",
+      "factor": 12,
+      "evidence": "CASE-AGREEMENT-M02"
+    },
+    {
+      "id": "M03",
+      "critical": true,
+      "status": "hold",
+      "revision": 1,
+      "value": "C001",
+      "evidence": null
+    },
+    {
+      "id": "M04",
+      "critical": true,
+      "status": "hold",
+      "revision": 1,
+      "value": "2027-01-10",
+      "evidence": null
+    },
+    {
+      "id": "M05",
+      "critical": true,
+      "status": "hold",
+      "revision": 1,
+      "value": 3000,
+      "evidence": null
+    },
+    {
+      "id": "M06",
+      "critical": true,
+      "status": "approved_synthetic",
+      "revision": 1,
+      "value": "A",
+      "evidence": "CASE-AGREEMENT-M06"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "IF",
+      "refs": {
+        "M02": 1,
+        "M03": 1
+      }
+    },
+    {
+      "id": "migration",
+      "refs": {
+        "M01": 1,
+        "M02": 1,
+        "M06": 1
+      }
+    },
+    {
+      "id": "test_expectations",
+      "refs": {
+        "M02": 1
+      },
+      "depends_on": [
+        "IF",
+        "migration"
+      ]
+    },
+    {
+      "id": "cutover",
+      "refs": {},
+      "depends_on": [
+        "test_expectations"
+      ]
+    },
+    {
+      "id": "organization",
+      "refs": {
+        "M06": 1
+      }
+    }
+  ]
+}

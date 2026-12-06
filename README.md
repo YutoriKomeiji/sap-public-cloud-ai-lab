@@ -15,6 +15,12 @@
 
 公開版の識別子は実公開を確認してから追記します。
 
+## 第2巻：構想・Fit-to-Standard・見積
+
+- [第2巻の付属教材とAIへの指示](volumes/v02/README.md)
+- [項目マッピング実習 FIELD-MAP-01](volumes/v02/field-map-01/README.md)
+- [第2巻の参照資料](volumes/v02/sources.md)
+
 ## AIへ渡す教材を選ぶ
 
 | ユニット | 何を任せるか |

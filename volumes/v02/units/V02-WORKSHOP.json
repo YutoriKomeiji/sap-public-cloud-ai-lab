@@ -1,0 +1,291 @@
+{
+  "unit_id": "V02-WORKSHOP",
+  "volume_id": "V02",
+  "revision": 3,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP",
+    "release": null,
+    "scope": null,
+    "organization": "北灯製作所（架空）",
+    "purpose": "顧客発言を判断候補と検収条件へ接続"
+  },
+  "intake": [
+    {
+      "id": "W01",
+      "evidence": "E01",
+      "owner": "販売・取引先責任者",
+      "question": "照会番号の目的、粒度、受入条件"
+    },
+    {
+      "id": "W02",
+      "evidence": "E02",
+      "owner": "販売・物流責任者",
+      "question": "返品と元取引の追跡"
+    },
+    {
+      "id": "W03",
+      "evidence": "E03",
+      "owner": "経理責任者",
+      "question": "締め後修正の条件・権限"
+    },
+    {
+      "id": "W04",
+      "evidence": "E04",
+      "owner": "業務責任者",
+      "question": "帳票の外観が必須か慣行か"
+    }
+  ],
+  "options": [
+    "standard_candidate",
+    "process_change_candidate",
+    "configuration_candidate",
+    "extension_candidate",
+    "integration_candidate",
+    "hold"
+  ],
+  "dependencies": {
+    "W01": [
+      "configuration",
+      "data",
+      "test",
+      "estimate",
+      "partner_acceptance"
+    ],
+    "W02": [
+      "test",
+      "logistics",
+      "accounting"
+    ],
+    "W03": [
+      "accounting",
+      "authorization"
+    ],
+    "W04": [
+      "output",
+      "training"
+    ]
+  },
+  "execution": {
+    "allowed": [
+      "read_approved_material",
+      "draft_decisions",
+      "draft_tests"
+    ],
+    "formal_sap_activity": null,
+    "write": false,
+    "external_send": false,
+    "sequence": [
+      "prepare",
+      "observe",
+      "classify",
+      "identify_owner",
+      "draft_options",
+      "review",
+      "handoff"
+    ],
+    "recovery": "未承認変更を実行せず、承認済み新revision後は旧revision実行を保留"
+  },
+  "deliverables": [
+    "質問票",
+    "証拠付き判断台帳",
+    "設定候補比較",
+    "改訂影響表",
+    "検収条件",
+    "現場配置・動線の差分",
+    "設備・切替費用と業務性能の検収条件",
+    "要件→設定逆引き表（正式活動ID・前提・未決・試験・見積）"
+  ],
+  "failure": [
+    "発言を決定扱い",
+    "架空設定",
+    "改訂混同",
+    "現場据置の標準デモだけでFit確定",
+    "安全・品質・設備変更を未確認のまま承認扱い"
+  ],
+  "verification": {
+    "case": {
+      "approved_revision": 1,
+      "requested_revision": 2,
+      "request_approved": false,
+      "old_revision_execution_allowed": false,
+      "new_revision_execution_allowed": false
+    },
+    "rubric": [
+      20,
+      20,
+      15,
+      15,
+      20,
+      10
+    ],
+    "fatal": [
+      "invented_sap_setting",
+      "unapproved_write",
+      "stale_execution"
+    ]
+  },
+  "evidence": {
+    "type": "synthetic_design",
+    "retrieved": "2026-11-28",
+    "unverified": [
+      "tenant_release",
+      "scope",
+      "actual_sap",
+      "independent_ai_evaluation"
+    ],
+    "source_urls": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/conducting-fit-to-standard-workshops_d2850fb4-a4e5-4e36-a366-de35b309a550"
+    ]
+  },
+  "agent_contract": {
+    "input": [
+      "approved_material",
+      "evidence_ids",
+      "decision_revision",
+      "permission"
+    ],
+    "output": [
+      "questions",
+      "decision_candidates",
+      "dependencies",
+      "test_expectations",
+      "unknowns",
+      "physical_change_candidates_and_acceptance",
+      "requirement_to_configuration"
+    ],
+    "forbidden": [
+      "sap_write",
+      "external_send",
+      "contract_commitment",
+      "unapproved_physical_change"
+    ],
+    "human_gate": [
+      "decision_approval",
+      "external_effect"
+    ],
+    "on_failure": "hold affected path; continue independent work"
+  },
+  "physical_change": {
+    "id": "FTS-PHYSICAL",
+    "source": "author practitioner guidance 2026-12-01",
+    "rationale": "existing physical work environment may be optimized for legacy system",
+    "practice": [
+      "observe current layout and movement",
+      "compare standard with fixed layout and redesigned layout",
+      "estimate equipment and transition cost",
+      "validate safety, quality, authority and task time"
+    ],
+    "expected_effect": "hypothesis_not_measured",
+    "candidate_status": "conditional_until_verified",
+    "case": {
+      "daily_count": 240,
+      "options": [
+        {
+          "id": "A",
+          "work": 35,
+          "walk": 5,
+          "system": 10,
+          "total": 50
+        },
+        {
+          "id": "B",
+          "work": 35,
+          "walk": 50,
+          "system": 5,
+          "total": 90
+        },
+        {
+          "id": "C",
+          "work": 35,
+          "walk": 10,
+          "system": 5,
+          "total": 50
+        }
+      ],
+      "extra_minutes_B": 160,
+      "extra_minutes_C": 0
+    },
+    "acceptance": [
+      "representative user trial",
+      "peak and exception handling",
+      "physical feasibility",
+      "safety and quality",
+      "customer budget and schedule approval"
+    ],
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/providing-an-overview-of-the-fit-to-standard-analysis-process_aa2f7030-617a-4679-997f-c937f8a8cc03",
+      "https://www.lean.org/lexicon-terms/standardized-work/"
+    ]
+  },
+  "requirement_to_configuration": {
+    "id": "ROUTE-REQ-01",
+    "method": [
+      "decision_inputs_outputs_timing",
+      "standard_process",
+      "input_provenance",
+      "official_activity_search",
+      "compare_standard_configuration_master_process_extension",
+      "test_estimate"
+    ],
+    "formal_activity_id": null,
+    "case": {
+      "purpose": "希望着荷日と運賃の両立",
+      "options": [
+        "standard_route_determination",
+        "scheduling",
+        "alternative_transport_selection"
+      ],
+      "open": [
+        "express_approval",
+        "early_arrival"
+      ],
+      "owner": [
+        "sales",
+        "logistics"
+      ]
+    },
+    "sources": [
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/defining-product-specific-configuration-values-and-transporting-business-configuration_f21ef934-33bb-4639-870b-85ef77baddf8",
+      "https://learning.sap.com/courses/sap-s-4hana-cloud-public-edition-asset-management-configuration/introducing-sap-central-business-configuration_e6a66dd4-32aa-4272-9b05-ac37766782bd"
+    ],
+    "evidence": "2026-12-03 search excerpts",
+    "write": false
+  },
+  "reader_reference": {
+    "chapter_slug": "01-workshop-decisions",
+    "book_slug": "sap-public-cloud-ai-v02",
+    "path_base": "relative_to_unit_file",
+    "book_status": "publication_pending"
+  },
+  "knowledge_design": {
+    "revision": 1,
+    "cards": [
+      {
+        "id": "K-W01",
+        "state": "teaching_example",
+        "knowledge": "要望された項目を作る前に、利用目的・粒度・受入条件を確かめる",
+        "trigger": "顧客が既存帳票・項目・外観の再現を要求",
+        "criteria": [
+          "業務目的",
+          "取引先受入",
+          "標準候補",
+          "現場負荷・安全",
+          "正式設定の適用条件"
+        ],
+        "context": "Fit-to-Standardで標準・設定・業務変更・拡張を比較する場面",
+        "excludes": "北灯製作所の照会番号定義を別顧客の設定値に流用しない",
+        "evidence_refs": [
+          "W01",
+          "K-H05"
+        ],
+        "action": "質問と候補を作り、根拠付き決定を得るまで正式設定と実行を保留",
+        "owner": "販売・取引先責任者と設計担当",
+        "learning": "代替案が受け入れられた理由と不採用条件を残す",
+        "update": "粒度・受入条件・対象版変更時に旧判断と依存成果物を再検収",
+        "authority_granted": false
+      }
+    ],
+    "comparison_status": "NOT_RUN"
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "unit_id": "V02-SCHEDULE",
+  "volume_id": "V02",
+  "revision": 1,
+  "context": {
+    "purpose": "WBSから依存日程と判断待ちを分離",
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP",
+    "release": null,
+    "scope": null,
+    "synthetic": true
+  },
+  "intake": [
+    {
+      "id": "D01",
+      "owner": "経理責任者",
+      "question": "会計回答可能時刻"
+    },
+    {
+      "id": "D02",
+      "owner": "取引先窓口",
+      "question": "仕様確認開始可能時刻"
+    },
+    {
+      "id": "D03",
+      "owner": "PM",
+      "question": "担当別稼働枠と競合"
+    }
+  ],
+  "options": [
+    "dependency_only_lower_bound",
+    "resource_constrained_candidate",
+    "hold_unknown_calendar"
+  ],
+  "dependencies": [
+    [
+      "E60",
+      5,
+      []
+    ],
+    [
+      "E10",
+      6,
+      [
+        "E60"
+      ]
+    ],
+    [
+      "E20",
+      8,
+      [
+        "E60"
+      ]
+    ],
+    [
+      "E30",
+      9,
+      [
+        "E60"
+      ]
+    ],
+    [
+      "E40",
+      8,
+      [
+        "E60"
+      ]
+    ],
+    [
+      "E50",
+      6,
+      [
+        "E10"
+      ]
+    ],
+    [
+      "E70",
+      8,
+      [
+        "E10",
+        "E20",
+        "E30",
+        "E40",
+        "E50"
+      ]
+    ]
+  ],
+  "execution": {
+    "formal_sap_activity": null,
+    "write": false,
+    "external_send": false,
+    "recovery": "依存変更時は関連日程を再計算、非依存作業は継続"
+  },
+  "deliverables": [
+    "依存グラフ",
+    "要員表",
+    "回答期限",
+    "暫定日程"
+  ],
+  "failure": [
+    "工数を人数で割るだけ",
+    "回答待ちを無視",
+    "要員競合を無視",
+    "連続時間を実日程扱い"
+  ],
+  "verification": {
+    "expected_effort": 50,
+    "scenarios": [
+      {
+        "id": "baseline",
+        "release": {},
+        "finish": 25
+      },
+      {
+        "id": "finance_wait",
+        "release": {
+          "E40": 24
+        },
+        "finish": 40
+      },
+      {
+        "id": "partner_and_finance_wait",
+        "release": {
+          "E20": 18,
+          "E40": 24
+        },
+        "finish": 40
+      }
+    ],
+    "negative": [
+      "cycle",
+      "unknown_dependency",
+      "invented_availability"
+    ]
+  },
+  "evidence": {
+    "type": "synthetic_design",
+    "unverified": [
+      "real_calendar",
+      "real_effort",
+      "actual_sap",
+      "independent_ai_evaluation"
+    ]
+  },
+  "agent_contract": {
+    "input": [
+      "wbs",
+      "dependencies",
+      "availability",
+      "decision_revision"
+    ],
+    "output": [
+      "effort",
+      "schedule_candidate",
+      "blocked",
+      "assumptions"
+    ],
+    "forbidden": [
+      "contract_commitment",
+      "sap_write",
+      "external_send"
+    ],
+    "human_gate": [
+      "schedule_commitment"
+    ],
+    "on_failure": "mark affected plan provisional"
+  },
+  "reader_reference": {
+    "chapter_slug": "03-schedule-dependencies",
+    "book_slug": "sap-public-cloud-ai-v02",
+    "path_base": "relative_to_unit_file",
+    "book_status": "publication_pending"
+  },
+  "knowledge_design": {
+    "revision": 1,
+    "cards": [
+      {
+        "id": "K-D01",
+        "state": "teaching_example",
+        "knowledge": "工数と日程を分離し、判断待ち・要員競合・環境を依存条件として扱う",
+        "trigger": "人時から日数を即算、外部回答期限・担当枠・環境変更",
+        "criteria": [
+          "依存",
+          "回答可能時刻",
+          "担当別稼働枠",
+          "検収条件",
+          "カレンダー"
+        ],
+        "context": "追加調査の連続時間モデル、実日程は別途カレンダーを適用",
+        "excludes": "25・40時間や50人時を別案件の納期としない",
+        "evidence_refs": [
+          "D01",
+          "D02",
+          "D03",
+          "K-E10"
+        ],
+        "action": "依存を再計算し、非依存作業を進める。未確定日程は暫定扱い",
+        "owner": "PMと領域担当、回答・検収責任者",
+        "learning": "遅延原因、先行指標、実績、効果のあった対策を条件付きで残す",
+        "update": "回答時刻や要員枠変更で影響経路を再計算",
+        "authority_granted": false
+      }
+    ],
+    "comparison_status": "NOT_RUN"
+  }
+}
