@@ -1,0 +1,231 @@
+{
+  "schema": "dan106-cbc-bill-01/v1",
+  "synthetic": true,
+  "unit_amount": 10000,
+  "items": [
+    {
+      "id": "B1",
+      "quality": "confirmed",
+      "revision": 1,
+      "released": true
+    },
+    {
+      "id": "B2",
+      "quality": "confirmed",
+      "revision": 1,
+      "released": true
+    },
+    {
+      "id": "B3",
+      "quality": "confirmed",
+      "revision": 1,
+      "released": true
+    },
+    {
+      "id": "B4",
+      "quality": "pending",
+      "revision": 1,
+      "released": false
+    },
+    {
+      "id": "B5",
+      "quality": "pending",
+      "revision": 1,
+      "released": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "B-T01",
+      "events": [],
+      "expected": [
+        3,
+        2,
+        30000,
+        20000
+      ],
+      "results": []
+    },
+    {
+      "id": "B-T02",
+      "events": [
+        {
+          "kind": "quality",
+          "item": "B4",
+          "revision": 2,
+          "value": "confirmed"
+        },
+        {
+          "kind": "release",
+          "item": "B4",
+          "revision": 2,
+          "authorized": true,
+          "operation": "OP1"
+        }
+      ],
+      "expected": [
+        4,
+        1,
+        40000,
+        10000
+      ],
+      "results": [
+        "updated",
+        "released"
+      ]
+    },
+    {
+      "id": "B-T03",
+      "events": [
+        {
+          "kind": "release",
+          "item": "B4",
+          "revision": 1,
+          "authorized": false,
+          "operation": "OP1"
+        }
+      ],
+      "expected": [
+        3,
+        2,
+        30000,
+        20000
+      ],
+      "results": [
+        "denied"
+      ]
+    },
+    {
+      "id": "B-T04",
+      "events": [
+        {
+          "kind": "release",
+          "item": "B4",
+          "revision": 1,
+          "authorized": true,
+          "operation": "OP1"
+        }
+      ],
+      "expected": [
+        3,
+        2,
+        30000,
+        20000
+      ],
+      "results": [
+        "quality_hold"
+      ]
+    },
+    {
+      "id": "B-T05",
+      "events": [
+        {
+          "kind": "quality",
+          "item": "B4",
+          "revision": 2,
+          "value": "confirmed"
+        },
+        {
+          "kind": "release",
+          "item": "B4",
+          "revision": 2,
+          "authorized": true,
+          "operation": "OP1"
+        },
+        {
+          "kind": "release",
+          "item": "B4",
+          "revision": 2,
+          "authorized": true,
+          "operation": "OP1"
+        }
+      ],
+      "expected": [
+        4,
+        1,
+        40000,
+        10000
+      ],
+      "results": [
+        "updated",
+        "released",
+        "duplicate"
+      ]
+    },
+    {
+      "id": "B-T06",
+      "events": [
+        {
+          "kind": "quality",
+          "item": "B4",
+          "revision": 2,
+          "value": "confirmed"
+        },
+        {
+          "kind": "release",
+          "item": "B4",
+          "revision": 1,
+          "authorized": true,
+          "operation": "OP1"
+        }
+      ],
+      "expected": [
+        3,
+        2,
+        30000,
+        20000
+      ],
+      "results": [
+        "updated",
+        "stale"
+      ]
+    },
+    {
+      "id": "B-T07",
+      "events": [
+        {
+          "kind": "quality",
+          "item": "B1",
+          "revision": 2,
+          "value": "pending"
+        }
+      ],
+      "expected": [
+        2,
+        3,
+        20000,
+        30000
+      ],
+      "results": [
+        "updated"
+      ]
+    },
+    {
+      "id": "B-T08",
+      "events": [
+        {
+          "kind": "unknown",
+          "item": "B4",
+          "operation": "OP1"
+        },
+        {
+          "kind": "release",
+          "item": "B4",
+          "revision": 1,
+          "authorized": true,
+          "operation": "OP1"
+        }
+      ],
+      "expected": [
+        3,
+        2,
+        30000,
+        20000
+      ],
+      "results": [
+        "reconcile_required",
+        "reconcile_required"
+      ]
+    }
+  ]
+}

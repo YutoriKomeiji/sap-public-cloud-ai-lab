@@ -1,0 +1,163 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V03-LOG-ORG",
+  "volume_id": "V03",
+  "revision": 2,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "case": "東雲製作所（架空）",
+    "release": null,
+    "scope_id": null,
+    "country": "JP synthetic"
+  },
+  "intake": [
+    "業務責任者と取引例",
+    "現行組織コードの意味",
+    "承認根拠・版・対象環境",
+    "契約主体・発注権限・価格交渉と工場別納期調整",
+    "代替出荷・外部倉庫・返品の業務要件"
+  ],
+  "options": [
+    "標準組織候補",
+    "内部管理候補",
+    "要調査・保留"
+  ],
+  "dependencies": {
+    "L-ORG-01": [],
+    "L-ORG-02": [
+      "L-ORG-01"
+    ],
+    "L-MASTER": [
+      "L-ORG-02"
+    ],
+    "L-TEST": [
+      "L-MASTER",
+      "L-ORG-02"
+    ]
+  },
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "要件確認",
+      "公式条件照合",
+      "候補比較",
+      "独立期待値",
+      "人間検収"
+    ]
+  },
+  "deliverables": [
+    "組織対応表",
+    "組織関係図",
+    "マスタ前提表",
+    "独立数量期待値",
+    "集中購買と工場別購買の比較表",
+    "販売エリア・供給拠点の確認表",
+    "購買・販売・倉庫・経理合同レビュー記録"
+  ],
+  "failure": [
+    "名称だけで組織確定",
+    "未承認を確定",
+    "数量だけで会計適合を主張",
+    "購買担当者の数で購買組織を決定",
+    "販売責任と出荷拠点を混同",
+    "外部倉庫の所有権未決を確定"
+  ],
+  "verification": {
+    "synthetic": true,
+    "case": {
+      "before": {
+        "A": 30,
+        "B": 5
+      },
+      "receipt_A": 20,
+      "consume_B": 8,
+      "cases": [
+        {
+          "move": 10,
+          "expected": {
+            "A": 40,
+            "B": 7,
+            "total": 47
+          }
+        },
+        {
+          "move": 12,
+          "expected": {
+            "A": 38,
+            "B": 9,
+            "total": 47
+          }
+        }
+      ]
+    },
+    "review_cases": [
+      {
+        "case": "central_contract_local_scheduling",
+        "expected": "compare central purchasing and separate authorization before deciding organization"
+      },
+      {
+        "case": "alternate_shipping",
+        "expected": "check assignments, stock, master, authorization and delivery date"
+      },
+      {
+        "case": "external_warehouse_unknown_owner",
+        "expected": "hold formal design"
+      },
+      {
+        "case": "return",
+        "expected": "confirm receiving site, quality, stock and billing correction"
+      }
+    ]
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sourcing-and-procurement/identifying-the-organizational-units-in-procurement_ab34d826-b383-4344-83b1-ac810a8dc3a3",
+      "https://learning.sap.com/courses/applying-business-processes-in-sap-s-4hana-sales-execution-and-order-management/explaining-the-sales-organizational-structure-and-assignments_2f9a1b4e-7c3d-4f8e-b952-6a0d1c8e3f47"
+    ],
+    "retrieved": "2026-12-08",
+    "scope": "public lesson text",
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "agent_contract": {
+    "input": [
+      "requirements",
+      "decision_state",
+      "environment"
+    ],
+    "output": [
+      "candidates",
+      "questions",
+      "dependencies",
+      "expected_values",
+      "hold_resume"
+    ],
+    "forbidden": [
+      "CBC write",
+      "deployment",
+      "transport",
+      "external send"
+    ],
+    "human_gate": "責任者の判断と操作許可は別"
+  },
+  "knowledge_design": {
+    "id": "K-LORG",
+    "knowledge": "商流・物流・所有権・数量管理を分離し組織割当を取引で検収",
+    "trigger": "拠点・倉庫・販売チャネル・調達責任の設計または変更",
+    "criteria": [
+      "業務目的・正式条件・責任者・根拠・反例",
+      "候補と承認を区別"
+    ],
+    "context": "案件固有の値を他案件へ流用しない",
+    "evidence": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sourcing-and-procurement/identifying-the-organizational-units-in-procurement_ab34d826-b383-4344-83b1-ac810a8dc3a3",
+      "https://learning.sap.com/courses/applying-business-processes-in-sap-s-4hana-sales-execution-and-order-management/explaining-the-sales-organizational-structure-and-assignments_2f9a1b4e-7c3d-4f8e-b952-6a0d1c8e3f47"
+    ],
+    "learning": "訂正と検収結果から適用条件付き知識候補を作る",
+    "update": "要件・版・根拠変更で依存成果物を再検査"
+  },
+  "chapter_id": "V03:04-logistics-organization",
+  "book_url": null,
+  "path_base": "volumes/v03"
+}

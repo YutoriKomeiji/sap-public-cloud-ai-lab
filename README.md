@@ -21,6 +21,13 @@
 - [項目マッピング実習 FIELD-MAP-01](volumes/v02/field-map-01/README.md)
 - [第2巻の参照資料](volumes/v02/sources.md)
 
+## 第3巻：組織設計・基本設定
+
+- [第3巻の付属教材とAIへの指示](volumes/v03/README.md)
+- [組織設計・設定仕様・検収ワークシート](volumes/v03/design-workbook.md)
+- [請求保留実習 CBC-BILL-01](volumes/v03/cbc-bill-01/README.md)
+- [第3巻の公式参照資料](volumes/v03/sources.md)
+
 ## AIへ渡す教材を選ぶ
 
 | ユニット | 何を任せるか |

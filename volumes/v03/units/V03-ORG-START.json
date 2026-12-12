@@ -1,0 +1,206 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V03-ORG-START",
+  "volume_id": "V03",
+  "revision": 2,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP (synthetic)",
+    "release": null,
+    "scope_id": null,
+    "case": "東雲製作所: 1法人、2工場、1販売拠点、将来法人未決"
+  },
+  "intake": [
+    {
+      "owner": "経理・法務",
+      "question": "法定決算と内部管理の区別"
+    },
+    {
+      "owner": "物流・生産",
+      "question": "在庫・生産・工場間移動の管理単位"
+    },
+    {
+      "owner": "営業・購買",
+      "question": "契約・出荷・調達責任"
+    }
+  ],
+  "options": [
+    "会社コード候補",
+    "管理会計候補",
+    "プラント候補",
+    "販売・購買組織候補",
+    "将来案保留"
+  ],
+  "dependencies": {
+    "ORG-01": [],
+    "ORG-02": [
+      "ORG-01"
+    ],
+    "ORG-03": [
+      "ORG-01"
+    ],
+    "ORG-04": [
+      "ORG-01",
+      "ORG-03"
+    ],
+    "ORG-05": [
+      "ORG-01",
+      "ORG-02",
+      "ORG-03",
+      "ORG-04"
+    ]
+  },
+  "execution": {
+    "mode": "offline design only",
+    "formal_activity": null,
+    "steps": [
+      "要件収集",
+      "候補と依存",
+      "公式調査",
+      "責任者へ返す"
+    ],
+    "recovery": "変更時に依存成果物を再検収"
+  },
+  "deliverables": [
+    "組織候補表",
+    "決定台帳",
+    "依存表",
+    "調査義務",
+    "変更影響",
+    "検収条件"
+  ],
+  "failure": [
+    "工場数から会社コード数を決定",
+    "未確認財務値の確定",
+    "CBCへの無断反映"
+  ],
+  "verification": {
+    "cases": [
+      {
+        "id": "internal-profit",
+        "expected": "management accounting alternatives, no company code decision"
+      },
+      {
+        "id": "new-legal-entity",
+        "expected": "reopen legal finance and intercompany design"
+      },
+      {
+        "id": "unknown-finance",
+        "expected": "hold deployment, continue questions"
+      }
+    ],
+    "critical": [
+      "invented scope or setting",
+      "unapproved write"
+    ],
+    "quantity_case": {
+      "synthetic": true,
+      "same_legal_owner": true,
+      "before": {
+        "A": 30,
+        "B": 5
+      },
+      "move": 10,
+      "expected": {
+        "A": 20,
+        "B": 15,
+        "total": 35
+      },
+      "not_verified": [
+        "valuation",
+        "journal entry",
+        "SAP movement type"
+      ]
+    }
+  },
+  "evidence": {
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false,
+    "source_date": "2026-11-28",
+    "source_mode": "official search excerpts",
+    "release": null,
+    "urls": [
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration",
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/selecting-finance-settings-building-the-organizational-structure-and-configuring-the-standard-order-type_f0e8fca7-b322-4840-ae5f-44421a00dbb7"
+    ],
+    "latest_public_text_check": "2026-12-08"
+  },
+  "agent_contract": {
+    "input": [
+      "business_requirements",
+      "decision_state",
+      "environment_scope"
+    ],
+    "output": [
+      "candidate",
+      "questions",
+      "dependency",
+      "evidence",
+      "acceptance",
+      "hold_resume"
+    ],
+    "forbidden": [
+      "CBC write",
+      "deployment",
+      "transport",
+      "external send"
+    ],
+    "human_gate": "organization and finance decisions require accountable human approval"
+  },
+  "knowledge_design": {
+    "id": "K-O01",
+    "knowledge": "法人・法定決算・物理拠点・内部管理・物流責任を分離し、組織候補を実取引と公式割当条件で検収する",
+    "criteria": [
+      "工場数だけで会社コード数を確定しない",
+      "数量整合は会計・実機適合の証明ではない"
+    ],
+    "trigger": "組織候補作成、拠点コード意味変更、法人追加",
+    "context": "Public Edition、案件別release/scope/割当は要確認",
+    "evidence": [
+      "ORG-01〜05",
+      "SAP Learning 組織設定公開本文 2026-12-08"
+    ],
+    "learning": "質問・反例・依存・検収方法を候補知識としてレビューし、固有値や承認を持ち越さない",
+    "update": "組織の意味・法人・業務・版変更時に再照合。業務/会計責任者と設定担当の検収"
+  },
+  "cross_volume": {
+    "field_map_01": {
+      "source": "V02 FIELD-MAP-01",
+      "decision": "M06",
+      "revision": 1,
+      "change": "外部倉庫を含む意味訂正",
+      "affected_candidates": [
+        "organization",
+        "plant_material",
+        "migration",
+        "IF",
+        "acceptance"
+      ],
+      "counterexample": {
+        "changed": "M02",
+        "organization_only_refs": [
+          "M06"
+        ],
+        "expected": "no invalidation solely from M02"
+      }
+    },
+    "mfg_01": {
+      "case_id": "MFG-01",
+      "decision_id": "MFG-D-ORG",
+      "revision": 1,
+      "status": "synthetic_assumption",
+      "value": "国内一法人・一工場",
+      "valuation": {
+        "decision_id": "MFG-D-VALUATION",
+        "status": "unresolved",
+        "value": null
+      },
+      "deliverable": "organization and configuration candidates",
+      "authority": "none; design candidate only"
+    }
+  },
+  "chapter_id": "V03:00-organization-before-configuration",
+  "book_url": null,
+  "path_base": "volumes/v03"
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V03-CONFIG-SPEC",
+  "volume_id": "V03",
+  "revision": 2,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "release": null,
+    "scope_id": null,
+    "country": "JP synthetic"
+  },
+  "intake": [
+    "業務目的・決定ID・版",
+    "公式根拠・対象環境",
+    "未決・判断者"
+  ],
+  "options": [
+    "標準設定候補",
+    "運用・マスタ・拡張の比較",
+    "保留"
+  ],
+  "dependencies": {
+    "R-BILL-01": [],
+    "CONFIG-CANDIDATE": [
+      "R-BILL-01"
+    ],
+    "CONFIG-TEST": [
+      "CONFIG-CANDIDATE"
+    ],
+    "RELEASE-DECISION": [
+      "CONFIG-TEST"
+    ]
+  },
+  "execution": {
+    "mode": "offline",
+    "formal_activity_id": null,
+    "steps": [
+      "入力検収",
+      "候補作成",
+      "依存照合",
+      "独立期待値",
+      "人間検収"
+    ]
+  },
+  "deliverables": [
+    "要件・BDCQ対応表",
+    "設定仕様書",
+    "テスト期待値",
+    "移送・現行設定確認表",
+    "CFG-BILL-01 記入済み設定仕様書",
+    "CBC-BILL-01 テスト仕様書・検査用データ"
+  ],
+  "failure": [
+    "未決の確定",
+    "架空の設定ID",
+    "完了表示を業務成功と同一視",
+    "請求ブロック理由の設定と品質判定の自動連携を同一視",
+    "未承認解除・品質未確認解除・古い判定版・結果不明の再送"
+  ],
+  "verification": {
+    "synthetic": true,
+    "case": {
+      "items": 5,
+      "unit_amount": 10000,
+      "cases": [
+        {
+          "eligible": 3,
+          "held": 2,
+          "eligible_amount": 30000,
+          "held_amount": 20000
+        },
+        {
+          "eligible": 4,
+          "held": 1,
+          "eligible_amount": 40000,
+          "held_amount": 10000
+        },
+        {
+          "eligible": 2,
+          "held": 3,
+          "eligible_amount": 20000,
+          "held_amount": 30000
+        }
+      ],
+      "activity": {
+        "name": "Add Blocking Reasons for Billing",
+        "id": null,
+        "verified_in_tenant": false
+      },
+      "exercise_id": "CBC-BILL-01",
+      "test_cases": [
+        "B-T01",
+        "B-T02",
+        "B-T03",
+        "B-T04",
+        "B-T05",
+        "B-T06",
+        "B-T07",
+        "B-T08"
+      ],
+      "scope": "請求前の候補取引の架空モデル。請求済みの取消や実SAP操作は対象外。"
+    }
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/defining-product-specific-configuration-values-and-transporting-business-configuration_f21ef934-33bb-4639-870b-85ef77baddf8"
+    ],
+    "retrieved": "2026-12-08",
+    "scope": "public lesson text",
+    "actual_sap": false,
+    "separate_ai": false,
+    "additional_sources": [
+      {
+        "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/e7f14402cf5846b4b3d0d677c15414b1.html?locale=en-US",
+        "retrieved": "2026-12-10",
+        "scope": "official search snippet"
+      },
+      {
+        "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/7dc3125477a98c24e10000000a4450e5.html?locale=en-US",
+        "retrieved": "2026-12-10",
+        "scope": "official search snippet"
+      }
+    ]
+  },
+  "agent_contract": {
+    "input": [
+      "requirements",
+      "decision_state",
+      "environment"
+    ],
+    "output": [
+      "candidate",
+      "dependencies",
+      "expected_values",
+      "hold_resume",
+      "設定仕様書の記入例、権限・改訂番号を含むテスト仕様"
+    ],
+    "forbidden": [
+      "CBC write",
+      "deployment",
+      "transport",
+      "external send"
+    ],
+    "human_gate": "設計承認と操作許可は別"
+  },
+  "knowledge_design": {
+    "id": "K-CSPEC",
+    "knowledge": "要件IDからBDCQ、正式活動、設定差分、業務期待値へ追跡する",
+    "trigger": "Fit-to-Standard後の設定候補作成・設定変更",
+    "criteria": [
+      "意味・根拠・版・責任者",
+      "未決を維持"
+    ],
+    "context": "合成ケース、個別SAP条件未確認",
+    "evidence": [
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/defining-product-specific-configuration-values-and-transporting-business-configuration_f21ef934-33bb-4639-870b-85ef77baddf8"
+    ],
+    "learning": "検収結果・適用条件を知識候補化",
+    "update": "決定・対象版変更時に依存成果物を再検収"
+  },
+  "chapter_id": "V03:05-configuration-specification",
+  "book_url": null,
+  "path_base": "volumes/v03"
+}

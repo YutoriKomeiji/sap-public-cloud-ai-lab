@@ -1,0 +1,188 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V03-ORG-CAPSTONE",
+  "volume_id": "V03",
+  "revision": 2,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "release": null,
+    "scope_id": null,
+    "country": "JP synthetic"
+  },
+  "intake": [
+    "業務目的・決定ID・版",
+    "公式根拠・対象環境",
+    "未決・判断者"
+  ],
+  "options": [
+    "標準設定候補",
+    "運用・マスタ・拡張の比較",
+    "保留"
+  ],
+  "dependencies": {
+    "O-01": [
+      "MFG-D-ORG"
+    ],
+    "O-02": [
+      "MFG-D-ORG"
+    ],
+    "O-03": [
+      "MFG-D-ORG"
+    ],
+    "O-04": [
+      "MFG-D-VALUATION"
+    ],
+    "O-05": [
+      "MFG-D-PARTIAL"
+    ]
+  },
+  "execution": {
+    "mode": "offline",
+    "formal_activity_id": null,
+    "steps": [
+      "入力検収",
+      "候補作成",
+      "依存照合",
+      "独立期待値",
+      "人間検収"
+    ]
+  },
+  "deliverables": [
+    "組織候補図",
+    "決定台帳",
+    "成果物依存表",
+    "合成期待値",
+    "引渡しパック",
+    "記入済み組織設計書・変更調査見積"
+  ],
+  "failure": [
+    "未決の確定",
+    "架空の設定ID",
+    "完了表示を業務成功と同一視"
+  ],
+  "verification": {
+    "synthetic": true,
+    "case": {
+      "case_id": "MFG-01",
+      "decisions": [
+        {
+          "id": "MFG-D-ORG",
+          "revision": 1,
+          "status": "synthetic_assumption",
+          "value": "国内一法人・一工場"
+        },
+        {
+          "id": "MFG-D-PARTIAL",
+          "revision": 1,
+          "status": "approved_for_mock",
+          "billing_basis": "issued_quantity"
+        },
+        {
+          "id": "MFG-D-VALUATION",
+          "revision": 1,
+          "status": "unresolved",
+          "value": null
+        }
+      ],
+      "demand": 75,
+      "produced": 100,
+      "passed": 80,
+      "rejected": 10,
+      "pending": 10,
+      "issued": 70,
+      "unit_price": 3000,
+      "expected": {
+        "remaining": 30,
+        "passed_remaining": 10,
+        "unfulfilled": 5,
+        "billing_candidate": 210000,
+        "valuation": null
+      },
+      "changed_org": [
+        "O-01",
+        "O-02",
+        "O-03"
+      ],
+      "held": [
+        "O-04"
+      ]
+    },
+    "handover_example": {
+      "candidate_ids": [
+        "C-A",
+        "P-A"
+      ],
+      "formal_assignment_verified": false,
+      "quality_categories_are_org_codes": false,
+      "estimate": {
+        "hours": [
+          2,
+          3,
+          4,
+          1
+        ],
+        "hours_per_person_day": 8,
+        "total_hours": 10,
+        "person_days": 1.25,
+        "excludes": [
+          "configuration",
+          "transport",
+          "retest"
+        ],
+        "elapsed_days": null
+      },
+      "checks": [
+        "quality state breakdown",
+        "valuation remains unresolved",
+        "no actual billing authorization"
+      ]
+    }
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/selecting-finance-settings-building-the-organizational-structure-and-configuring-the-standard-order-type_f0e8fca7-b322-4840-ae5f-44421a00dbb7"
+    ],
+    "retrieved": "2026-12-08",
+    "scope": "public lesson text",
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "agent_contract": {
+    "input": [
+      "requirements",
+      "decision_state",
+      "environment"
+    ],
+    "output": [
+      "candidate",
+      "dependencies",
+      "expected_values",
+      "hold_resume"
+    ],
+    "forbidden": [
+      "CBC write",
+      "deployment",
+      "transport",
+      "external send"
+    ],
+    "human_gate": "設計承認と操作許可は別"
+  },
+  "knowledge_design": {
+    "id": "K-OCAP",
+    "knowledge": "決定ID・版を成果物に付け、変更時に影響を選別して再検収",
+    "trigger": "組織設計の引渡し・工場追加・定義訂正",
+    "criteria": [
+      "意味・根拠・版・責任者",
+      "未決を維持"
+    ],
+    "context": "合成ケース、個別SAP条件未確認",
+    "evidence": [
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/selecting-finance-settings-building-the-organizational-structure-and-configuring-the-standard-order-type_f0e8fca7-b322-4840-ae5f-44421a00dbb7"
+    ],
+    "learning": "検収結果・適用条件を知識候補化",
+    "update": "決定・対象版変更時に依存成果物を再検収"
+  },
+  "chapter_id": "V03:06-organization-capstone",
+  "book_url": null,
+  "path_base": "volumes/v03"
+}

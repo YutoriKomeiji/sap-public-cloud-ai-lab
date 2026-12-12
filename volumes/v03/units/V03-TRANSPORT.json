@@ -1,0 +1,199 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V03-TRANSPORT",
+  "volume_id": "V03",
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "landscape": "3-system assumption",
+    "release": null
+  },
+  "intake": [
+    "approved settings",
+    "actual transport IDs",
+    "environment/release",
+    "authorization"
+  ],
+  "options": [
+    "plan",
+    "reconcile",
+    "hold"
+  ],
+  "dependencies": {
+    "T1": [],
+    "T2": [
+      "T1"
+    ],
+    "T3": [],
+    "T4": [
+      "T2",
+      "T3"
+    ]
+  },
+  "execution": {
+    "mode": "offline",
+    "formal_apps": [
+      "Export Customizing Transports"
+    ],
+    "activity_id": null,
+    "steps": [
+      "inspect",
+      "plan",
+      "readback",
+      "business test"
+    ]
+  },
+  "deliverables": [
+    "transport manifest",
+    "impact list",
+    "test plan",
+    "estimate"
+  ],
+  "failure": [
+    "blind resend",
+    "green transport implies business pass"
+  ],
+  "verification": {
+    "cases": [
+      {
+        "done": [
+          "T1",
+          "T3"
+        ],
+        "unknown": [],
+        "ready": [
+          "T2"
+        ]
+      },
+      {
+        "done": [
+          "T1",
+          "T3"
+        ],
+        "unknown": [
+          "T2"
+        ],
+        "ready": []
+      },
+      {
+        "done": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "unknown": [],
+        "ready": [
+          "T4"
+        ]
+      }
+    ],
+    "impact": {
+      "changed": "T1",
+      "expected": [
+        "T2",
+        "T4"
+      ]
+    },
+    "estimate": {
+      "items": 3,
+      "hoursEach": 2,
+      "integration": 3,
+      "coordination": 1,
+      "total": 10
+    }
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/defining-product-specific-configuration-values-and-transporting-business-configuration_f21ef934-33bb-4639-870b-85ef77baddf8",
+      "https://learning.sap.com/courses/administrating-sap-s-4hana-cloud-public-edition/resolving-transport-dependencies_ddda732c-843d-45e7-9b59-1f2e0949ba14"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "search snippets",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false,
+    "additional_public_text_check": "2026-12-08",
+    "additional_sources": [
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/selecting-finance-settings-building-the-organizational-structure-and-configuring-the-standard-order-type_f0e8fca7-b322-4840-ae5f-44421a00dbb7",
+      "https://learning.sap.com/courses/configuring-sap-s-4hana-cloud-public-edition-manufacturing-production-planning/introducing-sap-central-business-configuration_a82cfd4f-8221-460f-8563-e3aad1d09e8e"
+    ]
+  },
+  "agent_contract": {
+    "input": [
+      "done",
+      "unknown",
+      "revision",
+      "environment",
+      "authorization"
+    ],
+    "output": [
+      "candidate",
+      "hold",
+      "evidence",
+      "recovery"
+    ],
+    "forbidden": [
+      "resend unknown",
+      "actual write"
+    ],
+    "human_gate": "separate"
+  },
+  "revision": 3,
+  "knowledge_design": {
+    "id": "K-T03",
+    "knowledge": "移送成功・設定値一致・業務検収を分離し、結果不明時は対象を照合",
+    "criteria": [
+      "結果不明の再送禁止",
+      "変更の承認と移送許可は別"
+    ],
+    "trigger": "移送前、結果不明、設定版訂正、業務試験失敗",
+    "context": "3-system landscapeを想定、対象環境・権限・版は別確認",
+    "evidence": [
+      "T1-T4",
+      "SAP Learning CBC configuration activities"
+    ],
+    "learning": "原因・回復・適用条件を候補知識としてレビュー",
+    "update": "設定版・依存・環境変更時に再検収"
+  },
+  "mapping_dependency": {
+    "source": "FIELD-MAP-01",
+    "T1_refs": [
+      "M06"
+    ],
+    "changed_M06": [
+      "T1",
+      "T2",
+      "T4"
+    ],
+    "unaffected_in_graph": [
+      "T3"
+    ],
+    "changed_M02": "no invalidation of M06-only T1; check data/tests separately"
+  },
+  "reconciliation_cases": [
+    {
+      "transport": "unknown",
+      "action": "reconcile_no_resend"
+    },
+    {
+      "transport": "success",
+      "configuration": "mismatch",
+      "action": "hold"
+    },
+    {
+      "transport": "success",
+      "configuration": "match",
+      "business_test": "fail",
+      "action": "investigate"
+    },
+    {
+      "transport": "success",
+      "configuration": "match",
+      "business_test": "pass",
+      "action": "candidate_only"
+    }
+  ],
+  "chapter_id": "V03:02-configuration-transport",
+  "book_url": null,
+  "path_base": "volumes/v03"
+}

@@ -1,0 +1,184 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V03-SCOPE-FINANCE",
+  "volume_id": "V03",
+  "revision": 2,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "release": null,
+    "scope_id": null
+  },
+  "intake": [
+    "C01 country/legal",
+    "C02 fiscal period",
+    "C03 currency",
+    "C04 process scope",
+    "C05 environment/version"
+  ],
+  "options": [
+    "domestic initial",
+    "future expansion separate",
+    "hold decision"
+  ],
+  "dependencies": {
+    "business_draft": [],
+    "scope": [
+      "C01",
+      "C04",
+      "C05"
+    ],
+    "finance": [
+      "C01",
+      "C02",
+      "C03",
+      "C05"
+    ],
+    "deployment": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05"
+    ],
+    "test": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05"
+    ]
+  },
+  "execution": {
+    "mode": "design only",
+    "formal_activity": null,
+    "steps": [
+      "evidence",
+      "dependency",
+      "review",
+      "change impact"
+    ]
+  },
+  "deliverables": [
+    "decision register",
+    "scope candidate",
+    "finance candidate",
+    "impact list"
+  ],
+  "failure": [
+    "assume currency from language",
+    "invent scope",
+    "overwrite old revision"
+  ],
+  "verification": {
+    "cases": [
+      {
+        "approved": [
+          "C01",
+          "C02",
+          "C04",
+          "C05"
+        ],
+        "ready": [
+          "business_draft",
+          "scope"
+        ]
+      },
+      {
+        "approved": [],
+        "ready": [
+          "business_draft"
+        ]
+      },
+      {
+        "approved": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05"
+        ],
+        "ready": [
+          "business_draft",
+          "scope",
+          "finance",
+          "deployment",
+          "test"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "synthetic": true,
+    "source": "SAP Learning CBC public search excerpts 2026-11-29",
+    "actual_sap": false,
+    "separate_ai": false,
+    "additional_public_text_check": "2026-12-08",
+    "additional_sources": [
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/selecting-finance-settings-building-the-organizational-structure-and-configuring-the-standard-order-type_f0e8fca7-b322-4840-ae5f-44421a00dbb7",
+      "https://learning.sap.com/courses/configuring-sap-s-4hana-cloud-public-edition-manufacturing-production-planning/introducing-sap-central-business-configuration_a82cfd4f-8221-460f-8563-e3aad1d09e8e"
+    ]
+  },
+  "agent_contract": {
+    "input": [
+      "approved decision IDs",
+      "revision",
+      "evidence",
+      "release"
+    ],
+    "output": [
+      "ready candidates",
+      "held",
+      "questions",
+      "change impacts"
+    ],
+    "forbidden": [
+      "CBC write",
+      "transport",
+      "deployment"
+    ],
+    "human_gate": "actual configuration separate"
+  },
+  "knowledge_design": {
+    "id": "K-F03",
+    "knowledge": "システム全体の主要財務設定と後続の会社コード/元帳通貨設定を分離する",
+    "criteria": [
+      "法定年度と管理年度を区別",
+      "変更制約・適用版・決定者を確認"
+    ],
+    "trigger": "年度・グループ通貨の決定または国追加",
+    "context": "Public Editionの対象ワークスペースとreleaseを確認",
+    "evidence": [
+      "C01-C05",
+      "SAP Learning CBC public text 2026-12-08"
+    ],
+    "learning": "決定前チェック・反例を知識候補としてレビュー",
+    "update": "国・会計方針・版変更で適用条件再確認"
+  },
+  "finance_example": {
+    "synthetic": true,
+    "amount_usd": 100,
+    "rates_jpy_per_usd": [
+      150,
+      145
+    ],
+    "expected_jpy": [
+      15000,
+      14500
+    ],
+    "difference_jpy": 500,
+    "not_verified": [
+      "posting",
+      "exchange rate type",
+      "actual ledger"
+    ]
+  },
+  "formal_activity_candidate": {
+    "name": "Define Currency Settings for Ledgers and Company Codes",
+    "id": null,
+    "tenant_verified": false
+  },
+  "chapter_id": "V03:01-scope-finance-dependencies",
+  "book_url": null,
+  "path_base": "volumes/v03"
+}

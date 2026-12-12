@@ -1,0 +1,171 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V03-FIN-ORG",
+  "volume_id": "V03",
+  "revision": 2,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "case": "東雲製作所（架空）",
+    "release": null,
+    "scope_id": null,
+    "country": "JP synthetic"
+  },
+  "intake": [
+    "業務責任者と取引例",
+    "現行組織コードの意味",
+    "承認根拠・版・対象環境",
+    "法定決算・内部報告の用途、売上原価の帰属、月次締め、配賦の承認と適用期間"
+  ],
+  "options": [
+    "標準組織候補",
+    "内部管理候補",
+    "要調査・保留"
+  ],
+  "dependencies": {
+    "F-ORG-01": [],
+    "F-ORG-02": [
+      "F-ORG-01"
+    ],
+    "F-ORG-03": [
+      "F-ORG-02"
+    ],
+    "F-ORG-04": [
+      "F-ORG-01"
+    ]
+  },
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "要件確認",
+      "公式条件照合",
+      "候補比較",
+      "独立期待値",
+      "人間検収"
+    ]
+  },
+  "deliverables": [
+    "財務組織候補表",
+    "費用帰属表",
+    "配賦期待値",
+    "変更影響表",
+    "顧客質問・回答別設計候補",
+    "部門別損益の検収表",
+    "後工程への引渡し資料"
+  ],
+  "failure": [
+    "名称だけで組織確定",
+    "未承認を確定",
+    "数量だけで会計適合を主張",
+    "共通費の配賦先と配賦元を二重集計",
+    "利益センタ追加だけで帳票完成と判断"
+  ],
+  "verification": {
+    "synthetic": true,
+    "case": {
+      "base_cost": {
+        "A": 600000,
+        "B": 400000,
+        "common": 300000
+      },
+      "revenue": {
+        "A": 1200000,
+        "B": 750000
+      },
+      "cases": [
+        {
+          "ratio": [
+            2,
+            1
+          ],
+          "cost": [
+            800000,
+            500000
+          ],
+          "margin": [
+            400000,
+            250000
+          ]
+        },
+        {
+          "ratio": [
+            1,
+            1
+          ],
+          "cost": [
+            750000,
+            550000
+          ],
+          "margin": [
+            450000,
+            200000
+          ]
+        }
+      ]
+    },
+    "allocation_checks": {
+      "total_revenue": 1950000,
+      "total_cost": 1300000,
+      "total_margin": 650000,
+      "double_count_cost": 1600000,
+      "double_count_margin": 350000,
+      "double_count_expected": "reject",
+      "unapproved_ratio": "comparison_only"
+    }
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/selecting-finance-settings-building-the-organizational-structure-and-configuring-the-standard-order-type_f0e8fca7-b322-4840-ae5f-44421a00dbb7"
+    ],
+    "retrieved": "2026-12-08",
+    "scope": "public lesson text",
+    "actual_sap": false,
+    "separate_ai": false,
+    "additional_sources": [
+      "https://learning.sap.com/courses/applying-business-processes-in-management-accounting-and-profitability-analysis/outlining-principles-of-management-accounting-in-s-4hana-cloud-public-edition_ae8fb687-5204-437c-b67b-770ebb2b7656",
+      "https://learning.sap.com/courses/applying-business-processes-in-management-accounting-and-profitability-analysis/explaining-profit-centers-in-financial-accounting-and-controlling_e5672ece-309d-446f-98b8-58818a83bf64",
+      "https://learning.sap.com/courses/maintaining-financial-accounting-core-settings/creating-company-codes",
+      "https://learning.sap.com/courses/applying-business-processes-in-management-accounting-and-profitability-analysis/describing-universal-allocation-in-period-end-controlling_f7f1c16d-c12a-4bfe-acbf-b297d6a56181"
+    ],
+    "additional_source_scope": "2026-12-11 official search excerpts; tenant applicability not verified"
+  },
+  "agent_contract": {
+    "input": [
+      "requirements",
+      "decision_state",
+      "environment"
+    ],
+    "output": [
+      "candidates",
+      "questions",
+      "dependencies",
+      "expected_values",
+      "hold_resume"
+    ],
+    "forbidden": [
+      "CBC write",
+      "deployment",
+      "transport",
+      "external send"
+    ],
+    "human_gate": "責任者の判断と操作許可は別"
+  },
+  "knowledge_design": {
+    "id": "K-FORG",
+    "knowledge": "法定決算と内部管理を区別し費用・収益の帰属を取引から確認",
+    "trigger": "工場別損益・法人追加・配賦基準変更",
+    "criteria": [
+      "業務目的・正式条件・責任者・根拠・反例",
+      "候補と承認を区別"
+    ],
+    "context": "案件固有の値を他案件へ流用しない",
+    "evidence": [
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/selecting-finance-settings-building-the-organizational-structure-and-configuring-the-standard-order-type_f0e8fca7-b322-4840-ae5f-44421a00dbb7"
+    ],
+    "learning": "訂正と検収結果から適用条件付き知識候補を作る",
+    "update": "要件・版・根拠変更で依存成果物を再検査"
+  },
+  "chapter_id": "V03:03-financial-organization",
+  "book_url": null,
+  "path_base": "volumes/v03"
+}
