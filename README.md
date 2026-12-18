@@ -2,6 +2,14 @@
 
 『SAP Cloud × AI コンサル実務の虎の巻』の付属実践教材です。SAP S/4HANA® Cloud Public Editionの導入実務を、業界・業務知識、SAP標準、コンサル実務、生成AIへの委任と人間による判断・検収から学びます。第1巻では案件初日の作業から見積までを、架空ERPと機械可読の知識ユニットで練習します。Jouleを必須としない独立した無料教材です。SAP公式教材・実機エミュレーターではありません。顧客データ、実際の認証情報、非公開資料を投入しないでください。
 
+## 検証結果と再現方法
+
+- **第1〜3巻：合成CLIの125/125検査項目を再実行してPASS（2026-12-18）**。実SAP・独立AI比較・GUI統合は今回の検査外です。
+- [検証範囲・実行ログ・再現手順](verification/README.md)
+- Node.js と Python 3 があれば、ルートで `python3 scripts/verify_labs.py` を実行できます。
+- [第2巻：項目マッピング変更の記入済み成果物](volumes/v02/field-map-01/worked-example.md)
+- [AI成果物の比較プロトコル案](verification/AI-comparison-protocol.md)（未実施）
+
 ## どこから始めるか
 
 - [案件初日の作業カード](volumes/v01/lab/junior-project-start.md)
@@ -13,7 +21,7 @@
 - 書籍：[『SAP Cloud × AI コンサル実務の虎の巻』第1巻「AIと始めるSAP導入」（Zenn Books）](https://zenn.dev/dantarg/books/sap-public-cloud-ai-v01)
 - 実習サイト：[SAP Public Cloud AI Lab](https://yutorikomeiji.github.io/sap-public-cloud-ai-lab/)
 
-公開版の識別子は実公開を確認してから追記します。
+公開済みV01〜V03の基準版: [固定コミット 481c063](https://github.com/YutoriKomeiji/sap-public-cloud-ai-lab/tree/481c063bb20aa731142cd11a09d5e02d17515963)。各巻の書籍内の固定リンクも維持します。
 
 ## 第2巻：構想・Fit-to-Standard・見積
 
