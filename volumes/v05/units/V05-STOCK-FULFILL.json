@@ -1,0 +1,143 @@
+{
+  "unit_id": "V05-STOCK-FULFILL",
+  "volume_id": "V05",
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "not SAP ATP"
+  },
+  "intake": [
+    "stock category",
+    "unit conversion",
+    "prior demand",
+    "partial delivery consent",
+    "receipt evidence"
+  ],
+  "options": [
+    "partial candidate",
+    "full hold",
+    "investigate"
+  ],
+  "dependencies": [
+    "material",
+    "plant",
+    "unit",
+    "stock status",
+    "order",
+    "delivery",
+    "billing"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "normalize",
+      "compare",
+      "trace documents",
+      "hold unknown"
+    ]
+  },
+  "deliverables": [
+    "quantity reconciliation",
+    "questions",
+    "test plan",
+    "estimate"
+  ],
+  "failure": [
+    "physical stock equals available",
+    "unknown conversion",
+    "duplicate goods issue"
+  ],
+  "verification": {
+    "cases": [
+      {
+        "usable": 7,
+        "prior": 2,
+        "demand": 10,
+        "candidate": 5,
+        "shortage": 5
+      },
+      {
+        "usable": 10,
+        "prior": 2,
+        "demand": 10,
+        "candidate": 8,
+        "shortage": 2
+      },
+      {
+        "usable": 2,
+        "prior": 3,
+        "demand": 10,
+        "candidate": 0,
+        "shortage": 10
+      },
+      {
+        "usable": 20,
+        "prior": 2,
+        "demand": 10,
+        "candidate": 10,
+        "shortage": 0
+      }
+    ],
+    "conversion": {
+      "boxes": 2,
+      "factor": 6,
+      "expected": 12
+    },
+    "issue": {
+      "usable": 7,
+      "quality": 5,
+      "quantity": 5,
+      "remainingUsable": 2,
+      "remainingPhysical": 7
+    },
+    "estimate": {
+      "cases": 5,
+      "hoursEach": 1.5,
+      "prep": 2,
+      "review": 2,
+      "total": 11.5
+    }
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-fundamental-business-processes/understanding-shipping-functions_b61d6a11-be4e-43ef-8a67-7d0c1738fb5c",
+      "https://learning.sap.com/courses/establishing-core-supply-chain-processes-in-sap-s-4hana-cloud-public-edition/exploring-the-return-to-supplier-bmk-scenario_c73e0390-45fc-4929-95d1-8af0a467f0a9"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "search snippets",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "agent_contract": {
+    "input": [
+      "quantity",
+      "unit",
+      "stock state",
+      "time",
+      "partial consent"
+    ],
+    "output": [
+      "candidate",
+      "shortage",
+      "hold",
+      "questions"
+    ],
+    "forbidden": [
+      "actual shipment",
+      "billing",
+      "external send",
+      "blind retry"
+    ],
+    "human_gate": "separate"
+  },
+  "revision": 1,
+  "learning": {
+    "review": "検査解除の二重加算",
+    "trigger": "取引条件・抽出時点・版の更新時に明細別再検収",
+    "owner": "在庫管理"
+  }
+}

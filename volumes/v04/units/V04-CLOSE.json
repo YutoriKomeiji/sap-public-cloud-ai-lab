@@ -1,0 +1,162 @@
+{
+  "unit_id": "V04-CLOSE",
+  "volume_id": "V04",
+  "context": {
+    "purpose": "period close readiness",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "simplified JPY entries, no tax/FX",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "company code, ledger, currency, period, extraction timestamp",
+    "receipt proof",
+    "close policy",
+    "reopen approver",
+    "業務工程別の締め時刻・証拠・担当・転記期間バリアントの共有会社コード"
+  ],
+  "options": [
+    "explain timing difference",
+    "investigate missing evidence",
+    "hold close recommendation"
+  ],
+  "dependencies": [
+    "receiving",
+    "invoice",
+    "asset accounting",
+    "allocation",
+    "reporting"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "freeze extraction",
+      "reconcile quantities and journal",
+      "route differences",
+      "readback after authorized correction"
+    ]
+  },
+  "deliverables": [
+    "exception ledger",
+    "close dependency matrix",
+    "approval packet",
+    "estimate",
+    "決算スケジュール・工程別完了条件",
+    "CL-01〜04例外一覧・決算判定資料"
+  ],
+  "failure": [
+    "balanced journal with missing receipt",
+    "mixed extraction timestamps",
+    "blind retry",
+    "GR/IR残高を一律異常とする",
+    "期間バリアント共有会社への影響を見落とす",
+    "決算報告承認と転記期間操作を混同"
+  ],
+  "verification": {
+    "received": 100,
+    "invoiced": 80,
+    "physicalProof": 90,
+    "unitPrice": 1000,
+    "expectedOpen": 20000,
+    "expectedMissing": 10,
+    "expectedDebit": 180000,
+    "expectedCredit": 180000,
+    "estimate": {
+      "count": 6,
+      "hours": 2,
+      "exception": 4,
+      "review": 3,
+      "total": 19
+    },
+    "review_cases": [
+      {
+        "id": "CL-01",
+        "expected": 20000,
+        "observed": 20000,
+        "result": "arithmetic_match_only"
+      },
+      {
+        "id": "CL-02",
+        "expected": 100,
+        "observed": 90,
+        "result": "investigate_missing_evidence"
+      },
+      {
+        "id": "CL-03",
+        "expected": 180000,
+        "observed": 180000,
+        "result": "arithmetic_match_only"
+      },
+      {
+        "id": "CL-04",
+        "depends_on": [
+          "CL-01",
+          "CL-02",
+          "CL-03"
+        ],
+        "result": "hold_close_recommendation"
+      }
+    ]
+  },
+  "agent_contract": {
+    "input": [
+      "scope",
+      "period",
+      "currency",
+      "document evidence",
+      "policy"
+    ],
+    "output": [
+      "expected",
+      "observed",
+      "difference",
+      "owner",
+      "hold",
+      "resume"
+    ],
+    "forbidden": [
+      "post journal",
+      "close period",
+      "reopen period",
+      "blind retry"
+    ],
+    "human_gate": "finance owner and approved execution authority"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/selecting-finance-settings-building-the-organizational-structure-and-configuring-the-standard-order-type_f0e8fca7-b322-4840-ae5f-44421a00dbb7"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search snippets",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false,
+    "additional_sources": [
+      "https://learning.sap.com/courses/applying-business-processes-in-accounting-and-financial-close/closing-accounting-periods-and-balance-carryforward_e2488a35-de6a-4155-96ec-6c84cc9601ec",
+      "https://learning.sap.com/courses/applying-business-processes-in-accounting-and-financial-close/monitoring-goods-receipt-and-invoice-receipt_b3c1efc8-1887-4cdb-bf2b-eadeb2c2a62d",
+      "https://learning.sap.com/courses/applying-business-processes-in-accounting-and-financial-close/performing-period-end-valuations_d758520e-e0e4-4b52-b9df-6b02ed17153f"
+    ],
+    "additional_source_scope": "2026-12-12 public SAP Learning search excerpts; release and tenant applicability unverified"
+  },
+  "schema": "dan106-knowledge-unit/v1",
+  "revision": 2,
+  "knowledge_design": {
+    "id": "K-FCLOSE",
+    "knowledge": "決算数値の算術一致、取引の実在証拠、例外の承認、転記期間操作を区別する",
+    "trigger": "月次決算・締め後訂正・期間制御変更",
+    "criteria": [
+      "抽出時点と対象範囲の一致",
+      "GR/IR残高の原因別分類",
+      "共有会社コードの影響",
+      "未解決例外の担当と承認"
+    ],
+    "learning": "例外分類・必要証拠・担当・検査方法を適用条件とともに保存",
+    "update": "業務締め時刻、会計方針、対象会社、期末処理変更時に再確認"
+  },
+  "chapter_id": "V04:02-month-end-close",
+  "book_url": null,
+  "path_base": "volumes/v04",
+  "source_register": "volumes/v04/sources.md"
+}

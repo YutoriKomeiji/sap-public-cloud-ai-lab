@@ -1,0 +1,194 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V04-AP-MATCH",
+  "volume_id": "V04",
+  "revision": 2,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "release": null,
+    "scope_id": null,
+    "order": 10,
+    "received": 8,
+    "unit_price": 100,
+    "currency": "JPY",
+    "excluded": [
+      "tax",
+      "discount",
+      "freight",
+      "foreign currency",
+      "tolerance"
+    ]
+  },
+  "intake": [
+    "receipt evidence",
+    "invoice terms",
+    "valuation policy",
+    "account determination",
+    "payment control",
+    "購入目的・品目評価クラス・価格管理・組織設計版・転記期間"
+  ],
+  "options": [
+    "match",
+    "hold difference for review",
+    "investigate return or pending receipt"
+  ],
+  "dependencies": [
+    "purchase order",
+    "goods receipt",
+    "invoice",
+    "finance policy",
+    "authority"
+  ],
+  "execution": {
+    "mode": "offline synthetic",
+    "formal_activity": null,
+    "steps": [
+      "link documents",
+      "normalize quantity",
+      "compare",
+      "independent journal model",
+      "return to owners"
+    ]
+  },
+  "deliverables": [
+    "match table",
+    "journal expectation",
+    "difference list",
+    "owner questions",
+    "FI-MM-01自動勘定設定仕様書",
+    "GR/IR残高の時点別照合表",
+    "設定・マスタ・取引・期待値の原因切り分け"
+  ],
+  "failure": [
+    "order equals invoice implies payment",
+    "difference equals loss",
+    "invented accounts",
+    "貸借一致だけで勘定の正しさを判定",
+    "月末GR/IR残高だけで誤りと判断",
+    "誤転記の原因確認なしに設定変更"
+  ],
+  "verification": {
+    "cases": [
+      {
+        "receipt": 8,
+        "invoice": 8,
+        "difference": 0
+      },
+      {
+        "receipt": 8,
+        "invoice": 9,
+        "difference": 100
+      },
+      {
+        "receipt": 8,
+        "invoice": 10,
+        "difference": 200
+      },
+      {
+        "receipt": 7,
+        "invoice": 10,
+        "difference": 300
+      }
+    ],
+    "journal": [
+      {
+        "debit": "inventory",
+        "credit": "GRIR",
+        "amount": 800
+      },
+      {
+        "debit": "GRIR",
+        "credit": "payable",
+        "amount": 800
+      },
+      {
+        "debit": "payable",
+        "credit": "bank",
+        "amount": 800
+      }
+    ],
+    "period_case": {
+      "opening": 0,
+      "assumption": "税・諸掛・外貨・価格差異なし、入庫8個100円、在庫評価対象、支払時は簡略化",
+      "states": [
+        {
+          "event": "receipt",
+          "inventory": 800,
+          "grir_credit": 800,
+          "payable": 0,
+          "bank_delta": 0
+        },
+        {
+          "event": "invoice",
+          "inventory": 800,
+          "grir_credit": 0,
+          "payable": 800,
+          "bank_delta": 0
+        },
+        {
+          "event": "payment",
+          "inventory": 800,
+          "grir_credit": 0,
+          "payable": 0,
+          "bank_delta": -800
+        }
+      ],
+      "negative": {
+        "debit": "expense",
+        "credit": "GRIR",
+        "amount": 800,
+        "balanced": true,
+        "expected": "reject_wrong_account"
+      }
+    }
+  },
+  "evidence": {
+    "synthetic": true,
+    "source": "SAP Learning public search excerpts 2026-11-29",
+    "actual_sap": false,
+    "separate_ai": false,
+    "additional_sources": [
+      "https://learning.sap.com/courses/configuring-supply-chain-business-scenarios-in-sap-s4hana-cloud-public-edition/setting-up-account-determination_c2813e02-88a0-422f-af4a-28bc70b3179b",
+      "https://learning.sap.com/courses/applying-business-processes-in-accounting-and-financial-close/performing-period-end-valuations_d758520e-e0e4-4b52-b9df-6b02ed17153f"
+    ],
+    "additional_source_scope": "2026-12-11 public search excerpts; release and tenant applicability unverified"
+  },
+  "agent_contract": {
+    "input": [
+      "order",
+      "effective receipt",
+      "invoice",
+      "unit price",
+      "policy"
+    ],
+    "output": [
+      "difference",
+      "questions",
+      "independent expectation",
+      "hold"
+    ],
+    "forbidden": [
+      "SAP write",
+      "payment",
+      "external send"
+    ],
+    "human_gate": "finance owner approval"
+  },
+  "knowledge_design": {
+    "id": "K-FIMM",
+    "knowledge": "取引・組織・品目評価・設定・期待仕訳を結び、残高と勘定の意味を別々に検収する",
+    "trigger": "購買・在庫会計設計、誤転記、期末照合、品目・組織・設定変更",
+    "criteria": [
+      "貸借一致と業務上の妥当性を区別",
+      "会計方針・正式勘定・設定IDの未確認を保持",
+      "影響範囲と再テストの根拠"
+    ],
+    "learning": "原因確定と訂正後の確認結果から適用条件付きノウハウを更新",
+    "update": "組織・品目・取引条件・会計方針変更時に再確認"
+  },
+  "chapter_id": "V04:01-purchase-accounting-match",
+  "book_url": null,
+  "path_base": "volumes/v04",
+  "source_register": "volumes/v04/sources.md"
+}

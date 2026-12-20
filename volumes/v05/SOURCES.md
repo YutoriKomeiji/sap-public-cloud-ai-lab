@@ -1,0 +1,27 @@
+# 参照範囲
+
+2026-12-20。SAP Learningはページ名を照合。SAP Helpはポータル表示のみで本文未確認。個別版・日本国内の適用・設定活動・実機は未検証。一般講座は概念の参照に限定。
+
+- [Understanding Shipping Functions](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-fundamental-business-processes/understanding-shipping-functions_b61d6a11-be4e-43ef-8a67-7d0c1738fb5c)
+- [Exploring the Return to Supplier (BMK) Scenario](https://learning.sap.com/courses/establishing-core-supply-chain-processes-in-sap-s-4hana-cloud-public-edition/exploring-the-return-to-supplier-bmk-scenario_c73e0390-45fc-4929-95d1-8af0a467f0a9)
+- [SAP Help Portal | SAP Online Help](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/ef17554b70b946e588cf4fb378fa4622.html)
+- [SAP Help Portal | SAP Online Help](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/436368e8646443988837608bb121e92d.html)
+- [Carrying out Requisitioning Solution Process Steps](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sourcing-and-procurement/carrying-out-requisitioning-solution-process-steps_ee028048-4cb4-4f29-be13-d2e14710ed8d)
+- [Establishing Core Supply Chain Processes in SAP S/4HANA Cloud Pub](https://learning.sap.com/courses/establishing-core-supply-chain-processes-in-sap-s-4hana-cloud-public-edition)
+- [Understanding Billing Functions](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-fundamental-business-processes/understanding-billing-functions_a8a3c8d5-9ad5-4e81-ab36-4a550518137d)
+- [Using Sales Order Fulfillment Monitoring and Operations (BKK)](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-automation-and-analytics/using-sales-order-fulfillment-monitoring-and-operations-bkk-_bc5cf72d-0812-4352-a6d6-e5a8e4fa6513)
+- [Understanding Sales Functions](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-fundamental-business-processes/understanding-sales-functions_c385afd5-c15f-431b-904a-a394fe7ed4e9)
+- [SAP Help Portal | SAP Online Help](https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/0f34556334834bab88866ae1700918e8.html)
+- [SAP Help Portal | SAP Online Help](https://help.sap.com/docs/SAP_S4HANA_CLOUD/aff0b3f5f46c42a2b2c0fabfc233bab2/9dbdba53422bb54ce10000000a174cb4.html)
+- [Configuring External Transportation Planning](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-transportation-management/configuring-external-transportation-planning_e1535007-d3a9-4ed8-ba8a-8775044d50a2)
+- [Explaining Master Data and Pricing Data for Sales Processing](https://learning.sap.com/courses/applying-business-processes-in-sap-s-4hana-sales-execution-and-order-management/explaining-master-data-and-pricing-data-for-sales-processing_c4e8b1f7-9a2d-4c5e-8b3f-7a1d4e9c2b58)
+- [Explaining Pricing Determination and the Availability Check](https://learning.sap.com/courses/applying-business-processes-in-sap-s-4hana-sales-execution-and-order-management/explaining-pricing-determination-and-the-availability-check_8b3d6a1f-4c9e-4b2d-8f5a-7c3e0d9b2a6f)
+- [Implementing SAP S/4HANA Cloud Public Edition, Sourcing and Procu](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sourcing-and-procurement)
+- [Introducing Source Lists SAP S/4HANA](https://learning.sap.com/courses/sourcing-in-sap-s4hana/introducing-source-lists-sap-s-4hana)
+- [Introducing Quota Arrangements in SAP S/4HANA](https://learning.sap.com/courses/sourcing-in-sap-s4hana/introducing-quota-arrangements-in-sap-s-4hana)
+- [Identifying Additional Aspects of Source Determination](https://learning.sap.com/courses/purchasing-in-sap-s-4hana/identifying-additional-aspects-of-source-determination)
+- [Defining the Impact of Warehouse Management in SAP S/4HANA Cloud](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-warehouse-management/defining-the-impact-of-warehouse-management-in-sap-s-4hana-cloud-public-edition_e5067b97-e366-40d6-a949-d13edfdfe71c)
+- [Performing Replenishment Processes in the Warehouse](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-warehouse-management/performing-replenishment-processes-in-the-warehouse_ba23f899-b1aa-48b8-8890-8bc07269116e)
+- [Explaining the Freight Settlement Process](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-transportation-management/explaining-the-freight-settlement-process_d61530e5-33a2-44f8-9d9b-7a5145882719)
+- [Creating Service Orders and Service Confirmations](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-service-management/creating-service-orders-and-service-confirmations_d9a942ce-e887-4c86-9c5b-b955255b15ba)
+- [Managing Credit Checks and Order Releases](https://learning.sap.com/courses/applying-business-processes-in-payables-and-receivables-management/managing-credit-checks-and-order-releases_cfb7dc3e-78ae-4f8a-ad47-d54a6c71fa20)

@@ -1,0 +1,109 @@
+{
+  "base": {
+    "ready": 875,
+    "release": 890,
+    "prep": true,
+    "split": true,
+    "latest": true,
+    "transport": true,
+    "unknown": false
+  },
+  "cases": [
+    [
+      {},
+      60
+    ],
+    [
+      {
+        "prep": false
+      },
+      40
+    ],
+    [
+      {
+        "ready": 880
+      },
+      60
+    ],
+    [
+      {
+        "ready": 881
+      },
+      40
+    ],
+    [
+      {
+        "release": 900
+      },
+      60
+    ],
+    [
+      {
+        "release": 901
+      },
+      0
+    ],
+    [
+      {
+        "release": null
+      },
+      0
+    ],
+    [
+      {
+        "split": false
+      },
+      0
+    ],
+    [
+      {
+        "latest": false
+      },
+      0
+    ],
+    [
+      {
+        "transport": false
+      },
+      0
+    ],
+    [
+      {
+        "unknown": true
+      },
+      "照合"
+    ],
+    [
+      {
+        "prep": null
+      },
+      "条件確認"
+    ],
+    [
+      {
+        "release": 880,
+        "prep": false
+      },
+      60
+    ],
+    [
+      {
+        "release": 881,
+        "prep": false
+      },
+      40
+    ],
+    [
+      {
+        "ready": null
+      },
+      40
+    ],
+    [
+      {
+        "ready": -1
+      },
+      "条件確認"
+    ]
+  ]
+}

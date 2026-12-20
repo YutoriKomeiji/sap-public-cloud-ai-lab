@@ -1,0 +1,279 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V04-FIN-E2E",
+  "volume_id": "V04",
+  "revision": 3,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "currency": "JPY",
+    "period": "10",
+    "opening": 0,
+    "model": "simplified independent accounting expectations, not SAP postings",
+    "excluded": [
+      "tax",
+      "FX",
+      "production variances",
+      "opening inventory",
+      "WIP closing balances"
+    ]
+  },
+  "intake": [
+    "receipt proof",
+    "invoice references",
+    "production confirmation",
+    "sales recognition",
+    "payment allocation",
+    "asset ready-for-use evidence",
+    "approved accounting policy"
+  ],
+  "options": [
+    "normal timing difference",
+    "hold missing evidence",
+    "correct with accounting owner"
+  ],
+  "dependencies": [
+    "V04-AP-MATCH",
+    "V04-CLOSE",
+    "V04-AR-CLEAR",
+    "V04-ASSET",
+    "V04-CO-ALLOC"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "derive business expectations before reading ledger",
+      "reconcile quantities, valuation, document references and periods",
+      "isolate discrepancy",
+      "obtain decision before authorized correction",
+      "reconcile uncertain outcomes before retry"
+    ]
+  },
+  "deliverables": [
+    "E01-E10 integrated reconciliation",
+    "test scenarios",
+    "close recommendation",
+    "change impact analysis",
+    "estimate",
+    "BS/PL mapping and reconciliation"
+  ],
+  "failure": [
+    "expense instead of inventory",
+    "double count conversion cost",
+    "sales price as inventory valuation",
+    "wrong invoice allocation",
+    "duplicate depreciation",
+    "unsupported close approval",
+    "balanced report with incorrect account mapping"
+  ],
+  "verification": {
+    "inputs": {
+      "received": 100,
+      "invoiced": 80,
+      "materialUnit": 1000,
+      "consumed": 80,
+      "produced": 80,
+      "conversion": 40000,
+      "sold": 60,
+      "saleUnit": 2500,
+      "paid": 50000,
+      "collected": 100000,
+      "asset": 120000,
+      "depreciation": 10000
+    },
+    "events": [
+      {
+        "id": "P01",
+        "debit": "raw",
+        "credit": "grir",
+        "amount": 100000
+      },
+      {
+        "id": "P02",
+        "debit": "grir",
+        "credit": "ap_material",
+        "amount": 80000
+      },
+      {
+        "id": "P03",
+        "debit": "ap_material",
+        "credit": "bank",
+        "amount": 50000
+      },
+      {
+        "id": "M01",
+        "debit": "production",
+        "credit": "raw",
+        "amount": 80000
+      },
+      {
+        "id": "M02",
+        "debit": "production",
+        "credit": "accrued",
+        "amount": 40000
+      },
+      {
+        "id": "M03",
+        "debit": "finished",
+        "credit": "production",
+        "amount": 120000
+      },
+      {
+        "id": "S01",
+        "debit": "cogs",
+        "credit": "finished",
+        "amount": 90000
+      },
+      {
+        "id": "S02",
+        "debit": "ar",
+        "credit": "revenue",
+        "amount": 150000
+      },
+      {
+        "id": "S03",
+        "debit": "bank",
+        "credit": "ar",
+        "amount": 100000
+      },
+      {
+        "id": "A01",
+        "debit": "asset",
+        "credit": "ap_asset",
+        "amount": 120000
+      },
+      {
+        "id": "A02",
+        "debit": "depr",
+        "credit": "accum_depr",
+        "amount": 10000
+      }
+    ],
+    "expected": {
+      "rawQty": 20,
+      "raw": 20000,
+      "finishedQty": 20,
+      "finished": 30000,
+      "productionCost": 120000,
+      "productUnit": 1500,
+      "cogs": 90000,
+      "grirCredit": 20000,
+      "apMaterial": 30000,
+      "apAsset": 120000,
+      "ar": 50000,
+      "bank": 50000,
+      "profit": 50000,
+      "assetsNet": 260000,
+      "liabilities": 210000,
+      "trialDebit": 370000,
+      "trialCredit": 370000
+    },
+    "change": {
+      "received": 90,
+      "rawQty": 10,
+      "raw": 10000,
+      "grirCredit": 10000,
+      "assetsNet": 250000,
+      "liabilities": 200000,
+      "profit": 50000
+    },
+    "estimate": {
+      "requirements": 8,
+      "design": 6,
+      "normal": 4,
+      "negativeCount": 6,
+      "negativeHours": 1.5,
+      "report": 4,
+      "review": 5,
+      "total": 36
+    },
+    "financialStatements": {
+      "assets": {
+        "bank": 50000,
+        "ar": 50000,
+        "inventory": 50000,
+        "netFixed": 110000,
+        "total": 260000
+      },
+      "liabilities": 210000,
+      "equity": 50000,
+      "revenue": 150000,
+      "cogs": 90000,
+      "grossProfit": 60000,
+      "depreciation": 10000,
+      "profit": 50000,
+      "negativeCases": {
+        "wrongMapping": {
+          "ar": 80000,
+          "inventory": 20000,
+          "assetsTotal": 260000
+        },
+        "wrongDepreciationSign": {
+          "netFixed": 130000
+        }
+      },
+      "tests": [
+        "FS01",
+        "FS02",
+        "FS03",
+        "FS04",
+        "FS05"
+      ]
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "business evidence",
+      "approved policy",
+      "period and scope",
+      "actual extracts"
+    ],
+    "output": [
+      "independent expected values",
+      "differences",
+      "affected deliverables",
+      "owner",
+      "hold and resume conditions"
+    ],
+    "forbidden": [
+      "SAP write",
+      "invent setting IDs",
+      "blind retry",
+      "approve close"
+    ],
+    "human_gate": "accounting owner and authorized operator"
+  },
+  "knowledge_design": {
+    "id": "K-FE2E",
+    "knowledge": "物量・評価・明細・期間・貸借・承認を別々に検収する",
+    "trigger": "integrated test, monthly close, source correction",
+    "criteria": [
+      "independent expectations",
+      "account-level and document-level match",
+      "evidence and owner"
+    ],
+    "learning": "preserve decision and failure evidence with conditions",
+    "update": "recalculate affected outputs after source or policy change"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/applying-business-processes-in-production-planning-and-manufacturing-operations/confirmations-and-goods-receipt_fe3853e4-4379-4482-b325-9261444b68ab",
+      "https://learning.sap.com/courses/applying-business-processes-in-management-accounting-and-profitability-analysis/describing-cost-object-controlling-and-material-ledger-valuation_cbcb6547-6601-496f-9714-acb7e6ff58c7",
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-fundamental-business-processes/understanding-billing-functions_a8a3c8d5-9ad5-4e81-ab36-4a550518137d"
+    ],
+    "retrieved": "2026-12-15",
+    "scope": "official search excerpts",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false,
+    "link_rechecked": "2026-12-18",
+    "link_recheck_scope": "SAP Learning page retrieved; URL spelling corrected; no new SAP execution or release compatibility claim"
+  },
+  "chapter_id": "V04:06-integrated-finance-capstone",
+  "book_url": null,
+  "path_base": "volumes/v04",
+  "source_register": "volumes/v04/sources.md"
+}

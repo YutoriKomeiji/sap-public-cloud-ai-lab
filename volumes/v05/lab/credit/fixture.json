@@ -1,0 +1,124 @@
+{
+  "base": {
+    "exposure": 850000,
+    "included": false,
+    "order": 200000,
+    "limit": 1000000,
+    "current": true,
+    "blocked": true,
+    "unknown": false
+  },
+  "cases": [
+    {
+      "id": "credit-1",
+      "label": "登録前",
+      "patch": {},
+      "expected": [
+        1050000,
+        -50000,
+        "超過審査"
+      ]
+    },
+    {
+      "id": "credit-2",
+      "label": "登録後",
+      "patch": {
+        "exposure": 1050000,
+        "included": true
+      },
+      "expected": [
+        1050000,
+        -50000,
+        "超過審査"
+      ]
+    },
+    {
+      "id": "credit-3",
+      "label": "入金反映済み",
+      "patch": {
+        "exposure": 950000,
+        "included": true
+      },
+      "expected": [
+        950000,
+        50000,
+        "保留継続"
+      ]
+    },
+    {
+      "id": "credit-4",
+      "label": "限度と同額",
+      "patch": {
+        "exposure": 800000
+      },
+      "expected": [
+        1000000,
+        0,
+        "保留継続"
+      ]
+    },
+    {
+      "id": "credit-5",
+      "label": "1円超過",
+      "patch": {
+        "exposure": 800001
+      },
+      "expected": [
+        1000001,
+        -1,
+        "超過審査"
+      ]
+    },
+    {
+      "id": "credit-6",
+      "label": "包含不明",
+      "patch": {
+        "included": null
+      },
+      "expected": "明細確認"
+    },
+    {
+      "id": "credit-7",
+      "label": "旧版",
+      "patch": {
+        "current": false
+      },
+      "expected": "再取得"
+    },
+    {
+      "id": "credit-8",
+      "label": "他受注反映後",
+      "patch": {
+        "exposure": 1030000,
+        "included": true
+      },
+      "expected": [
+        1030000,
+        -30000,
+        "超過審査"
+      ]
+    },
+    {
+      "id": "credit-9",
+      "label": "解除確認後",
+      "patch": {
+        "exposure": 950000,
+        "included": true,
+        "blocked": false
+      },
+      "expected": [
+        950000,
+        50000,
+        "他条件確認"
+      ]
+    },
+    {
+      "id": "credit-10",
+      "label": "解除結果不明",
+      "patch": {
+        "unknown": true
+      },
+      "expected": "再送保留"
+    }
+  ]
+}

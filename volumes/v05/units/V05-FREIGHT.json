@@ -1,0 +1,106 @@
+{
+  "unit_id": "V05-FREIGHT",
+  "volume_id": "V05",
+  "revision": 1,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "purpose": "輸送費"
+  },
+  "intake": {
+    "owner": "配車責任者",
+    "inputs": [
+      "分納承認",
+      "便別重量",
+      "料金版",
+      "追加請求合意"
+    ]
+  },
+  "options": [
+    "一便ごとの基本料を出荷明細の件数だけ加算しない",
+    "積載上限や距離帯で車両数が変わる場合は、同じ重量でも運賃が変わります。配車案ごとに必要車両数を取り直し、重量比例の前提を外します。",
+    "未決は担当へ差戻し"
+  ],
+  "dependencies": [
+    "V05-WAREHOUSE",
+    "同一時点・単位・版"
+  ],
+  "execution": {
+    "mode": "offline",
+    "write": false,
+    "formal_activity_ids": null,
+    "steps": [
+      "分納承認・便別重量・料金版・追加請求合意",
+      "一便ごとの基本料を出荷明細の件数だけ加算しない",
+      "出典と実績を突合し影響先に差分を提示"
+    ]
+  },
+  "deliverables": [
+    "判断票",
+    "明細照合表",
+    "再開条件",
+    "見積"
+  ],
+  "failure": [
+    "結果不明は既存伝票の照合まで再送を保留",
+    "配車結果不明"
+  ],
+  "verification": {
+    "fixture": "../lab/freight/fixture.json",
+    "cases": [
+      "freight-1",
+      "freight-2",
+      "freight-3",
+      "freight-4",
+      "freight-5",
+      "freight-6",
+      "freight-7",
+      "freight-8",
+      "freight-9",
+      "freight-10"
+    ],
+    "hours": 15
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-transportation-management/explaining-the-freight-settlement-process_d61530e5-33a2-44f8-9d9b-7a5145882719"
+    ],
+    "retrieved": "2026-12-20",
+    "level": "excerpt",
+    "actual_sap": false,
+    "independent_ai": false
+  },
+  "agent_contract": {
+    "input": {
+      "first": 60,
+      "second": 15,
+      "split": true,
+      "fee": null,
+      "ref": false,
+      "unknown": false
+    },
+    "output": "当日便、翌日便、合計、一括案との差、顧客追加請求候補（円）",
+    "forbidden": [
+      "外部送信",
+      "伝票更新",
+      "架空ID補完"
+    ],
+    "human_gate": [
+      "配車責任者",
+      "変更・再実行承認"
+    ]
+  },
+  "knowledge": "一便ごとの基本料を出荷明細の件数だけ加算しない",
+  "criteria": "積載上限や距離帯で車両数が変わる場合は、同じ重量でも運賃が変わります。配車案ごとに必要車両数を取り直し、重量比例の前提を外します。",
+  "retrieval": {
+    "trigger": "輸送費",
+    "source": "第5巻「残り15個を別便にすると、誰がいくら負担するか――輸送費の検収」"
+  },
+  "learning": "失敗時に入力差と適用条件を再検証",
+  "update": {
+    "owner": "配車責任者",
+    "trigger": "契約・業務経路・リリース変更"
+  }
+}

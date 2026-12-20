@@ -1,0 +1,115 @@
+{
+  "unit_id": "V05-PROCURE",
+  "volume_id": "V05",
+  "context": {
+    "purpose": "purchase order receipt invoice reconciliation",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "net receipt quantity only",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "purchase type",
+    "supplier",
+    "price",
+    "approval",
+    "receipt tolerance",
+    "return policy",
+    "invoice"
+  ],
+  "options": [
+    "draft PO",
+    "receipt candidate",
+    "hold discrepancy"
+  ],
+  "dependencies": [
+    "purchase requisition",
+    "purchase order",
+    "goods receipt",
+    "supplier invoice",
+    "finance"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_app_candidate": "Post Goods Receipt for Purchasing Document",
+    "steps": [
+      "trace document keys",
+      "reconcile units",
+      "calculate net receipt",
+      "route difference",
+      "readback effects"
+    ]
+  },
+  "deliverables": [
+    "document chain",
+    "quantity matrix",
+    "exception list",
+    "estimate"
+  ],
+  "failure": [
+    "PO equals receipt",
+    "return ignored",
+    "duplicate receipt",
+    "unapproved supplier order"
+  ],
+  "verification": {
+    "ordered": 100,
+    "received": 60,
+    "returned": 10,
+    "price": 2000,
+    "invoiced": 60,
+    "expected": {
+      "net": 50,
+      "unreceived": 50,
+      "value": 100000,
+      "invoice": 120000,
+      "difference": 20000
+    },
+    "estimate": {
+      "count": 6,
+      "hours": 2,
+      "design": 3,
+      "review": 4,
+      "total": 19
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "document chain",
+      "units",
+      "policy",
+      "authority"
+    ],
+    "output": [
+      "net",
+      "difference",
+      "candidate",
+      "owner"
+    ],
+    "forbidden": [
+      "send PO",
+      "post receipt",
+      "post invoice",
+      "blind retry"
+    ],
+    "human_gate": "procurement, warehouse and finance owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sourcing-and-procurement/carrying-out-requisitioning-solution-process-steps_ee028048-4cb4-4f29-be13-d2e14710ed8d",
+      "https://learning.sap.com/courses/establishing-core-supply-chain-processes-in-sap-s-4hana-cloud-public-edition"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search excerpts",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "revision": 1,
+  "learning": {
+    "review": "再納品と減額の混同",
+    "trigger": "取引条件・抽出時点・版の更新時に明細別再検収",
+    "owner": "購買"
+  }
+}

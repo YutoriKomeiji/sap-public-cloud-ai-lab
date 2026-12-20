@@ -1,0 +1,108 @@
+{
+  "unit_id": "V05-CREDIT",
+  "volume_id": "V05",
+  "revision": 1,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "purpose": "与信審査"
+  },
+  "intake": {
+    "owner": "与信担当者",
+    "inputs": [
+      "与信明細",
+      "受注の包含",
+      "限度額",
+      "更新時点",
+      "保留状態"
+    ]
+  },
+  "options": [
+    "集計時点と対象伝票を照合し、反映済みの入金を二度引かない",
+    "複数通貨や複数セグメントを扱う場合は、換算日と集計範囲を確定します。異なる通貨の残枠を単純に足して一件の受注へ充てる判断はできません。",
+    "未決は担当へ差戻し"
+  ],
+  "dependencies": [
+    "V05-OTC",
+    "同一時点・単位・版"
+  ],
+  "execution": {
+    "mode": "offline",
+    "write": false,
+    "formal_activity_ids": null,
+    "steps": [
+      "与信明細・受注の包含・限度額・更新時点・保留状態",
+      "集計時点と対象伝票を照合し、反映済みの入金を二度引かない",
+      "出典と実績を突合し影響先に差分を提示"
+    ]
+  },
+  "deliverables": [
+    "判断票",
+    "明細照合表",
+    "再開条件",
+    "見積"
+  ],
+  "failure": [
+    "結果不明は既存伝票の照合まで再送を保留",
+    "解除結果不明"
+  ],
+  "verification": {
+    "fixture": "../lab/credit/fixture.json",
+    "cases": [
+      "credit-1",
+      "credit-2",
+      "credit-3",
+      "credit-4",
+      "credit-5",
+      "credit-6",
+      "credit-7",
+      "credit-8",
+      "credit-9",
+      "credit-10"
+    ],
+    "hours": 15
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/applying-business-processes-in-payables-and-receivables-management/managing-credit-checks-and-order-releases_cfb7dc3e-78ae-4f8a-ad47-d54a6c71fa20"
+    ],
+    "retrieved": "2026-12-20",
+    "level": "body",
+    "actual_sap": false,
+    "independent_ai": false
+  },
+  "agent_contract": {
+    "input": {
+      "exposure": 850000,
+      "included": false,
+      "order": 200000,
+      "limit": 1000000,
+      "current": true,
+      "blocked": true,
+      "unknown": false
+    },
+    "output": "対象受注込み使用額、残枠（負なら超過、円）、次の判断",
+    "forbidden": [
+      "外部送信",
+      "伝票更新",
+      "架空ID補完"
+    ],
+    "human_gate": [
+      "与信担当者",
+      "変更・再実行承認"
+    ]
+  },
+  "knowledge": "集計時点と対象伝票を照合し、反映済みの入金を二度引かない",
+  "criteria": "複数通貨や複数セグメントを扱う場合は、換算日と集計範囲を確定します。異なる通貨の残枠を単純に足して一件の受注へ充てる判断はできません。",
+  "retrieval": {
+    "trigger": "与信審査",
+    "source": "第5巻「入金したのに出荷が止まる――与信チェックと保留解除の判断」"
+  },
+  "learning": "失敗時に入力差と適用条件を再検証",
+  "update": {
+    "owner": "与信担当者",
+    "trigger": "契約・業務経路・リリース変更"
+  }
+}

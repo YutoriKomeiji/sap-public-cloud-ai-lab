@@ -1,0 +1,171 @@
+{
+  "base": {
+    "stock": 70,
+    "rows": [
+      [
+        "H01",
+        40,
+        0,
+        "pick"
+      ],
+      [
+        "H02",
+        20,
+        0,
+        "reserve"
+      ],
+      [
+        "H03",
+        10,
+        10,
+        "reserve"
+      ]
+    ],
+    "confirmed": 875,
+    "partial": true,
+    "demand": 75,
+    "unknown": false
+  },
+  "cases": [
+    {
+      "id": "warehouse-01",
+      "patch": {},
+      "expected": [
+        60,
+        60,
+        15
+      ]
+    },
+    {
+      "id": "warehouse-02",
+      "patch": {
+        "confirmed": 880
+      },
+      "expected": [
+        60,
+        60,
+        15
+      ]
+    },
+    {
+      "id": "warehouse-03",
+      "patch": {
+        "confirmed": 881
+      },
+      "expected": [
+        40,
+        40,
+        35
+      ]
+    },
+    {
+      "id": "warehouse-04",
+      "patch": {
+        "confirmed": null
+      },
+      "expected": [
+        40,
+        40,
+        35
+      ]
+    },
+    {
+      "id": "warehouse-05",
+      "patch": {
+        "partial": false
+      },
+      "expected": [
+        60,
+        0,
+        75
+      ]
+    },
+    {
+      "id": "warehouse-06",
+      "patch": {
+        "stock": 80
+      },
+      "expected": "BALANCE"
+    },
+    {
+      "id": "warehouse-07",
+      "patch": {
+        "rows": [
+          [
+            "H01",
+            40,
+            0,
+            "pick"
+          ],
+          [
+            "H02",
+            20,
+            0,
+            "pick"
+          ],
+          [
+            "H03",
+            10,
+            10,
+            "reserve"
+          ]
+        ]
+      },
+      "expected": [
+        60,
+        60,
+        15
+      ]
+    },
+    {
+      "id": "warehouse-08",
+      "patch": {
+        "rows": [
+          [
+            "H01",
+            40,
+            0,
+            "pick"
+          ],
+          [
+            "H02",
+            20,
+            0,
+            "pick"
+          ],
+          [
+            "H02",
+            20,
+            0,
+            "reserve"
+          ],
+          [
+            "H03",
+            10,
+            10,
+            "reserve"
+          ]
+        ]
+      },
+      "expected": "DUPLICATE"
+    },
+    {
+      "id": "warehouse-09",
+      "patch": {
+        "unknown": true
+      },
+      "expected": "RECONCILE"
+    },
+    {
+      "id": "warehouse-10",
+      "patch": {
+        "partial": null
+      },
+      "expected": [
+        60,
+        null,
+        null
+      ]
+    }
+  ]
+}

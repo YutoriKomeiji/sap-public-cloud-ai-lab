@@ -1,0 +1,158 @@
+{
+  "volume_id": "V05",
+  "revision": 1,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "purpose": "販売価格条件・数量尺度・価格日付・例外承認"
+  },
+  "execution": {
+    "mode": "offline",
+    "formal_activity_ids": null,
+    "write": false,
+    "search_terms": [
+      "Condition Technique",
+      "Pricing Procedure Determination",
+      "Condition Record",
+      "Access Sequence",
+      "Scale",
+      "Pricing Date",
+      "Copy Control"
+    ],
+    "steps": [
+      "read applicable official activity and permissions",
+      "read current condition keys and records",
+      "derive candidate diff",
+      "freeze expected values",
+      "obtain approvals",
+      "read back condition details and billing"
+    ]
+  },
+  "evidence": {
+    "retrieved": "2026-12-20",
+    "source_status": "official search excerpts only",
+    "actual_sap": false,
+    "separate_ai": false,
+    "sources": [
+      "https://learning.sap.com/courses/applying-business-processes-in-sap-s-4hana-sales-execution-and-order-management/explaining-master-data-and-pricing-data-for-sales-processing_c4e8b1f7-9a2d-4c5e-8b3f-7a1d4e9c2b58",
+      "https://learning.sap.com/courses/applying-business-processes-in-sap-s-4hana-sales-execution-and-order-management/explaining-pricing-determination-and-the-availability-check_8b3d6a1f-4c9e-4b2d-8f5a-7c3e0d9b2a6f"
+    ]
+  },
+  "agent_contract": {
+    "input_schema": {
+      "decision_id": "string",
+      "revision": "integer",
+      "approved_policy": "object",
+      "master_snapshot": "object",
+      "release_scope": "object",
+      "permissions": "object"
+    },
+    "output_schema": {
+      "candidates": "array",
+      "reasons": "array",
+      "unknowns": "array",
+      "tests": "array",
+      "approval": "object",
+      "estimate": "object"
+    },
+    "forbidden": [
+      "invent activity IDs",
+      "SAP write",
+      "external send",
+      "retry unknown effect blindly"
+    ],
+    "human_gate": [
+      "customer policy approval",
+      "configuration change",
+      "transaction write"
+    ],
+    "recovery": "read existing effect and approval before retry; hold if unknown"
+  },
+  "knowledge": {
+    "status": "synthetic training rule, not generally applicable product behavior",
+    "rule": "whole-quantity thresholds can invert order totals; test both sides; price date must be agreed"
+  },
+  "criteria": {
+    "mandatory": [
+      "evidence",
+      "authority",
+      "confirmed applicable scope"
+    ],
+    "unknown": "hold",
+    "business": [
+      "contract before general",
+      "all-unit 5% discount at 100",
+      "hold below minimum unless approved",
+      "order price retained for billing"
+    ]
+  },
+  "trigger": [
+    "new requirement",
+    "master change",
+    "exception",
+    "revision"
+  ],
+  "learning": "retain input, decision, observed outcome, counterexample and applicability after review",
+  "update": "business owner reviews on policy, release or data change; never inherit authority automatically",
+  "unit_id": "V05-PRICE-DESIGN",
+  "intake": [
+    "契約価格の排他性",
+    "数量集計・尺度",
+    "価格日付",
+    "原価基準",
+    "追加値引き権限",
+    "請求引継ぎ"
+  ],
+  "options": [
+    "standard condition technique",
+    "master change",
+    "business process adjustment",
+    "supported extension",
+    "hold"
+  ],
+  "dependencies": [
+    "V05-OTC",
+    "V03",
+    "V04"
+  ],
+  "deliverables": [
+    "PRICE-01 decision record",
+    "condition matrix",
+    "master change plan",
+    "test evidence",
+    "WBS"
+  ],
+  "failure": [
+    "overlapping records",
+    "double discounts",
+    "threshold inversion",
+    "unauthorized manual discount",
+    "unexpected repricing"
+  ],
+  "verification": {
+    "fixture": "../lab/decision-v05/fixture.json",
+    "case_ids": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10"
+    ],
+    "expected_source": "chapter policy and manually fixed expectations",
+    "estimate": {
+      "discovery": 4,
+      "config": 5,
+      "master": 3,
+      "tests": 12,
+      "review": 4,
+      "total_hours": 28
+    }
+  }
+}

@@ -1,0 +1,1422 @@
+{
+  "case_id": "FIN-E2E-01",
+  "description": "架空の会計統合検収。CANDIDATEは承認ではない。実SAP非接続。",
+  "cases": [
+    {
+      "id": "normal",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": true,
+        "paymentReference": "S02",
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 20,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "CANDIDATE",
+        "profit": 50000,
+        "trialDebit": 370000
+      }
+    },
+    {
+      "id": "wrong-account",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": true,
+        "paymentReference": "S02",
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "expense",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 20,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "REJECT",
+        "reason": "JOURNAL_MISMATCH"
+      }
+    },
+    {
+      "id": "double-conversion",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": true,
+        "paymentReference": "S02",
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 20,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 10000
+      },
+      "expected": {
+        "status": "REJECT",
+        "reason": "PROFIT"
+      }
+    },
+    {
+      "id": "sales-price-valuation",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": true,
+        "paymentReference": "S02",
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 20,
+        "finishedQty": 20,
+        "reportedFinishedValue": 50000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "REJECT",
+        "reason": "VALUATION"
+      }
+    },
+    {
+      "id": "wrong-invoice",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": true,
+        "paymentReference": "OTHER",
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 20,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "REJECT",
+        "reason": "WRONG_INVOICE"
+      }
+    },
+    {
+      "id": "duplicate-depreciation",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": true,
+        "paymentReference": "S02",
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 20,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "REJECT",
+        "reason": "DUPLICATE_EVENT"
+      }
+    },
+    {
+      "id": "unknown-result",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": true,
+        "paymentReference": "S02",
+        "outcome": "unknown",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 20,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "RECONCILE_BEFORE_RETRY"
+      }
+    },
+    {
+      "id": "missing-receipt-proof",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": false,
+        "assetEvidence": true,
+        "paymentReference": "S02",
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 20,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "MISSING_EVIDENCE"
+      }
+    },
+    {
+      "id": "missing-asset-proof",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": false,
+        "paymentReference": "S02",
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 20,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "MISSING_EVIDENCE"
+      }
+    },
+    {
+      "id": "missing-payment-reference",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": true,
+        "paymentReference": null,
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 20,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "MISSING_EVIDENCE"
+      }
+    },
+    {
+      "id": "mixed-period",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "11",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": true,
+        "paymentReference": "S02",
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 20,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "HOLD",
+        "reason": "SCOPE"
+      }
+    },
+    {
+      "id": "wrong-quantity",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": true,
+        "paymentReference": "S02",
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 19,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "REJECT",
+        "reason": "QUANTITY"
+      }
+    },
+    {
+      "id": "missing-event",
+      "input": {
+        "received": 100,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": true,
+        "paymentReference": "S02",
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 100000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 20,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "REJECT",
+        "reason": "MISSING_EVENT"
+      }
+    },
+    {
+      "id": "corrected-receipt",
+      "input": {
+        "received": 90,
+        "invoiced": 80,
+        "materialUnit": 1000,
+        "consumed": 80,
+        "produced": 80,
+        "conversion": 40000,
+        "sold": 60,
+        "saleUnit": 2500,
+        "paid": 50000,
+        "collected": 100000,
+        "asset": 120000,
+        "depreciation": 10000
+      },
+      "observation": {
+        "period": "10",
+        "currency": "JPY",
+        "receiptEvidence": true,
+        "assetEvidence": true,
+        "paymentReference": "S02",
+        "outcome": "known",
+        "events": [
+          {
+            "id": "P01",
+            "debit": "raw",
+            "credit": "grir",
+            "amount": 90000
+          },
+          {
+            "id": "P02",
+            "debit": "grir",
+            "credit": "ap_material",
+            "amount": 80000
+          },
+          {
+            "id": "P03",
+            "debit": "ap_material",
+            "credit": "bank",
+            "amount": 50000
+          },
+          {
+            "id": "M01",
+            "debit": "production",
+            "credit": "raw",
+            "amount": 80000
+          },
+          {
+            "id": "M02",
+            "debit": "production",
+            "credit": "accrued",
+            "amount": 40000
+          },
+          {
+            "id": "M03",
+            "debit": "finished",
+            "credit": "production",
+            "amount": 120000
+          },
+          {
+            "id": "S01",
+            "debit": "cogs",
+            "credit": "finished",
+            "amount": 90000
+          },
+          {
+            "id": "S02",
+            "debit": "ar",
+            "credit": "revenue",
+            "amount": 150000
+          },
+          {
+            "id": "S03",
+            "debit": "bank",
+            "credit": "ar",
+            "amount": 100000
+          },
+          {
+            "id": "A01",
+            "debit": "asset",
+            "credit": "ap_asset",
+            "amount": 120000
+          },
+          {
+            "id": "A02",
+            "debit": "depr",
+            "credit": "accum_depr",
+            "amount": 10000
+          }
+        ],
+        "rawQty": 10,
+        "finishedQty": 20,
+        "reportedFinishedValue": 30000,
+        "reportedProfit": 50000
+      },
+      "expected": {
+        "status": "CANDIDATE",
+        "profit": 50000,
+        "trialDebit": 360000
+      }
+    }
+  ]
+}

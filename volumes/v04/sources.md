@@ -1,0 +1,25 @@
+# 第4巻 公式資料参照先
+
+対象：SAP S/4HANA Cloud Public Edition。各JSONの evidence に取得日・確認範囲を記載。2026-12-18に書籍本文のSAP Learning参照先21件をWeb取得し、ページ名と参照テーマを照合した。コースの一部は一般的な財務・管理会計の学習資料であり、個別環境への適用、対象リリース、国別要件、設定活動ID、ライセンス、実機検証は別途確認する。ページ取得は全内容の仕様検証を意味しない。
+
+- [SAP Learning：財務会計の導入](https://learning.sap.com/learning-journeys/implementing-financial-accounting-in-sap-s4hana-cloud)
+- [SAP Learning：管理会計の導入](https://learning.sap.com/learning-journeys/implementing-management-accounting-in-sap-s-4hana-cloud)
+- [SAP Learning：自動勘定設定](https://learning.sap.com/courses/configuring-supply-chain-business-scenarios-in-sap-s4hana-cloud-public-edition/setting-up-account-determination_c2813e02-88a0-422f-af4a-28bc70b3179b)
+- [SAP Learning：期末評価](https://learning.sap.com/courses/applying-business-processes-in-accounting-and-financial-close/performing-period-end-valuations_d758520e-e0e4-4b52-b9df-6b02ed17153f)
+- [SAP Learning：購買依頼プロセス](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sourcing-and-procurement/carrying-out-requisitioning-solution-process-steps_ee028048-4cb4-4f29-be13-d2e14710ed8d)
+- [SAP Learning：財務設定と組織構造](https://learning.sap.com/courses/configuring-sap-s4hana-cloud-public-edition-with-sap-central-business-configuration/selecting-finance-settings-building-the-organizational-structure-and-configuring-the-standard-order-type_f0e8fca7-b322-4840-ae5f-44421a00dbb7)
+- [SAP Learning：会計期間締めと残高繰越](https://learning.sap.com/courses/applying-business-processes-in-accounting-and-financial-close/closing-accounting-periods-and-balance-carryforward_e2488a35-de6a-4155-96ec-6c84cc9601ec)
+- [SAP Learning：GR/IR照合](https://learning.sap.com/courses/applying-business-processes-in-accounting-and-financial-close/monitoring-goods-receipt-and-invoice-receipt_b3c1efc8-1887-4cdb-bf2b-eadeb2c2a62d)
+- [SAP Learning：手動入金転記](https://learning.sap.com/courses/customer-payments-in-receivables-management/posting-manual-incoming-payments_f94d8e0d-e36c-4efe-8779-bdf601c13106)
+- [SAP Learning：銀行明細と短期資金ポジション](https://learning.sap.com/courses/applying-business-processes-in-treasury-and-working-capital-management/processing-bank-statements-and-updating-short-term-cash-position-and-cash-flow-analyzer-data_793dc586-2843-4d96-8ddf-c84e6b7f3a50)
+- [SAP Learning：建設仮勘定](https://learning.sap.com/courses/asset-accounting-processes/understanding-the-asset-under-construction-process_d124520e-df6a-4e98-a08a-ac4f3c3f2c20)
+- [SAP Learning：固定資産会計の統合](https://learning.sap.com/courses/asset-accounting-integration-aspects)
+- [SAP Learning：固定資産会計の年度末締め](https://learning.sap.com/courses/asset-accounting-year-end-closing-activities)
+- [SAP Learning：固定資産会計の設定](https://learning.sap.com/courses/settings-for-asset-accounting)
+- [SAP Learning：Universal Allocation](https://learning.sap.com/courses/applying-business-processes-in-management-accounting-and-profitability-analysis/describing-universal-allocation-in-period-end-controlling_f7f1c16d-c12a-4bfe-acbf-b297d6a56181)
+- [SAP Learning：間接費会計](https://learning.sap.com/courses/detailing-overhead-cost-accounting)
+- [SAP Learning：日次資金ポジション](https://learning.sap.com/courses/applying-business-processes-in-treasury-and-working-capital-management/monitoring-daily-cash-positions-short-term-cash-position-and-the-cash-flow-analyzer_94cbdb49-c4b9-497d-9577-bd241c8ffc51)
+- [SAP Learning：流動性予測](https://learning.sap.com/courses/applying-business-processes-in-treasury-and-working-capital-management/building-and-interpreting-liquidity-forecasts_3cdc5f24-4ef0-4faa-a5df-6a3605de8b2b)
+- [SAP Learning：製造出庫・確認・入庫](https://learning.sap.com/courses/applying-business-processes-in-production-planning-and-manufacturing-operations/confirmations-and-goods-receipt_fe3853e4-4379-4482-b325-9261444b68ab)
+- [SAP Learning：原価対象管理と品目元帳評価](https://learning.sap.com/courses/applying-business-processes-in-management-accounting-and-profitability-analysis/describing-cost-object-controlling-and-material-ledger-valuation_cbcb6547-6601-496f-9714-acb7e6ff58c7)
+- [SAP Learning：請求機能](https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-fundamental-business-processes/understanding-billing-functions_a8a3c8d5-9ad5-4e81-ab36-4a550518137d)

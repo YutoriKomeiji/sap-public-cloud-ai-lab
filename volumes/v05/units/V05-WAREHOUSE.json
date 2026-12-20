@@ -1,0 +1,115 @@
+{
+  "unit_id": "V05-WAREHOUSE",
+  "volume_id": "V05",
+  "revision": 1,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "release": null,
+    "country": "JP synthetic",
+    "scope": null,
+    "purpose": "補充と当日出荷候補"
+  },
+  "intake": {
+    "owner": "倉庫・営業",
+    "request": [
+      "同時点の在庫",
+      "他出荷確保",
+      "H02移動確認",
+      "分納条件"
+    ],
+    "missing": "保留し、証拠の取得先と回答期限を記録"
+  },
+  "options": [
+    "締切内に移せる量を集計し、分納可否を別判定",
+    "既存マスタと業務運用を照合し、標準で足りない箇所だけ差分評価",
+    "根拠不足・競合時は保留"
+  ],
+  "dependencies": [
+    "V06-QM",
+    "工場・品目・数量単位・抽出時点・承認版"
+  ],
+  "execution": {
+    "mode": "offline",
+    "write": false,
+    "formal_activity_ids": null,
+    "steps": [
+      "同時点の在庫・他出荷確保・H02移動確認・分納条件",
+      "締切内に移せる量を集計し、分納可否を別判定",
+      "既に移動済みのHUを二重加算しない",
+      "対象版の適用条件と実機差分を担当者へ返す"
+    ]
+  },
+  "deliverables": [
+    "判断票と除外理由",
+    "変更前後の照合表",
+    "試験結果・未決・承認者",
+    "工数内訳は本文参照"
+  ],
+  "failure": [
+    "既に移動済みのHUを二重加算しない",
+    "結果不明は既存伝票・履歴・現物の照合まで再送しない"
+  ],
+  "verification": {
+    "fixture": "../lab/warehouse/fixture.json",
+    "cases": [
+      "warehouse-01",
+      "warehouse-02",
+      "warehouse-03",
+      "warehouse-04",
+      "warehouse-05",
+      "warehouse-06",
+      "warehouse-07",
+      "warehouse-08",
+      "warehouse-09",
+      "warehouse-10"
+    ],
+    "schema": "rowsは[HU,個数,確保数,棚区分]。一HU一行の同一品目・バッチ限定。confirmedはH02の補充確認時刻を当日0時からの分で表す。基準表からの移動を一度だけ加味。結果は[候補,提案,未納]。nullは未決。",
+    "hours": 19,
+    "owner": "倉庫・営業"
+  },
+  "agent_contract": {
+    "input": [
+      "decision_id",
+      "revision",
+      "同時点の在庫・他出荷確保・H02移動確認・分納条件",
+      "権限",
+      "対象版"
+    ],
+    "output": [
+      "根拠",
+      "候補",
+      "未決",
+      "影響先",
+      "再開条件"
+    ],
+    "forbidden": [
+      "SAP更新",
+      "外部送信",
+      "架空ID補完"
+    ],
+    "human_gate": [
+      "倉庫・営業による判断",
+      "変更実行・再開"
+    ]
+  },
+  "knowledge": "既に移動済みのHUを二重加算しない",
+  "criteria": "締切内に移せる量を集計し、分納可否を別判定",
+  "retrieval": {
+    "trigger": "補充と当日出荷候補",
+    "source": "第5巻「在庫は70個、棚には40個。あと何個出せるか――倉庫補充と出荷の検収」"
+  },
+  "learning": "例外発生時に入力・判定・実績差を匿名化して同条件で再試験",
+  "update": {
+    "owner": "倉庫・営業",
+    "trigger": "業務ルール、設備、データ定義、製品版変更で再検収"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-warehouse-management/defining-the-impact-of-warehouse-management-in-sap-s-4hana-cloud-public-edition_e5067b97-e366-40d6-a949-d13edfdfe71c",
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-warehouse-management/performing-replenishment-processes-in-the-warehouse_ba23f899-b1aa-48b8-8890-8bc07269116e"
+    ],
+    "retrieved": "2026-12-20",
+    "actual_sap": false,
+    "independent_ai": false
+  }
+}

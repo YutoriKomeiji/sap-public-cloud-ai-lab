@@ -1,0 +1,112 @@
+{
+  "unit_id": "V05-RETURNS",
+  "volume_id": "V05",
+  "context": {
+    "purpose": "return quantity and compensation design",
+    "country": "JP synthetic",
+    "release": "2602 reference only",
+    "scope": null,
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "original sale",
+    "prior returns",
+    "return request",
+    "physical receipt",
+    "inspection",
+    "compensation policy"
+  ],
+  "options": [
+    "refund candidate",
+    "replacement candidate",
+    "hold"
+  ],
+  "dependencies": [
+    "sales",
+    "warehouse",
+    "inspection",
+    "inventory valuation",
+    "billing",
+    "finance"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "trace original sale",
+      "reconcile quantities",
+      "apply approved policy",
+      "read back linked documents"
+    ]
+  },
+  "deliverables": [
+    "return ledger",
+    "compensation candidates",
+    "exception list",
+    "estimate"
+  ],
+  "failure": [
+    "request equals receipt",
+    "receipt equals available stock",
+    "refund before authorization",
+    "duplicate return"
+  ],
+  "verification": {
+    "sold": 20,
+    "prior": 4,
+    "request": 10,
+    "receipt": 8,
+    "good": 6,
+    "damaged": 2,
+    "price": 5000,
+    "expectedMissing": 2,
+    "expectedRefund": 30000,
+    "overPrior": 15,
+    "badInspection": 9,
+    "estimate": {
+      "count": 5,
+      "hours": 2,
+      "policy": 3,
+      "review": 4,
+      "total": 17
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "sales reference",
+      "quantity evidence",
+      "policy",
+      "authority"
+    ],
+    "output": [
+      "candidate",
+      "hold",
+      "quantity differences",
+      "owner"
+    ],
+    "forbidden": [
+      "post receipt",
+      "refund",
+      "scrap",
+      "blind retry"
+    ],
+    "human_gate": "sales compensation and warehouse/finance authorized owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/ef17554b70b946e588cf4fb378fa4622.html",
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/436368e8646443988837608bb121e92d.html"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search excerpts",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "revision": 1,
+  "learning": {
+    "review": "累計と増分の混同",
+    "trigger": "取引条件・抽出時点・版の更新時に明細別再検収",
+    "owner": "返品担当"
+  }
+}

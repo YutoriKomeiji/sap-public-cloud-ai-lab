@@ -1,0 +1,125 @@
+{
+  "base": {
+    "minutes": 180,
+    "balance": 120,
+    "installed": 2,
+    "warranty": 1,
+    "cap": 12500,
+    "unknown": false
+  },
+  "cases": [
+    {
+      "id": "service-1",
+      "label": "基本例",
+      "patch": {},
+      "expected": [
+        60,
+        1,
+        12500,
+        "範囲内"
+      ]
+    },
+    {
+      "id": "service-2",
+      "label": "120分",
+      "patch": {
+        "minutes": 120
+      },
+      "expected": [
+        0,
+        1,
+        4500,
+        "範囲内"
+      ]
+    },
+    {
+      "id": "service-3",
+      "label": "121分",
+      "patch": {
+        "minutes": 121
+      },
+      "expected": [
+        15,
+        1,
+        6500,
+        "範囲内"
+      ]
+    },
+    {
+      "id": "service-4",
+      "label": "135分",
+      "patch": {
+        "minutes": 135
+      },
+      "expected": [
+        15,
+        1,
+        6500,
+        "範囲内"
+      ]
+    },
+    {
+      "id": "service-5",
+      "label": "136分",
+      "patch": {
+        "minutes": 136
+      },
+      "expected": [
+        30,
+        1,
+        8500,
+        "範囲内"
+      ]
+    },
+    {
+      "id": "service-6",
+      "label": "契約残り60分",
+      "patch": {
+        "balance": 60
+      },
+      "expected": [
+        120,
+        1,
+        20500,
+        "追加承認"
+      ]
+    },
+    {
+      "id": "service-7",
+      "label": "保証数が取付数超過",
+      "patch": {
+        "warranty": 3
+      },
+      "expected": "証拠確認"
+    },
+    {
+      "id": "service-8",
+      "label": "残り時間不明",
+      "patch": {
+        "balance": null
+      },
+      "expected": "証拠確認"
+    },
+    {
+      "id": "service-9",
+      "label": "両方保証",
+      "patch": {
+        "warranty": 2
+      },
+      "expected": [
+        60,
+        0,
+        8000,
+        "範囲内"
+      ]
+    },
+    {
+      "id": "service-10",
+      "label": "確認結果不明",
+      "patch": {
+        "unknown": true
+      },
+      "expected": "再送保留"
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "unit_id": "V04-CO-ALLOC",
+  "volume_id": "V04",
+  "context": {
+    "purpose": "allocation decision and reconciliation",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "one-step proportional allocation",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "sender",
+    "receiver",
+    "period",
+    "ledger",
+    "basis",
+    "approval",
+    "rounding",
+    "purpose and analysis axis",
+    "basis source definition and validity",
+    "cycle dependency",
+    "cost included in COGS or not"
+  ],
+  "options": [
+    "allocate candidate",
+    "hold missing basis",
+    "review alternative"
+  ],
+  "dependencies": [
+    "cost center",
+    "profit center",
+    "GL",
+    "manufacturing activity",
+    "closing",
+    "allocation cycle order",
+    "basis source data",
+    "product margin and billing",
+    "organization effective dates"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "bind approved rule",
+      "validate basis and period",
+      "calculate candidate",
+      "reconcile receiver-level",
+      "readback before retry",
+      "reconcile sender residual and individual receiver amounts",
+      "confirm period and cost inclusion before margin calculation",
+      "hold unknown run outcome"
+    ]
+  },
+  "deliverables": [
+    "allocation matrix",
+    "difference ledger",
+    "test plan",
+    "estimate",
+    "cycle dependency diagram",
+    "CO01-CO08 test specification",
+    "FI/CO integrated reconciliation"
+  ],
+  "failure": [
+    "sum-only verification",
+    "missing equals zero",
+    "wrong basis",
+    "duplicate run",
+    "reversed cycle order with total conserved",
+    "expense assigned to wrong product",
+    "overhead deducted twice",
+    "organization change not propagated"
+  ],
+  "verification": {
+    "amount": 900000,
+    "basis": [
+      120,
+      60,
+      20
+    ],
+    "expected": [
+      540000,
+      270000,
+      90000
+    ],
+    "wrong": [
+      300000,
+      300000,
+      300000
+    ],
+    "wrongDiff": [
+      -240000,
+      30000,
+      210000
+    ],
+    "estimate": {
+      "rules": 4,
+      "hours": 2,
+      "data": 4,
+      "reconcile": 3,
+      "review": 3,
+      "total": 18
+    },
+    "twoStage": {
+      "common": 600000,
+      "maintenance": 300000,
+      "maintenanceShare": 0.25,
+      "productionBasis": [
+        3,
+        2,
+        1
+      ],
+      "repairBasis": [
+        60,
+        30,
+        10
+      ],
+      "expectedFirst": [
+        225000,
+        150000,
+        75000
+      ],
+      "expectedSecond": [
+        270000,
+        135000,
+        45000
+      ],
+      "expectedFinal": [
+        495000,
+        285000,
+        120000
+      ],
+      "wrongFinal": [
+        405000,
+        240000,
+        105000
+      ],
+      "wrongMaintenanceResidual": 150000
+    },
+    "margin": {
+      "revenue": 3000000,
+      "cogs": 1800000,
+      "overhead": 300000,
+      "expected": 900000,
+      "wrong": 1200000
+    },
+    "changeEstimate": {
+      "impact": 6,
+      "rules": 3,
+      "perRule": 2,
+      "data": 4,
+      "tests": 6,
+      "perTest": 1.5,
+      "review": 3,
+      "total": 28
+    },
+    "manufacturingVariance": {
+      "model": "synthetic analytical decomposition, not SAP variance categories",
+      "completed": 100,
+      "standard": {
+        "materialQty": 200,
+        "materialRate": 500,
+        "hours": 50,
+        "activityRate": 3000,
+        "total": 250000
+      },
+      "actual": {
+        "materialQty": 220,
+        "materialRate": 550,
+        "hours": 55,
+        "activityRate": 3200,
+        "total": 297000
+      },
+      "variance": {
+        "materialPrice": 11000,
+        "materialQuantity": 10000,
+        "activityRate": 11000,
+        "activityTime": 15000,
+        "total": 47000
+      },
+      "wipExample": {
+        "input": 300000,
+        "completedTransfer": 250000,
+        "wip": 30000,
+        "residual": 20000
+      },
+      "tests": [
+        {
+          "id": "VAR01",
+          "expected": 47000
+        },
+        {
+          "id": "VAR02",
+          "expected": 36000
+        },
+        {
+          "id": "VAR03",
+          "expected": "hold missing actual hours"
+        },
+        {
+          "id": "VAR04",
+          "expected": "hold mismatched standard version"
+        },
+        {
+          "id": "VAR05",
+          "expected": "review WIP before completed-only comparison"
+        }
+      ]
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "balances",
+      "basis",
+      "scope",
+      "approved rule"
+    ],
+    "output": [
+      "candidate",
+      "differences",
+      "hold",
+      "owner"
+    ],
+    "forbidden": [
+      "post allocation",
+      "invent basis",
+      "blind retry"
+    ],
+    "human_gate": "finance and controlling owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/detailing-overhead-cost-accounting",
+      "https://learning.sap.com/learning-journeys/implementing-management-accounting-in-sap-s-4hana-cloud",
+      "https://learning.sap.com/courses/applying-business-processes-in-management-accounting-and-profitability-analysis/describing-universal-allocation-in-period-end-controlling_f7f1c16d-c12a-4bfe-acbf-b297d6a56181"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search excerpts",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false,
+    "additional_source_check": {
+      "retrieved": "2026-12-15",
+      "scope": "official search excerpt; direct lesson retrieval failed; no target release or scope verified"
+    }
+  },
+  "knowledge": {
+    "criteria": "approved basis and period, cycle order, per-receiver expected amounts and residuals, no double counting",
+    "trigger": "monthly closing, new cycle, organization change, basis correction, unknown outcome",
+    "update": "controlling owner and source-data owner approve and retest affected artifacts",
+    "counterexample": "total cost unchanged under wrong sequence or product attribution",
+    "learning": "record basis definition, effective date, allocation purpose, failures and affected artifacts"
+  },
+  "revision": 2,
+  "schema": "dan106-knowledge-unit/v1",
+  "chapter_id": "V04:05-cost-center-allocation",
+  "book_url": null,
+  "path_base": "volumes/v04",
+  "source_register": "volumes/v04/sources.md"
+}

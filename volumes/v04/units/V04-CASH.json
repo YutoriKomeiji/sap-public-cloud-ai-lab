@@ -1,0 +1,172 @@
+{
+  "schema": "dan106-knowledge-unit/v1",
+  "unit_id": "V04-CASH",
+  "volume_id": "V04",
+  "revision": 1,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "currency": "JPY",
+    "model": "single-account daily cash forecast"
+  },
+  "intake": [
+    "bank account and currency",
+    "balance timestamp and bank statement freshness",
+    "payment and receipt references",
+    "minimum liquidity",
+    "authority and legal entity"
+  ],
+  "options": [
+    "forecast candidate",
+    "hold duplicate or missing date",
+    "investigate mismatch",
+    "propose funding options to responsible owner"
+  ],
+  "dependencies": [
+    "V04-AR-CLEAR",
+    "V04-AP-MATCH",
+    "V04-CLOSE",
+    "bank statements",
+    "bank account master",
+    "forecast data sources"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "reference_app_candidate": "F5380 (official learning reference; tenant applicability unverified)",
+    "steps": [
+      "validate scope and snapshot",
+      "deduplicate by evidence, not amount",
+      "derive date-level cash expectation",
+      "compare shortfall and reconcile bank/ledger",
+      "verify outcome before retry"
+    ]
+  },
+  "deliverables": [
+    "CASH-D01",
+    "daily cash forecast",
+    "CA01-CA08 test specification",
+    "bank reconciliation",
+    "estimate"
+  ],
+  "failure": [
+    "positive final balance hides intermediate shortage",
+    "PO and invoice double count",
+    "unconfirmed date treated as known",
+    "mixed currencies",
+    "blind retry"
+  ],
+  "verification": {
+    "input": {
+      "opening": 1000000,
+      "minimum": 100000,
+      "flows": [
+        {
+          "id": "AP-01",
+          "date": "2026-12-17",
+          "amount": -900000
+        },
+        {
+          "id": "AR-01",
+          "date": "2026-12-18",
+          "amount": 600000
+        },
+        {
+          "id": "AP-02",
+          "date": "2026-12-19",
+          "amount": -400000
+        }
+      ]
+    },
+    "normal": [
+      {
+        "date": "2026-12-17",
+        "balance": 100000,
+        "gap": 0
+      },
+      {
+        "date": "2026-12-18",
+        "balance": 700000,
+        "gap": 0
+      },
+      {
+        "date": "2026-12-19",
+        "balance": 300000,
+        "gap": 0
+      }
+    ],
+    "late": [
+      {
+        "date": "2026-12-17",
+        "balance": 100000,
+        "gap": 0
+      },
+      {
+        "date": "2026-12-19",
+        "balance": -300000,
+        "gap": 400000
+      },
+      {
+        "date": "2026-12-22",
+        "balance": 300000,
+        "gap": 0
+      }
+    ],
+    "bank": 1000000,
+    "ledger": 1050000,
+    "difference": 50000,
+    "estimateHours": 22
+  },
+  "agent_contract": {
+    "input": [
+      "approved forecast inputs",
+      "bank evidence",
+      "scope",
+      "authority"
+    ],
+    "output": [
+      "daily balances",
+      "shortfall",
+      "exceptions",
+      "owner",
+      "hold and recovery"
+    ],
+    "forbidden": [
+      "payment execution",
+      "bank transfer",
+      "external transmission",
+      "blind retry"
+    ],
+    "human_gate": "treasury owner and authorized operator"
+  },
+  "knowledge_design": {
+    "knowledge": "期末残高、日別不足、銀行残高、元帳残高、予測、承認を区別する",
+    "trigger": "cash forecast, bank statement delay, changed payment date",
+    "criteria": [
+      "same scope and time",
+      "unique source correspondence",
+      "daily minimum",
+      "unknown outcome reconciliation"
+    ],
+    "learning": "retain validated exception and data-source rules with conditions",
+    "update": "bank interface, payment terms, account/currency or policy change"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/applying-business-processes-in-treasury-and-working-capital-management/processing-bank-statements-and-updating-short-term-cash-position-and-cash-flow-analyzer-data_793dc586-2843-4d96-8ddf-c84e6b7f3a50",
+      "https://learning.sap.com/courses/applying-business-processes-in-treasury-and-working-capital-management/monitoring-daily-cash-positions-short-term-cash-position-and-the-cash-flow-analyzer_94cbdb49-c4b9-497d-9577-bd241c8ffc51",
+      "https://learning.sap.com/courses/applying-business-processes-in-treasury-and-working-capital-management/building-and-interpreting-liquidity-forecasts_3cdc5f24-4ef0-4faa-a5df-6a3605de8b2b"
+    ],
+    "retrieved": "2026-12-16",
+    "scope": "official search excerpts; tenant applicability unverified",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "chapter_id": "V04:07-cash-management",
+  "book_url": null,
+  "path_base": "volumes/v04",
+  "source_register": "volumes/v04/sources.md"
+}

@@ -1,0 +1,164 @@
+{
+  "unit_id": "V04-AR-CLEAR",
+  "volume_id": "V04",
+  "context": {
+    "purpose": "receivable clearing design",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "company",
+    "customer",
+    "currency",
+    "bank item ID",
+    "invoice reference",
+    "payment advice",
+    "difference approval",
+    "銀行明細の識別子の有効範囲・代理入金・督促方針・差額の承認"
+  ],
+  "options": [
+    "partial payment candidate",
+    "residual item candidate",
+    "hold allocation"
+  ],
+  "dependencies": [
+    "billing",
+    "customer master",
+    "bank statement",
+    "dunning",
+    "finance owner"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "match reference and scope",
+      "compare outstanding",
+      "classify difference",
+      "readback after authorized correction"
+    ]
+  },
+  "deliverables": [
+    "allocation table",
+    "difference ledger",
+    "test plan",
+    "estimate",
+    "FI-AR-01消込仕様書",
+    "例外パターン・自動照合条件・検収表"
+  ],
+  "failure": [
+    "amount-only match",
+    "unapproved writeoff",
+    "duplicate bank item",
+    "総残高一致だけで誤消込を見落とす",
+    "銀行明細IDの一意性を推測する",
+    "自動化率のみで品質を評価"
+  ],
+  "verification": {
+    "invoiceA": 1000000,
+    "invoiceB": 900000,
+    "payment": 900000,
+    "reference": "A",
+    "expectedResidual": 100000,
+    "expectedNet": 1000000,
+    "estimate": {
+      "count": 6,
+      "hours": 1.5,
+      "design": 4,
+      "review": 3,
+      "total": 16
+    },
+    "review_cases": [
+      {
+        "id": "AR-01",
+        "reference": "A",
+        "payment": 900000,
+        "result": "candidate_A",
+        "remaining_A": 100000,
+        "remaining_B": 900000
+      },
+      {
+        "id": "AR-02",
+        "reference": null,
+        "payment": 900000,
+        "result": "hold_reference_missing"
+      },
+      {
+        "id": "AR-03",
+        "processing_result": "unknown",
+        "result": "reconcile_no_retry"
+      },
+      {
+        "id": "AR-04",
+        "scope_match": false,
+        "result": "hold_scope_mismatch"
+      },
+      {
+        "id": "AR-05",
+        "difference_approval": false,
+        "result": "hold_difference"
+      },
+      {
+        "id": "AR-06",
+        "wrong_invoice": "B",
+        "net": 1000000,
+        "result": "reject_wrong_invoice"
+      }
+    ]
+  },
+  "agent_contract": {
+    "input": [
+      "invoice lines",
+      "payment evidence",
+      "authority"
+    ],
+    "output": [
+      "candidate",
+      "residual",
+      "hold reason",
+      "owner"
+    ],
+    "forbidden": [
+      "post payment",
+      "clear item",
+      "write off",
+      "blind retry"
+    ],
+    "human_gate": "finance owner and authorized operator"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/customer-payments-in-receivables-management/posting-manual-incoming-payments_f94d8e0d-e36c-4efe-8779-bdf601c13106"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search excerpts",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false,
+    "additional_sources": [
+      "https://learning.sap.com/courses/applying-business-processes-in-treasury-and-working-capital-management/processing-bank-statements-and-updating-short-term-cash-position-and-cash-flow-analyzer-data_793dc586-2843-4d96-8ddf-c84e6b7f3a50"
+    ],
+    "additional_source_scope": "2026-12-12 public SAP Learning search excerpts; release and tenant applicability unverified"
+  },
+  "schema": "dan106-knowledge-unit/v1",
+  "revision": 2,
+  "knowledge_design": {
+    "id": "K-FAR",
+    "knowledge": "総残高が一致しても明細対応が誤っていれば不合格",
+    "trigger": "入金照合設計・誤消込・銀行IF変更",
+    "criteria": [
+      "会社・得意先・通貨・請求参照",
+      "一部入金と残余項目の区別",
+      "処理結果不明時に照合",
+      "差額の承認"
+    ],
+    "learning": "照合条件・例外・適用範囲・誤りを検出した試験をセットで残す",
+    "update": "銀行明細仕様・請求参照・督促・許容差変更時に再確認"
+  },
+  "chapter_id": "V04:03-receivables-payment-clearing",
+  "book_url": null,
+  "path_base": "volumes/v04",
+  "source_register": "volumes/v04/sources.md"
+}

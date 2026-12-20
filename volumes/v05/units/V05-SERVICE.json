@@ -1,0 +1,106 @@
+{
+  "unit_id": "V05-SERVICE",
+  "volume_id": "V05",
+  "revision": 1,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "purpose": "サービス実績"
+  },
+  "intake": {
+    "owner": "サービス責任者",
+    "inputs": [
+      "訪問単位の実績",
+      "契約残",
+      "保証対象",
+      "承認額"
+    ]
+  },
+  "options": [
+    "実績と請求時間は分け、訪問単位で一度だけ丸める",
+    "定額契約で上限を超えても料金が変わらない場合は、実績の差を原価分析に回します。今回の時間単価を適用できる契約かどうかを先に調べます。",
+    "未決は担当へ差戻し"
+  ],
+  "dependencies": [
+    "V05-OTC",
+    "同一時点・単位・版"
+  ],
+  "execution": {
+    "mode": "offline",
+    "write": false,
+    "formal_activity_ids": null,
+    "steps": [
+      "訪問単位の実績・契約残・保証対象・承認額",
+      "実績と請求時間は分け、訪問単位で一度だけ丸める",
+      "出典と実績を突合し影響先に差分を提示"
+    ]
+  },
+  "deliverables": [
+    "判断票",
+    "明細照合表",
+    "再開条件",
+    "見積"
+  ],
+  "failure": [
+    "結果不明は既存伝票の照合まで再送を保留",
+    "確認結果不明"
+  ],
+  "verification": {
+    "fixture": "../lab/service/fixture.json",
+    "cases": [
+      "service-1",
+      "service-2",
+      "service-3",
+      "service-4",
+      "service-5",
+      "service-6",
+      "service-7",
+      "service-8",
+      "service-9",
+      "service-10"
+    ],
+    "hours": 15
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-service-management/creating-service-orders-and-service-confirmations_d9a942ce-e887-4c86-9c5b-b955255b15ba"
+    ],
+    "retrieved": "2026-12-20",
+    "level": "body",
+    "actual_sap": false,
+    "independent_ai": false
+  },
+  "agent_contract": {
+    "input": {
+      "minutes": 180,
+      "balance": 120,
+      "installed": 2,
+      "warranty": 1,
+      "cap": 12500,
+      "unknown": false
+    },
+    "output": "請求対象分数、有償部品数、追加額（円）、承認上限との比較",
+    "forbidden": [
+      "外部送信",
+      "伝票更新",
+      "架空ID補完"
+    ],
+    "human_gate": [
+      "サービス責任者",
+      "変更・再実行承認"
+    ]
+  },
+  "knowledge": "実績と請求時間は分け、訪問単位で一度だけ丸める",
+  "criteria": "定額契約で上限を超えても料金が変わらない場合は、実績の差を原価分析に回します。今回の時間単価を適用できる契約かどうかを先に調べます。",
+  "retrieval": {
+    "trigger": "サービス実績",
+    "source": "第5巻「交換部品は2個、請求は1個分――サービス指図と作業実績を照合する」"
+  },
+  "learning": "失敗時に入力差と適用条件を再検証",
+  "update": {
+    "owner": "サービス責任者",
+    "trigger": "契約・業務経路・リリース変更"
+  }
+}

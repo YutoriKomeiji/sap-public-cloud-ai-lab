@@ -1,0 +1,75 @@
+{
+  "unit_id": "V05-D75",
+  "volume_id": "V05",
+  "revision": 1,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null
+  },
+  "intake": [
+    "先行着手証拠",
+    "時刻",
+    "分納範囲",
+    "解除記録",
+    "配車"
+  ],
+  "dependencies": [
+    "V05-WAREHOUSE",
+    "V05-FREIGHT",
+    "V05-CREDIT"
+  ],
+  "options": [
+    "60個",
+    "40個",
+    "当日見送り",
+    "照合"
+  ],
+  "execution": {
+    "mode": "offline",
+    "write": false
+  },
+  "deliverables": [
+    "社内判断票",
+    "顧客向け文案"
+  ],
+  "failure": [
+    "未解除出庫",
+    "二重出庫",
+    "未合意請求"
+  ],
+  "verification": {
+    "fixture": "../lab/d75/fixture.json",
+    "cases": 16,
+    "estimate": "準備2時間＋16件各30分＋合同レビュー2時間＝12時間（仮定）"
+  },
+  "evidence": {
+    "type": "synthetic",
+    "actual_sap": false,
+    "independent_ai": false
+  },
+  "agent_contract": {
+    "input": {
+      "ready": 875,
+      "release": 890,
+      "prep": true,
+      "split": true,
+      "latest": true,
+      "transport": true,
+      "unknown": false
+    },
+    "output": "候補数量または停止理由",
+    "human_gate": [
+      "倉庫責任者",
+      "与信担当",
+      "営業"
+    ],
+    "forbidden": [
+      "出庫",
+      "外部送信",
+      "再送"
+    ]
+  },
+  "learning": "拠点ごとの先行作業条件を運用変更時に再確認"
+}

@@ -24,13 +24,23 @@ SUITES = [
     (2, "FIELD-MAP-01", "volumes/v02/field-map-01/validate.mjs", [], "count-first", 16),
     (3, "CBC-BILL-01", "volumes/v03/cbc-bill-01/validate.mjs", [], "rows", 8),
     (4, "FIN-E2E-01", "volumes/v04/fin-e2e-01/validate.mjs", [], "rows-count-last", 14),
+    (5, "decision-v05", "volumes/v05/lab/decision-v05/validate.mjs", [], "summary", 20),
+    (5, "warehouse", "volumes/v05/lab/warehouse/validate.mjs", [], "lines", 10),
+    (5, "freight", "volumes/v05/lab/freight/validate.mjs", [], "lines", 10),
+    (5, "service", "volumes/v05/lab/service/validate.mjs", [], "lines", 10),
+    (5, "credit", "volumes/v05/lab/credit/validate.mjs", [], "lines", 10),
+    (5, "d75", "volumes/v05/lab/d75/validate.mjs", [], "lines", 16),
 ]
 
 def checked_count(stdout, stderr, kind, expected):
+    if kind == "summary":
+        stdout, summary = stdout.rstrip().rsplit("\n", 1)
+        assert summary == f"{expected} passed, 0 failed"
+        kind = "lines"
     if kind in ("lines", "stderr-lines"):
         lines = (stdout if kind == "lines" else stderr).splitlines()
         assert all(s.startswith("PASS ") and len(s)>5 for s in lines)
-        names = lines
+        names = [line.split()[1] for line in lines] if expected in (10,16,20) and kind=="lines" and all(line.startswith(("PASS warehouse-","PASS D75-")) for line in lines) else lines
     elif kind == "count-first":
         first, rest = stdout.split("\n", 1)
         assert first == f"{expected} checks PASS"
@@ -63,8 +73,8 @@ def checked_count(stdout, stderr, kind, expected):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--through", type=int, choices=(3,4), default=3,
-                   help="3: published V01-V03; 4: also require V04 assets")
+    p.add_argument("--through", type=int, choices=(3,4,5), default=5,
+                   help="Last volume to include (default: 5)")
     p.add_argument("--report", type=Path)
     args=p.parse_args()
     if not __debug__:

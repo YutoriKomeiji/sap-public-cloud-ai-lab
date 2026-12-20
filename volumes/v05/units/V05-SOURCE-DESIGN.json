@@ -1,0 +1,160 @@
+{
+  "volume_id": "V05",
+  "revision": 1,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "purpose": "購買先推薦、配分、供給リスク、結果不明"
+  },
+  "execution": {
+    "mode": "offline",
+    "formal_activity_ids": null,
+    "write": false,
+    "search_terms": [
+      "Purchasing Info Record",
+      "Source List",
+      "Quota Arrangement",
+      "Source Determination",
+      "Purchase Requisition",
+      "MRP"
+    ],
+    "steps": [
+      "confirm entry route and official precedence",
+      "read supplier eligibility and confirmed capacity",
+      "rank eligible candidates",
+      "obtain purchase authorization",
+      "observe purchase document effects",
+      "reconcile uncertain result"
+    ]
+  },
+  "evidence": {
+    "retrieved": "2026-12-20",
+    "source_status": "official search excerpts only",
+    "actual_sap": false,
+    "separate_ai": false,
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sourcing-and-procurement",
+      "https://learning.sap.com/courses/sourcing-in-sap-s4hana/introducing-source-lists-sap-s-4hana",
+      "https://learning.sap.com/courses/sourcing-in-sap-s4hana/introducing-quota-arrangements-in-sap-s-4hana",
+      "https://learning.sap.com/courses/purchasing-in-sap-s-4hana/identifying-additional-aspects-of-source-determination"
+    ]
+  },
+  "agent_contract": {
+    "input_schema": {
+      "decision_id": "string",
+      "revision": "integer",
+      "approved_policy": "object",
+      "master_snapshot": "object",
+      "release_scope": "object",
+      "permissions": "object"
+    },
+    "output_schema": {
+      "candidates": "array",
+      "reasons": "array",
+      "unknowns": "array",
+      "tests": "array",
+      "approval": "object",
+      "estimate": "object"
+    },
+    "forbidden": [
+      "invent activity IDs",
+      "SAP write",
+      "external send",
+      "retry unknown effect blindly"
+    ],
+    "human_gate": [
+      "customer policy approval",
+      "configuration change",
+      "transaction write"
+    ],
+    "recovery": "read existing effect and approval before retry; hold if unknown"
+  },
+  "knowledge": {
+    "status": "synthetic training rule, not generally applicable product behavior",
+    "rule": "eligibility and confirmed supply before soft allocation objective; unknown is not zero"
+  },
+  "criteria": {
+    "mandatory": [
+      "evidence",
+      "authority",
+      "confirmed applicable scope"
+    ],
+    "unknown": "hold",
+    "business": [
+      "qualified and valid",
+      "delivery and capacity",
+      "B quantity target 30%",
+      "cost among remaining candidates"
+    ]
+  },
+  "trigger": [
+    "new requirement",
+    "master change",
+    "exception",
+    "revision"
+  ],
+  "learning": "retain input, decision, observed outcome, counterexample and applicability after review",
+  "update": "business owner reviews on policy, release or data change; never inherit authority automatically",
+  "unit_id": "V05-SOURCE-DESIGN",
+  "intake": [
+    "配分分母と期間",
+    "資格",
+    "納期と確約",
+    "分割条件",
+    "契約義務",
+    "例外決定者"
+  ],
+  "options": [
+    "source list",
+    "quota arrangement",
+    "contract reference",
+    "manual sourcing",
+    "external availability confirmation",
+    "hold"
+  ],
+  "dependencies": [
+    "V05-PROCURE",
+    "V06-MRP-BOM",
+    "V03"
+  ],
+  "deliverables": [
+    "SOURCE-01 decision record",
+    "supplier matrix",
+    "excluded candidates",
+    "master plan",
+    "tests",
+    "WBS"
+  ],
+  "failure": [
+    "assume quota means line split",
+    "cheapest despite expired qualification",
+    "capacity unknown interpreted as available",
+    "double order"
+  ],
+  "verification": {
+    "fixture": "../lab/decision-v05/fixture.json",
+    "case_ids": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10"
+    ],
+    "expected_source": "chapter policy and manually fixed expectations",
+    "estimate": {
+      "discovery": 5,
+      "config": 4,
+      "master": 4,
+      "tests": 13.5,
+      "review": 4,
+      "total_hours": 30.5
+    }
+  }
+}

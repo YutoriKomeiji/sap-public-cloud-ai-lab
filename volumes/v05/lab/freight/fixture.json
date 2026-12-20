@@ -1,0 +1,119 @@
+{
+  "base": {
+    "first": 60,
+    "second": 15,
+    "split": true,
+    "fee": null,
+    "ref": false,
+    "unknown": false
+  },
+  "cases": [
+    {
+      "id": "freight-1",
+      "label": "基本例",
+      "patch": {},
+      "expected": [
+        10400,
+        6600,
+        17000,
+        8000,
+        null
+      ]
+    },
+    {
+      "id": "freight-2",
+      "label": "追加料金なしで合意",
+      "patch": {
+        "fee": 0,
+        "ref": true
+      },
+      "expected": [
+        10400,
+        6600,
+        17000,
+        8000,
+        0
+      ]
+    },
+    {
+      "id": "freight-3",
+      "label": "追加料金3千円合意",
+      "patch": {
+        "fee": 3000,
+        "ref": true
+      },
+      "expected": [
+        10400,
+        6600,
+        17000,
+        8000,
+        3000
+      ]
+    },
+    {
+      "id": "freight-4",
+      "label": "料金根拠なし",
+      "patch": {
+        "fee": 3000
+      },
+      "expected": "料金根拠確認"
+    },
+    {
+      "id": "freight-5",
+      "label": "分納未承認",
+      "patch": {
+        "split": false
+      },
+      "expected": "分納未承認"
+    },
+    {
+      "id": "freight-6",
+      "label": "残り14個",
+      "patch": {
+        "second": 14
+      },
+      "expected": "数量確認"
+    },
+    {
+      "id": "freight-7",
+      "label": "分納40個と35個",
+      "patch": {
+        "first": 40,
+        "second": 35
+      },
+      "expected": [
+        9600,
+        7400,
+        17000,
+        8000,
+        null
+      ]
+    },
+    {
+      "id": "freight-8",
+      "label": "負の料金",
+      "patch": {
+        "fee": -1,
+        "ref": true
+      },
+      "expected": "料金根拠確認"
+    },
+    {
+      "id": "freight-9",
+      "label": "二便目なし",
+      "patch": {
+        "first": 75,
+        "second": 0
+      },
+      "expected": "数量確認"
+    },
+    {
+      "id": "freight-10",
+      "label": "配車結果不明",
+      "patch": {
+        "unknown": true
+      },
+      "expected": "再送保留"
+    }
+  ]
+}

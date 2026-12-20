@@ -1,0 +1,227 @@
+{
+  "pricing": {
+    "records": [
+      {
+        "id": "G1",
+        "customer": "*",
+        "from": "2027-01-01",
+        "to": "2027-12-31",
+        "price": 1000
+      },
+      {
+        "id": "C1",
+        "customer": "A",
+        "from": "2027-01-01",
+        "to": "2027-06-30",
+        "price": 900
+      },
+      {
+        "id": "C2",
+        "customer": "A",
+        "from": "2027-07-01",
+        "to": "2027-12-31",
+        "price": 960
+      }
+    ],
+    "cases": [
+      {
+        "id": "P01",
+        "qty": 99,
+        "expected": {
+          "status": "OK",
+          "net": 89100,
+          "record": "C1"
+        }
+      },
+      {
+        "id": "P02",
+        "expected": {
+          "status": "OK",
+          "net": 85500,
+          "record": "C1"
+        }
+      },
+      {
+        "id": "P03",
+        "date": "2027-07-01",
+        "expected": {
+          "status": "OK",
+          "net": 91200,
+          "record": "C2"
+        }
+      },
+      {
+        "id": "P04",
+        "customer": "B",
+        "expected": {
+          "status": "OK",
+          "net": 95000,
+          "record": "G1"
+        }
+      },
+      {
+        "id": "P05",
+        "extra": 10,
+        "expected": {
+          "status": "HOLD_APPROVAL",
+          "net": 76950,
+          "record": "C1"
+        }
+      },
+      {
+        "id": "P06",
+        "date": "2028-01-01",
+        "expected": {
+          "status": "HOLD_NO_PRICE"
+        }
+      },
+      {
+        "id": "P07",
+        "duplicate": true,
+        "expected": {
+          "status": "HOLD_CONFLICT"
+        }
+      },
+      {
+        "id": "P08",
+        "billingDate": "2027-07-01",
+        "expected": {
+          "status": "OK",
+          "net": 85500,
+          "record": "C1"
+        }
+      },
+      {
+        "id": "P09",
+        "extra": 10,
+        "approved": true,
+        "expected": {
+          "status": "OK",
+          "net": 76950,
+          "record": "C1"
+        }
+      },
+      {
+        "id": "P10",
+        "qty": 0,
+        "expected": {
+          "status": "HOLD_INPUT"
+        }
+      }
+    ]
+  },
+  "sourcing": {
+    "suppliers": [
+      {
+        "id": "A",
+        "price": 500,
+        "days": 5,
+        "capacity": 200,
+        "qualified": true,
+        "valid": true
+      },
+      {
+        "id": "B",
+        "price": 530,
+        "days": 2,
+        "capacity": 100,
+        "qualified": true,
+        "valid": true
+      }
+    ],
+    "cases": [
+      {
+        "id": "S01",
+        "expected": {
+          "status": "RECOMMEND",
+          "supplier": "B",
+          "cost": 53000
+        }
+      },
+      {
+        "id": "S02",
+        "days": 2,
+        "expected": {
+          "status": "RECOMMEND",
+          "supplier": "B",
+          "cost": 53000
+        }
+      },
+      {
+        "id": "S03",
+        "b": {
+          "qualified": false
+        },
+        "expected": {
+          "status": "RECOMMEND",
+          "supplier": "A",
+          "cost": 50000
+        }
+      },
+      {
+        "id": "S04",
+        "b": {
+          "qualified": false
+        },
+        "days": 2,
+        "expected": {
+          "status": "HOLD_NO_SOURCE"
+        }
+      },
+      {
+        "id": "S05",
+        "b": {
+          "capacity": 50
+        },
+        "expected": {
+          "status": "RECOMMEND",
+          "supplier": "A",
+          "cost": 50000
+        }
+      },
+      {
+        "id": "S06",
+        "b": {
+          "valid": false
+        },
+        "expected": {
+          "status": "RECOMMEND",
+          "supplier": "A",
+          "cost": 50000
+        }
+      },
+      {
+        "id": "S07",
+        "previousB": 300,
+        "expected": {
+          "status": "RECOMMEND",
+          "supplier": "A",
+          "cost": 50000
+        }
+      },
+      {
+        "id": "S08",
+        "b": {
+          "capacity": null
+        },
+        "expected": {
+          "status": "HOLD_EVIDENCE"
+        }
+      },
+      {
+        "id": "S09",
+        "resultUnknown": true,
+        "expected": {
+          "status": "HOLD_RECONCILE"
+        }
+      },
+      {
+        "id": "S10",
+        "qty": -1,
+        "expected": {
+          "status": "HOLD_INPUT"
+        }
+      }
+    ]
+  }
+}

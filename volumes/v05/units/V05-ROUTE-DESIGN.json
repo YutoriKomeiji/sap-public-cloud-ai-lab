@@ -1,0 +1,169 @@
+{
+  "unit_id": "V05-ROUTE-DESIGN",
+  "volume_id": "V05",
+  "revision": 2,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "purpose": "要件から標準決定ロジックと設定候補への逆引き"
+  },
+  "intake": [
+    "納入日の意味",
+    "決定時点",
+    "出荷元と出荷先",
+    "出荷条件",
+    "輸送グループ",
+    "出荷ポイント",
+    "早着可否",
+    "特急承認",
+    "能力・締切・休日"
+  ],
+  "options": [
+    "standard_route_determination",
+    "delivery_transportation_scheduling",
+    "alternative_route_selection_or_external_planning",
+    "hold"
+  ],
+  "dependencies": [
+    "V02-FIELD-MAPPING",
+    "V03-ORG-START",
+    "V05-OTC",
+    "V08-CLEAN-CORE"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity_ids": null,
+    "search_terms": [
+      "Shipping Point Determination",
+      "Transportation Zone",
+      "Departure Zone",
+      "Shipping Condition",
+      "Transportation Group",
+      "Route Determination",
+      "Delivery and Transportation Scheduling",
+      "Route Redetermination"
+    ],
+    "scope_references": {
+      "external_planning": "6W1",
+      "manual_planning": "6W2"
+    },
+    "write": false
+  },
+  "deliverables": [
+    "requirement decision matrix",
+    "input provenance",
+    "configuration candidate and confirmed activity ID",
+    "master data changes",
+    "test cases",
+    "estimate",
+    "authority"
+  ],
+  "failure": [
+    "requested date assumed standard route key",
+    "route equals optimization",
+    "master data error treated as customizing error",
+    "ECC IMG path assumed available",
+    "express freight without approval"
+  ],
+  "verification": {
+    "synthetic": true,
+    "ready_day": 3,
+    "routes": [
+      {
+        "id": "normal",
+        "days": 3,
+        "cost": 1000
+      },
+      {
+        "id": "express",
+        "days": 1,
+        "cost": 3000
+      }
+    ],
+    "assumptions": [
+      "calendar days",
+      "early arrival allowed",
+      "no capacity/calendar constraints",
+      "cost minimum among timely routes"
+    ],
+    "cases": [
+      {
+        "requested_day": 6,
+        "expected": "normal"
+      },
+      {
+        "requested_day": 4,
+        "expected": "express"
+      },
+      {
+        "requested_day": 3,
+        "expected": null
+      }
+    ],
+    "additional_tests": [
+      "missing zone",
+      "changed shipping condition",
+      "missing master data",
+      "holiday",
+      "delivery redetermination",
+      "express approval missing"
+    ],
+    "estimate": {
+      "config_candidates": 6,
+      "unit_hours": 1,
+      "test_count": 8,
+      "test_hours": 2,
+      "discovery": 4,
+      "review": 4,
+      "total": 30
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "decision_id/revision",
+      "customer requirement",
+      "official sources",
+      "master data",
+      "permission"
+    ],
+    "output": [
+      "decision matrix",
+      "configuration plan",
+      "master data plan",
+      "test matrix",
+      "hold and approval",
+      "estimate"
+    ],
+    "forbidden": [
+      "invent activity ID",
+      "SAP write",
+      "external send",
+      "unapproved express shipment"
+    ],
+    "human_gate": [
+      "configuration approval",
+      "transport execution",
+      "extra cost approval"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-fundamental-business-processes/understanding-sales-functions_c385afd5-c15f-431b-904a-a394fe7ed4e9",
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/0f34556334834bab88866ae1700918e8.html",
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-transportation-management/configuring-external-transportation-planning_e1535007-d3a9-4ed8-ba8a-8775044d50a2",
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/aff0b3f5f46c42a2b2c0fabfc233bab2/9dbdba53422bb54ce10000000a174cb4.html"
+    ],
+    "retrieved": "2026-12-03",
+    "source1": "body",
+    "others": "search excerpts",
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "learning": {
+    "review": "配送料とルートの混同",
+    "trigger": "取引条件・抽出時点・版の更新時に明細別再検収",
+    "owner": "物流"
+  }
+}

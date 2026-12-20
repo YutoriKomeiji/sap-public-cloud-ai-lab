@@ -1,0 +1,120 @@
+{
+  "unit_id": "V05-OTC",
+  "volume_id": "V05",
+  "context": {
+    "purpose": "delivery based billing reconciliation",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "delivery-based invoice only; no tax",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "billing basis",
+    "document item IDs",
+    "unit",
+    "cancellation",
+    "price",
+    "accounting status",
+    "approval"
+  ],
+  "options": [
+    "billing candidate",
+    "hold overbilling",
+    "reconcile existing document"
+  ],
+  "dependencies": [
+    "sales order",
+    "delivery",
+    "goods issue",
+    "billing",
+    "FI",
+    "V04-AR-CLEAR"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_app_candidates": [
+      "Create Billing Documents",
+      "Schedule Billing Creation"
+    ],
+    "steps": [
+      "bind references",
+      "validate units",
+      "net invoices",
+      "compare goods issue",
+      "read back accounting"
+    ]
+  },
+  "deliverables": [
+    "document chain",
+    "candidate amounts",
+    "exception list",
+    "estimate"
+  ],
+  "failure": [
+    "order equals shipment",
+    "cancel invoice means cancel shipment",
+    "duplicate billing",
+    "billing equals FI success"
+  ],
+  "verification": {
+    "order": 100,
+    "picked": 80,
+    "issued": 70,
+    "billed": 40,
+    "price": 3000,
+    "cancel": 10,
+    "expected": {
+      "candidate": 30,
+      "amount": 90000,
+      "unissued": 30,
+      "pickedNotIssued": 10,
+      "afterCancel": 40
+    },
+    "estimate": {
+      "count": 6,
+      "hours": 2,
+      "design": 4,
+      "review": 3,
+      "total": 19
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "document references",
+      "quantities",
+      "price",
+      "policy",
+      "authority"
+    ],
+    "output": [
+      "candidate",
+      "hold",
+      "evidence",
+      "owner"
+    ],
+    "forbidden": [
+      "actual bill",
+      "send invoice",
+      "blind retry"
+    ],
+    "human_gate": "sales billing and finance authorized owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-fundamental-business-processes/understanding-billing-functions_a8a3c8d5-9ad5-4e81-ab36-4a550518137d",
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-sales-automation-and-analytics/using-sales-order-fulfillment-monitoring-and-operations-bkk-_bc5cf72d-0812-4352-a6d6-e5a8e4fa6513"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search excerpts",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "revision": 1,
+  "learning": {
+    "review": "明細間の相殺",
+    "trigger": "取引条件・抽出時点・版の更新時に明細別再検収",
+    "owner": "請求担当"
+  }
+}

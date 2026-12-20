@@ -1,0 +1,181 @@
+{
+  "unit_id": "V04-ASSET",
+  "volume_id": "V04",
+  "context": {
+    "purpose": "asset valuation and evidence",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "simplified straight line; not SAP or tax engine",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "asset class policy",
+    "cost eligibility",
+    "ready for use evidence",
+    "valuation area",
+    "migration date",
+    "approver",
+    "investment budget scope and owner",
+    "asset recognition unit",
+    "open commitment definition",
+    "settlement receiver evidence"
+  ],
+  "options": [
+    "capitalize candidate",
+    "expense candidate",
+    "hold policy or date",
+    "direct acquisition candidate",
+    "investment WBS and AuC candidate"
+  ],
+  "dependencies": [
+    "procurement",
+    "asset master",
+    "GL",
+    "cost center",
+    "migration",
+    "closing",
+    "investment project",
+    "settlement rules",
+    "budget and commitments"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "bind accounting policy",
+      "classify cost",
+      "calculate independent expectation",
+      "reconcile asset and ledger",
+      "readback after authorized execution",
+      "separate actual and remaining commitments",
+      "check approved capital versus expense",
+      "verify settlement per asset and period; unknown outcome hold"
+    ]
+  },
+  "deliverables": [
+    "asset design",
+    "cost classification",
+    "depreciation expectation",
+    "reconciliation",
+    "estimate",
+    "investment status sheet",
+    "settlement receiver design",
+    "AT01-AT08 test specification"
+  ],
+  "failure": [
+    "purchase date equals start date",
+    "unapproved capitalization",
+    "duplicate depreciation",
+    "aggregate only",
+    "count full PO and actual twice",
+    "capitalization of maintenance",
+    "correct total incorrect asset split",
+    "unknown settlement blindly retried"
+  ],
+  "verification": {
+    "equipment": 12000000,
+    "installation": 1200000,
+    "maintenance": 600000,
+    "months": 60,
+    "elapsed": 3,
+    "wrongElapsed": 4,
+    "expected": {
+      "cost": 13200000,
+      "monthly": 220000,
+      "accumulated": 660000,
+      "book": 12540000,
+      "wrong": 880000,
+      "difference": 220000
+    },
+    "estimate": {
+      "count": 6,
+      "hours": 2,
+      "policy": 4,
+      "review": 3,
+      "total": 19
+    },
+    "investment": {
+      "budget": 15000000,
+      "actualSep": 12800000,
+      "openSep": 1000000,
+      "poTotal": 13800000,
+      "actualOct": 13800000,
+      "capitalized": 13200000,
+      "expense": 600000,
+      "openOct": 0,
+      "expectedRemaining": 1200000,
+      "assetExpected": [
+        8000000,
+        5200000
+      ],
+      "assetWrong": [
+        6600000,
+        6600000
+      ],
+      "additionalOrder": 1500000,
+      "expectedOver": 300000,
+      "estimate": {
+        "impact": 4,
+        "patterns": 3,
+        "perPattern": 3,
+        "tests": 4,
+        "perTest": 2,
+        "review": 3,
+        "expected": 24
+      }
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "policy",
+      "asset data",
+      "evidence",
+      "authority"
+    ],
+    "output": [
+      "candidate",
+      "expected values",
+      "hold",
+      "owner"
+    ],
+    "forbidden": [
+      "asset posting",
+      "depreciation run",
+      "invent tax treatment",
+      "blind retry",
+      "treat budget candidate as approved",
+      "blind settlement retry"
+    ],
+    "human_gate": "authorized accounting and asset owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/asset-accounting-integration-aspects",
+      "https://learning.sap.com/courses/asset-accounting-year-end-closing-activities",
+      "https://learning.sap.com/courses/settings-for-asset-accounting",
+      "https://learning.sap.com/courses/asset-accounting-processes/understanding-the-asset-under-construction-process_d124520e-df6a-4e98-a08a-ac4f3c3f2c20"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search excerpts",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false,
+    "additional_source_check": {
+      "retrieved": "2026-12-15",
+      "scope": "public lesson body; no target tenant release or IDs verified"
+    }
+  },
+  "knowledge": {
+    "criteria": "approved accounting policy, ready-for-use evidence, budget basis, asset-level reconciliation",
+    "trigger": "new investment, partial delivery, change of receiver, uncertain settlement or closing",
+    "update": "accounting and investment owners confirm changes; invalidate affected design and tests; preserve case-specific scope",
+    "counterexample": "balanced journal and correct aggregate can conceal wrong asset split",
+    "learning": "record the source of recognition-unit changes, affected artifacts and independent checks"
+  },
+  "schema": "dan106-knowledge-unit/v1",
+  "chapter_id": "V04:04-asset-accounting-reconciliation",
+  "book_url": null,
+  "path_base": "volumes/v04",
+  "source_register": "volumes/v04/sources.md"
+}
