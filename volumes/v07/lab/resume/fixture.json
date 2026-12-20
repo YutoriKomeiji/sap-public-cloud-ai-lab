@@ -1,0 +1,152 @@
+{
+  "rows": [
+    [
+      "A",
+      "C01",
+      120,
+      "matched"
+    ],
+    [
+      "B",
+      "C01",
+      80,
+      "absent-final"
+    ],
+    [
+      "C",
+      "C02",
+      50,
+      "unsent"
+    ],
+    [
+      "D",
+      "C03",
+      70,
+      "unsent"
+    ]
+  ],
+  "masters": [
+    "C01",
+    "C03"
+  ],
+  "receipt": {
+    "id": "R20",
+    "line": "B",
+    "minute": 135,
+    "yen": 20
+  },
+  "cases": [
+    [
+      "initial",
+      {
+        "masters": [
+          "C01"
+        ],
+        "initial": true
+      },
+      "review:AB:200"
+    ],
+    [
+      "later",
+      {},
+      "candidate:BD:150"
+    ],
+    [
+      "timeout",
+      {
+        "state": "unknown"
+      },
+      "candidate:D:70"
+    ],
+    [
+      "pending",
+      {
+        "state": "pending"
+      },
+      "candidate:D:70"
+    ],
+    [
+      "master",
+      {
+        "masters": [
+          "C01"
+        ]
+      },
+      "candidate:B:80"
+    ],
+    [
+      "duplicate",
+      {
+        "duplicate": true
+      },
+      "hold:key"
+    ],
+    [
+      "missing",
+      {
+        "drop": true
+      },
+      "hold:key"
+    ],
+    [
+      "amount",
+      {
+        "shift": true
+      },
+      "hold:amount"
+    ],
+    [
+      "before",
+      {
+        "cut": 134
+      },
+      "80-20=60"
+    ],
+    [
+      "boundary",
+      {
+        "cut": 135
+      },
+      "60-0=60"
+    ],
+    [
+      "double",
+      {
+        "cut": 135,
+        "delta": [
+          "R20"
+        ]
+      },
+      "hold:duplicate"
+    ],
+    [
+      "gap",
+      {
+        "cut": 134,
+        "delta": []
+      },
+      "hold:missing"
+    ],
+    [
+      "wrong-id",
+      {
+        "cut": 134,
+        "delta": [
+          "R21"
+        ]
+      },
+      "hold:receipt"
+    ],
+    [
+      "twice",
+      {
+        "cut": 134,
+        "delta": [
+          "R20",
+          "R20"
+        ]
+      },
+      "hold:duplicate"
+    ]
+  ]
+}

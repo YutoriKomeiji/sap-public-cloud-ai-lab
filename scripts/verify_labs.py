@@ -35,6 +35,7 @@ SUITES = [
     (6, "qm", "volumes/v06/lab/qm/validate.mjs", [], "lines", 12),
     (6, "trace", "volumes/v06/lab/trace/validate.mjs", [], "lines", 12),
     (6, "p75", "volumes/v06/lab/p75/validate.mjs", [], "lines", 24),
+    (7, "resume", "volumes/v07/lab/resume/validate.mjs", [], "lines", 14),
 ]
 
 def checked_count(stdout, stderr, kind, expected):
@@ -78,8 +79,8 @@ def checked_count(stdout, stderr, kind, expected):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--through", type=int, choices=(3,4,5,6), default=6,
-                   help="Last volume to include (default: 6)")
+    p.add_argument("--through", type=int, choices=(3,4,5,6,7), default=7,
+                   help="Last volume to include (default: 7)")
     p.add_argument("--report", type=Path)
     args=p.parse_args()
     if not __debug__:
