@@ -1,0 +1,131 @@
+{
+  "unit_id": "V06-COST",
+  "volume_id": "V06",
+  "context": {
+    "purpose": "production cost evidence",
+    "country": "JP synthetic",
+    "release": "2608 reference; tenant unverified",
+    "scope": "3F0 reference; activation unverified",
+    "model": "independent variance decomposition",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "order status",
+    "cost basis",
+    "ledger",
+    "currency",
+    "quantity",
+    "settlement mode",
+    "authority"
+  ],
+  "options": [
+    "event-based candidate",
+    "manual settlement candidate",
+    "hold unknown mode"
+  ],
+  "dependencies": [
+    "BOM",
+    "routing",
+    "goods issue",
+    "confirmation",
+    "goods receipt",
+    "cost center",
+    "closing"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_candidates": [
+      "3F0",
+      "RSEBW",
+      "ORDMS",
+      "F7311"
+    ],
+    "steps": [
+      "verify configured mode",
+      "reconcile quantity and cost",
+      "compute independent expectation",
+      "readback accounting effects"
+    ]
+  },
+  "deliverables": [
+    "cost bridge",
+    "variance evidence",
+    "exception list",
+    "estimate"
+  ],
+  "failure": [
+    "legacy closing assumed",
+    "duplicate settlement",
+    "different valuation scope",
+    "unfinished order treated as final"
+  ],
+  "verification": {
+    "standard": {
+      "qty": 200,
+      "price": 300,
+      "hours": 10,
+      "rate": 4000
+    },
+    "actual": {
+      "qty": 210,
+      "price": 320,
+      "hours": 12,
+      "rate": 4000
+    },
+    "expected": {
+      "standard": 100000,
+      "actual": 115200,
+      "quantity": 3000,
+      "price": 4200,
+      "activity": 8000,
+      "total": 15200
+    },
+    "estimate": {
+      "count": 5,
+      "hours": 2,
+      "design": 5,
+      "review": 4,
+      "total": 19
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "order evidence",
+      "valuation",
+      "mode",
+      "authority"
+    ],
+    "output": [
+      "cost bridge",
+      "hold",
+      "recovery",
+      "owner"
+    ],
+    "forbidden": [
+      "post settlement",
+      "invent variance category",
+      "blind retry"
+    ],
+    "human_gate": "production accounting authorized owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/4032610758dc437089f0c28320eec93f/5298d94893d14aac8472fbc4ac1075ea.html",
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/4032610758dc437089f0c28320eec93f/1171ebffae444d9fa9072364aae1b070.html?version=2608.500",
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/4032610758dc437089f0c28320eec93f/1d675d7905ca4c2a9c0c75464f66a786.html?version=latest"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "2608 displayed official text",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "revision": 2,
+  "review_case": {
+    "trigger": "月末仕掛",
+    "expected": "数量価格の交互作用200円、仕掛控除後1180円/個",
+    "source": "04-production-cost-variance.md",
+    "owner": "原価管理",
+    "status": "synthetic"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "unit_id": "V06-VERSION",
+  "volume_id": "V06",
+  "revision": 1,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "release": null,
+    "country": "JP synthetic",
+    "scope": null,
+    "purpose": "設計変更と指図分割"
+  },
+  "intake": {
+    "owner": "生産管理",
+    "request": [
+      "変更通知",
+      "基準日",
+      "単位",
+      "払出履歴"
+    ],
+    "missing": "保留し、証拠の取得先と回答期限を記録"
+  },
+  "options": [
+    "候補一意なら版別展開、分割可否未決なら保留",
+    "既存マスタと業務運用を照合し、標準で足りない箇所だけ差分評価",
+    "根拠不足・競合時は保留"
+  ],
+  "dependencies": [
+    "V06-MRP-BOM",
+    "工場・品目・数量単位・抽出時点・承認版"
+  ],
+  "execution": {
+    "mode": "offline",
+    "write": false,
+    "formal_activity_ids": null,
+    "steps": [
+      "変更通知・基準日・単位・払出履歴",
+      "候補一意なら版別展開、分割可否未決なら保留",
+      "数量一致でも品目別差異を確認",
+      "対象版の適用条件と実機差分を担当者へ返す"
+    ]
+  },
+  "deliverables": [
+    "判断票と除外理由",
+    "変更前後の照合表",
+    "試験結果・未決・承認者",
+    "工数内訳は本文参照"
+  ],
+  "failure": [
+    "数量一致でも品目別差異を確認",
+    "結果不明は既存伝票・履歴・現物の照合まで再送しない"
+  ],
+  "verification": {
+    "fixture": "../lab/version/fixture.json",
+    "cases": [
+      "version-01",
+      "version-02",
+      "version-03",
+      "version-04",
+      "version-05",
+      "version-06",
+      "version-07",
+      "version-08",
+      "version-09",
+      "version-10"
+    ],
+    "schema": "月日整数630と701だけを対象。linesは[月日,個数]、versionsは[版,開始,終了,下限,上限,A,B,C,手順]。結果は[採用版,A,B,C]。overlapで競合版を追加。",
+    "hours": 19,
+    "owner": "生産管理"
+  },
+  "agent_contract": {
+    "input": [
+      "decision_id",
+      "revision",
+      "変更通知・基準日・単位・払出履歴",
+      "権限",
+      "対象版"
+    ],
+    "output": [
+      "根拠",
+      "候補",
+      "未決",
+      "影響先",
+      "再開条件"
+    ],
+    "forbidden": [
+      "SAP更新",
+      "外部送信",
+      "架空ID補完"
+    ],
+    "human_gate": [
+      "生産管理による判断",
+      "変更実行・再開"
+    ]
+  },
+  "knowledge": "数量一致でも品目別差異を確認",
+  "criteria": "候補一意なら版別展開、分割可否未決なら保留",
+  "retrieval": {
+    "trigger": "設計変更と指図分割",
+    "source": "75個の製造指図を月末に分けたら、なぜ部品が変わったのか"
+  },
+  "learning": "例外発生時に入力・判定・実績差を匿名化して同条件で再試験",
+  "update": {
+    "owner": "生産管理",
+    "trigger": "業務ルール、設備、データ定義、製品版変更で再検収"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/applying-business-processes-in-production-planning-and-manufacturing-operations/production-version_a243f1ee-fc0d-4bfc-b263-c251276ee9cf",
+      "https://learning.sap.com/courses/manage-production-orders-in-sap-s-4hana-manufacturing/analyzing-master-data-selection"
+    ],
+    "retrieved": "2026-12-20",
+    "actual_sap": false,
+    "independent_ai": false
+  }
+}

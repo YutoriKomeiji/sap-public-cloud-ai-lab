@@ -1,0 +1,59 @@
+{
+  "unit_id": "V06-P75",
+  "volume_id": "V06",
+  "context": {
+    "purpose": "製造完了から出荷判断へ",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null
+  },
+  "intake": [
+    "入庫明細",
+    "判定",
+    "転記",
+    "安全在庫",
+    "一括条件"
+  ],
+  "options": [
+    "照合",
+    "分納再検討",
+    "保留"
+  ],
+  "dependencies": [
+    "V06-QM",
+    "V05-WAREHOUSE"
+  ],
+  "execution": {
+    "mode": "offline",
+    "write": false
+  },
+  "deliverables": [
+    "時点別回答票",
+    "照合依頼",
+    "顧客回答案"
+  ],
+  "failure": [
+    "転記の二重加算",
+    "未承認出庫"
+  ],
+  "verification": {
+    "fixture": "../lab/p75/fixture.json",
+    "cases": 24,
+    "estimate": "24件各30分＋レビュー3時間＝15時間（仮定）"
+  },
+  "evidence": {
+    "type": "synthetic",
+    "actual_sap": false,
+    "independent_ai": false
+  },
+  "agent_contract": {
+    "input": "同時点の判定と転記",
+    "output": "供給候補・不足内訳・担当",
+    "forbidden": [
+      "出荷",
+      "再送",
+      "外部連絡"
+    ]
+  },
+  "learning": "安全在庫や拠点変更時に再検収"
+}

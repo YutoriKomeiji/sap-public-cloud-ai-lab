@@ -1,0 +1,131 @@
+{
+  "unit_id": "V06-CAPACITY",
+  "volume_id": "V06",
+  "context": {
+    "purpose": "capacity and confirmation reconciliation",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "single machine minute arithmetic",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "calendar",
+    "reservation",
+    "setup",
+    "cycle time",
+    "priority",
+    "yield",
+    "confirmation evidence"
+  ],
+  "options": [
+    "reschedule",
+    "approved alternate",
+    "hold release"
+  ],
+  "dependencies": [
+    "MRP",
+    "work center",
+    "routing",
+    "production order",
+    "inventory",
+    "costing"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity_candidate": "Define Confirmation Parameters",
+    "steps": [
+      "normalize minutes",
+      "calculate load",
+      "compare available",
+      "reconcile confirmation and goods movements"
+    ]
+  },
+  "deliverables": [
+    "load table",
+    "priority questions",
+    "confirmation ledger",
+    "estimate"
+  ],
+  "failure": [
+    "infinite capacity",
+    "yield conflation",
+    "duplicate movement",
+    "unapproved priority"
+  ],
+  "verification": {
+    "available": 480,
+    "reserved": 120,
+    "A": {
+      "qty": 60,
+      "setup": 60,
+      "cycle": 5
+    },
+    "B": {
+      "qty": 30,
+      "setup": 30,
+      "cycle": 4
+    },
+    "expected": {
+      "loadA": 360,
+      "loadB": 150,
+      "free": 360,
+      "over": 150
+    },
+    "actual": {
+      "planned": 60,
+      "good": 54,
+      "scrap": 3,
+      "processed": 57,
+      "unprocessed": 3,
+      "goodGap": 6
+    },
+    "estimate": {
+      "prep": 4,
+      "count": 6,
+      "hours": 1.5,
+      "review": 3,
+      "total": 16
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "capacity snapshot",
+      "order candidates",
+      "actual evidence",
+      "authority"
+    ],
+    "output": [
+      "load",
+      "gap",
+      "hold",
+      "next owner"
+    ],
+    "forbidden": [
+      "release order",
+      "post confirmation",
+      "post movement",
+      "blind retry"
+    ],
+    "human_gate": "planning and shop floor authorized owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-4hana-cloud-public-edition-manufacturing-production-planning/introducing-sap-s-4hana-cloud-public-edition-manufacturing_bd25e984-8fdd-4b90-b97d-d24ae4aa788f",
+      "https://learning.sap.com/courses/configuring-sap-s-4hana-cloud-public-edition-manufacturing-execution/configuring-confirmations-for-production-orders_d9c2d44d-4ae0-4b9e-8f92-60c67b883402"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search excerpts",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "revision": 2,
+  "review_case": {
+    "trigger": "段取変更",
+    "expected": "段取保持60、再段取48",
+    "source": "03-capacity-production-confirmation.md",
+    "owner": "班長",
+    "status": "synthetic"
+  }
+}

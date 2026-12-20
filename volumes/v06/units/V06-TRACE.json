@@ -1,0 +1,64 @@
+{
+  "unit_id": "V06-TRACE",
+  "volume_id": "V06",
+  "context": {
+    "purpose": "製造方式と追跡範囲",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null
+  },
+  "intake": [
+    "個体",
+    "原料切替",
+    "容器",
+    "滞留",
+    "混載"
+  ],
+  "options": [
+    "製造指図",
+    "プロセス指図",
+    "繰返生産"
+  ],
+  "dependencies": [
+    "V06-QM",
+    "V05-WAREHOUSE"
+  ],
+  "execution": {
+    "mode": "offline",
+    "write": false
+  },
+  "deliverables": [
+    "方式比較",
+    "対象範囲",
+    "未追跡出荷先",
+    "工数34時間の仮定"
+  ],
+  "failure": [
+    "境界不明",
+    "番号欠落",
+    "不良の誤控除"
+  ],
+  "verification": {
+    "fixture": "../lab/trace/fixture.json",
+    "cases": 12
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-manufacturing-execution/introducing-sap-s-4hana-cloud-public-edition-manufacturing_f3508f88-1b58-4e99-9f5e-44c13140396a"
+    ],
+    "level": "excerpt",
+    "actual_sap": false,
+    "independent_ai": false
+  },
+  "agent_contract": {
+    "input": "原料・個体対応と粒度",
+    "output": "調査対象数または保留理由",
+    "human_gate": "品質責任者",
+    "forbidden": [
+      "出荷解除",
+      "登録",
+      "無条件再送"
+    ]
+  },
+  "learning": "ラインや容器変更時に品質担当が境界を再検収"
+}

@@ -1,0 +1,183 @@
+{
+  "base": {
+    "total": 75,
+    "lines": [
+      [
+        630,
+        50
+      ],
+      [
+        701,
+        25
+      ]
+    ],
+    "unit": "EA",
+    "issued": false,
+    "versions": [
+      [
+        "L1",
+        101,
+        630,
+        51,
+        100,
+        2,
+        3,
+        0,
+        "R1"
+      ],
+      [
+        "S1",
+        101,
+        630,
+        1,
+        50,
+        2,
+        3,
+        0,
+        "R2"
+      ],
+      [
+        "S2",
+        701,
+        1231,
+        1,
+        50,
+        2,
+        2,
+        1,
+        "R3"
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "id": "version-01",
+      "patch": {},
+      "expected": [
+        "S1/S2",
+        150,
+        200,
+        25
+      ]
+    },
+    {
+      "id": "version-02",
+      "patch": {
+        "lines": [
+          [
+            630,
+            75
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        150,
+        225,
+        0
+      ]
+    },
+    {
+      "id": "version-03",
+      "patch": {
+        "total": 51,
+        "lines": [
+          [
+            630,
+            51
+          ]
+        ]
+      },
+      "expected": [
+        "L1",
+        102,
+        153,
+        0
+      ]
+    },
+    {
+      "id": "version-04",
+      "patch": {
+        "total": 51,
+        "lines": [
+          [
+            701,
+            51
+          ]
+        ]
+      },
+      "expected": "NO_VERSION"
+    },
+    {
+      "id": "version-05",
+      "patch": {
+        "total": 50,
+        "lines": [
+          [
+            630,
+            50
+          ]
+        ]
+      },
+      "expected": [
+        "S1",
+        100,
+        150,
+        0
+      ]
+    },
+    {
+      "id": "version-06",
+      "patch": {
+        "lines": [
+          [
+            630,
+            50
+          ],
+          [
+            701,
+            24
+          ]
+        ]
+      },
+      "expected": "TOTAL"
+    },
+    {
+      "id": "version-07",
+      "patch": {
+        "unit": "BOX"
+      },
+      "expected": "UNIT"
+    },
+    {
+      "id": "version-08",
+      "patch": {
+        "issued": true
+      },
+      "expected": "ISSUED"
+    },
+    {
+      "id": "version-09",
+      "patch": {
+        "overlap": true
+      },
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "version-10",
+      "patch": {
+        "lines": [
+          [
+            630,
+            75
+          ],
+          [
+            701,
+            0
+          ]
+        ]
+      },
+      "expected": "INPUT"
+    }
+  ]
+}

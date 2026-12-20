@@ -1,0 +1,115 @@
+{
+  "unit_id": "V06-MAINT",
+  "volume_id": "V06",
+  "revision": 1,
+  "context": {
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "release": null,
+    "country": "JP synthetic",
+    "scope": null,
+    "purpose": "保全後の残存能力"
+  },
+  "intake": {
+    "owner": "保全・生産管理",
+    "request": [
+      "設備対応",
+      "予約",
+      "確認時刻",
+      "再開判断"
+    ],
+    "missing": "保留し、証拠の取得先と回答期限を記録"
+  },
+  "options": [
+    "時間帯の和集合で控除し、再開未承認なら見通しのみ",
+    "既存マスタと業務運用を照合し、標準で足りない箇所だけ差分評価",
+    "根拠不足・競合時は保留"
+  ],
+  "dependencies": [
+    "V06-CAPACITY",
+    "工場・品目・数量単位・抽出時点・承認版"
+  ],
+  "execution": {
+    "mode": "offline",
+    "write": false,
+    "formal_activity_ids": null,
+    "steps": [
+      "設備対応・予約・確認時刻・再開判断",
+      "時間帯の和集合で控除し、再開未承認なら見通しのみ",
+      "重複時間と他指図の残負荷を分ける",
+      "対象版の適用条件と実機差分を担当者へ返す"
+    ]
+  },
+  "deliverables": [
+    "判断票と除外理由",
+    "変更前後の照合表",
+    "試験結果・未決・承認者",
+    "工数内訳は本文参照"
+  ],
+  "failure": [
+    "重複時間と他指図の残負荷を分ける",
+    "結果不明は既存伝票・履歴・現物の照合まで再送しない"
+  ],
+  "verification": {
+    "fixture": "../lab/maintenance/fixture.json",
+    "cases": [
+      "maintenance-01",
+      "maintenance-02",
+      "maintenance-03",
+      "maintenance-04",
+      "maintenance-05",
+      "maintenance-06",
+      "maintenance-07",
+      "maintenance-08",
+      "maintenance-09",
+      "maintenance-10"
+    ],
+    "schema": "時刻は当日0時からの分、intervalsは開始を含み終了を含まない。結果は[追加個数,計画可否]。PLANも実行許可を意味しない。",
+    "hours": 26,
+    "owner": "保全・生産管理"
+  },
+  "agent_contract": {
+    "input": [
+      "decision_id",
+      "revision",
+      "設備対応・予約・確認時刻・再開判断",
+      "権限",
+      "対象版"
+    ],
+    "output": [
+      "根拠",
+      "候補",
+      "未決",
+      "影響先",
+      "再開条件"
+    ],
+    "forbidden": [
+      "SAP更新",
+      "外部送信",
+      "架空ID補完"
+    ],
+    "human_gate": [
+      "保全・生産管理による判断",
+      "変更実行・再開"
+    ]
+  },
+  "knowledge": "重複時間と他指図の残負荷を分ける",
+  "criteria": "時間帯の和集合で控除し、再開未承認なら見通しのみ",
+  "retrieval": {
+    "trigger": "保全後の残存能力",
+    "source": "修理は終わった。今日あと何個作れるか――設備保全と生産計画"
+  },
+  "learning": "例外発生時に入力・判定・実績差を匿名化して同条件で再試験",
+  "update": {
+    "owner": "保全・生産管理",
+    "trigger": "業務ルール、設備、データ定義、製品版変更で再検収"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-asset-management/planning-and-approving-maintenance_da03cb70-7173-43ed-9af1-a20fda3dea76",
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-asset-management/executing-and-completing-maintenance_e7679799-5339-4ae9-8357-a9f59ef07ffd"
+    ],
+    "retrieved": "2026-12-20",
+    "actual_sap": false,
+    "independent_ai": false
+  }
+}

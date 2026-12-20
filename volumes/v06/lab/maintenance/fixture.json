@@ -1,0 +1,164 @@
+{
+  "base": {
+    "now": 780,
+    "intervals": [
+      [
+        600,
+        720
+      ],
+      [
+        660,
+        780
+      ],
+      [
+        780,
+        840
+      ]
+    ],
+    "cycle": 5,
+    "approved": true,
+    "mapped": true,
+    "unknown": false
+  },
+  "cases": [
+    {
+      "id": "maintenance-01",
+      "patch": {},
+      "expected": [
+        24,
+        "PLAN"
+      ]
+    },
+    {
+      "id": "maintenance-02",
+      "patch": {
+        "now": 480
+      },
+      "expected": [
+        48,
+        "PLAN"
+      ]
+    },
+    {
+      "id": "maintenance-03",
+      "patch": {
+        "approved": false
+      },
+      "expected": [
+        24,
+        "HOLD"
+      ]
+    },
+    {
+      "id": "maintenance-04",
+      "patch": {
+        "intervals": [
+          [
+            600,
+            720
+          ],
+          [
+            660,
+            780
+          ],
+          [
+            780,
+            840
+          ],
+          [
+            840,
+            900
+          ]
+        ]
+      },
+      "expected": [
+        12,
+        "PLAN"
+      ]
+    },
+    {
+      "id": "maintenance-05",
+      "patch": {
+        "intervals": [
+          [
+            600,
+            720
+          ],
+          [
+            660,
+            780
+          ],
+          [
+            660,
+            780
+          ],
+          [
+            780,
+            840
+          ]
+        ]
+      },
+      "expected": [
+        24,
+        "PLAN"
+      ]
+    },
+    {
+      "id": "maintenance-06",
+      "patch": {
+        "intervals": [
+          [
+            660,
+            870
+          ]
+        ]
+      },
+      "expected": [
+        18,
+        "PLAN"
+      ]
+    },
+    {
+      "id": "maintenance-07",
+      "patch": {
+        "mapped": false
+      },
+      "expected": "MAPPING"
+    },
+    {
+      "id": "maintenance-08",
+      "patch": {
+        "unknown": true
+      },
+      "expected": "RECONCILE"
+    },
+    {
+      "id": "maintenance-09",
+      "patch": {
+        "now": 950,
+        "intervals": [
+          [
+            952,
+            957
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        "PLAN"
+      ]
+    },
+    {
+      "id": "maintenance-10",
+      "patch": {
+        "intervals": [
+          [
+            900,
+            890
+          ]
+        ]
+      },
+      "expected": "INPUT"
+    }
+  ]
+}

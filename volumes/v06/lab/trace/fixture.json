@@ -1,0 +1,121 @@
+{
+  "base": {
+    "records": [
+      [
+        1,
+        120,
+        "M1",
+        8
+      ],
+      [
+        121,
+        160,
+        "M1",
+        9
+      ],
+      [
+        161,
+        240,
+        "M2",
+        9
+      ]
+    ],
+    "target": "M2",
+    "level": "serial",
+    "unknown": false,
+    "carry": false,
+    "defects": 0
+  },
+  "cases": [
+    [
+      {},
+      80
+    ],
+    [
+      {
+        "level": "hour"
+      },
+      120
+    ],
+    [
+      {
+        "level": "shift"
+      },
+      240
+    ],
+    [
+      {
+        "carry": true
+      },
+      "BOUNDARY"
+    ],
+    [
+      {
+        "defects": 5
+      },
+      80
+    ],
+    [
+      {
+        "defects": 81
+      },
+      "INPUT"
+    ],
+    [
+      {
+        "unknown": true
+      },
+      "RECONCILE"
+    ],
+    [
+      {
+        "target": "M3"
+      },
+      "UNKNOWN_BATCH"
+    ],
+    [
+      {
+        "records": [
+          [
+            1,
+            160,
+            "M1",
+            8
+          ],
+          [
+            160,
+            240,
+            "M2",
+            9
+          ]
+        ]
+      },
+      "TRACE"
+    ],
+    [
+      {
+        "records": [
+          [
+            1,
+            239,
+            "M2",
+            9
+          ]
+        ]
+      },
+      "TRACE"
+    ],
+    [
+      {
+        "target": "M1"
+      },
+      160
+    ],
+    [
+      {
+        "level": "day"
+      },
+      "INPUT"
+    ]
+  ]
+}

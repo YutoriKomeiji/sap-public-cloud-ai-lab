@@ -1,0 +1,147 @@
+{
+  "unit_id": "V06-MULTIBOM",
+  "volume_id": "V06",
+  "context": {
+    "purpose": "multilevel component reconciliation",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "single period simplified BOM",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "BOM version",
+    "plant",
+    "segment",
+    "unit",
+    "inventory eligibility",
+    "validity",
+    "capacity"
+  ],
+  "options": [
+    "aggregate shared requirements",
+    "hold invalid graph",
+    "separate segments"
+  ],
+  "dependencies": [
+    "material",
+    "BOM",
+    "production version",
+    "inventory",
+    "MRP",
+    "purchasing"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "check graph",
+      "net intermediate",
+      "aggregate dependent demand",
+      "net shared stock once",
+      "validate capacity separately"
+    ]
+  },
+  "deliverables": [
+    "explosion table",
+    "shortage report",
+    "exception list",
+    "estimate"
+  ],
+  "failure": [
+    "double stock consumption",
+    "gross instead of net intermediate",
+    "cycle",
+    "unknown unit"
+  ],
+  "verification": {
+    "demand": {
+      "A": 10,
+      "B": 8
+    },
+    "edges": [
+      [
+        "A",
+        "S",
+        2
+      ],
+      [
+        "A",
+        "C",
+        1
+      ],
+      [
+        "B",
+        "S",
+        1
+      ],
+      [
+        "B",
+        "C",
+        3
+      ],
+      [
+        "S",
+        "C",
+        2
+      ]
+    ],
+    "stock": {
+      "S": 8,
+      "C": 20
+    },
+    "expected": {
+      "grossS": 28,
+      "netS": 20,
+      "directC": 34,
+      "grossC": 74,
+      "netC": 54
+    },
+    "estimate": {
+      "analysis": 5,
+      "count": 6,
+      "hours": 1.5,
+      "review": 3,
+      "total": 17
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "demand",
+      "validated graph",
+      "inventory scope",
+      "revision"
+    ],
+    "output": [
+      "gross",
+      "net",
+      "hold",
+      "evidence"
+    ],
+    "forbidden": [
+      "order release",
+      "purchase order",
+      "master change",
+      "blind retry"
+    ],
+    "human_gate": "authorized planning and purchasing owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-4hana-cloud-public-edition-manufacturing-production-planning/outlining-program-planning_be612648-050c-4353-a60a-808b38c67c5a"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search excerpts",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "revision": 2,
+  "review_case": {
+    "trigger": "在庫制約",
+    "expected": "A先行のC不足14または30。S転用不可3で週不足60",
+    "source": "02-multilevel-bom-shared-parts.md",
+    "owner": "資材計画",
+    "status": "synthetic"
+  }
+}

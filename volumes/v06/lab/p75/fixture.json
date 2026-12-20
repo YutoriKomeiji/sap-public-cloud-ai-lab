@@ -1,0 +1,202 @@
+{
+  "base": {
+    "demand": 100,
+    "stock": 20,
+    "inbound": 10,
+    "safety": 5,
+    "common": 8,
+    "minutes": 360,
+    "setups": 1,
+    "used": 210,
+    "price": 320,
+    "hours": 12,
+    "passed": 68,
+    "posted": 60,
+    "unknown": false
+  },
+  "cases": [
+    [
+      "mrp",
+      {},
+      75
+    ],
+    [
+      "mrp",
+      {
+        "inbound": 0
+      },
+      85
+    ],
+    [
+      "mrp",
+      {
+        "demand": 140
+      },
+      115
+    ],
+    [
+      "mrp",
+      {
+        "stock": 110
+      },
+      0
+    ],
+    [
+      "bom",
+      {},
+      54
+    ],
+    [
+      "bom",
+      {
+        "common": 5
+      },
+      60
+    ],
+    [
+      "bom",
+      {
+        "common": 0
+      },
+      70
+    ],
+    [
+      "bom",
+      {
+        "common": 30
+      },
+      14
+    ],
+    [
+      "capacity",
+      {},
+      60
+    ],
+    [
+      "capacity",
+      {
+        "setups": 2
+      },
+      48
+    ],
+    [
+      "capacity",
+      {
+        "minutes": 59
+      },
+      0
+    ],
+    [
+      "capacity",
+      {
+        "minutes": 365
+      },
+      61
+    ],
+    [
+      "cost",
+      {},
+      15200
+    ],
+    [
+      "cost",
+      {
+        "used": 200,
+        "price": 300,
+        "hours": 10
+      },
+      0
+    ],
+    [
+      "cost",
+      {
+        "price": 300
+      },
+      11000
+    ],
+    [
+      "cost",
+      {
+        "used": 190,
+        "price": 300,
+        "hours": 10
+      },
+      -3000
+    ],
+    [
+      "ship",
+      {},
+      [
+        75,
+        60,
+        8,
+        15
+      ]
+    ],
+    [
+      "ship",
+      {
+        "posted": 68
+      },
+      [
+        75,
+        68,
+        0,
+        7
+      ]
+    ],
+    [
+      "ship",
+      {
+        "posted": 69
+      },
+      "HOLD"
+    ],
+    [
+      "ship",
+      {
+        "unknown": true
+      },
+      "RECONCILE"
+    ],
+    [
+      "ship",
+      {
+        "passed": 75,
+        "posted": 75
+      },
+      [
+        75,
+        75,
+        0,
+        0
+      ]
+    ],
+    [
+      "ship",
+      {
+        "passed": null
+      },
+      "INPUT"
+    ],
+    [
+      "ship",
+      {
+        "stock": 25
+      },
+      [
+        70,
+        60,
+        8,
+        10
+      ]
+    ],
+    [
+      "ship",
+      {
+        "passed": 76
+      },
+      "HOLD"
+    ]
+  ]
+}

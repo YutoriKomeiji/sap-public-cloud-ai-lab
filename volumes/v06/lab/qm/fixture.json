@@ -1,0 +1,131 @@
+{
+  "rows": [
+    {
+      "id": "A",
+      "received": 60,
+      "approved": 50,
+      "rejected": 5,
+      "pending": 5,
+      "posted": 40,
+      "isolated": 5,
+      "inspection": 15
+    },
+    {
+      "id": "B",
+      "received": 40,
+      "approved": 30,
+      "rejected": 5,
+      "pending": 5,
+      "posted": 30,
+      "isolated": 5,
+      "inspection": 5
+    }
+  ],
+  "cases": [
+    [
+      {},
+      [
+        70,
+        5,
+        10
+      ]
+    ],
+    [
+      {
+        "batch": "B",
+        "need": 35
+      },
+      [
+        30,
+        5,
+        0
+      ]
+    ],
+    [
+      {
+        "batch": "A"
+      },
+      [
+        40,
+        35,
+        10
+      ]
+    ],
+    [
+      {
+        "delta": {
+          "posted": 50,
+          "inspection": 5
+        }
+      },
+      [
+        80,
+        0,
+        0
+      ]
+    ],
+    [
+      {
+        "delta": {
+          "inspection": 14
+        }
+      },
+      "BALANCE"
+    ],
+    [
+      {
+        "delta": {
+          "approved": 49
+        }
+      },
+      "BALANCE"
+    ],
+    [
+      {
+        "delta": {
+          "id": "B"
+        }
+      },
+      "DUPLICATE"
+    ],
+    [
+      {
+        "delta": {
+          "posted": 35,
+          "inspection": 20
+        },
+        "second": {
+          "posted": 35,
+          "inspection": 0
+        }
+      },
+      "OVER"
+    ],
+    [
+      {
+        "unknown": true
+      },
+      "RECONCILE"
+    ],
+    [
+      {
+        "batch": "C"
+      },
+      "MISSING"
+    ],
+    [
+      {
+        "delta": {
+          "pending": null
+        }
+      },
+      "INPUT"
+    ],
+    [
+      {
+        "need": 0
+      },
+      "INPUT"
+    ]
+  ]
+}

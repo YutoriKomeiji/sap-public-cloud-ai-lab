@@ -1,0 +1,133 @@
+{
+  "unit_id": "V06-MRP-BOM",
+  "volume_id": "V06",
+  "context": {
+    "purpose": "demand and component plan inspection",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "single-period netting, not SAP MRP",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "demand origin",
+    "eligible stock",
+    "receipt dates",
+    "BOM validity",
+    "lot size",
+    "capacity"
+  ],
+  "options": [
+    "plan candidate",
+    "late receipt alternative",
+    "hold invalid input"
+  ],
+  "dependencies": [
+    "material",
+    "BOM",
+    "routing",
+    "work center",
+    "production version",
+    "inventory",
+    "costing"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "deduplicate demand",
+      "check units and validity",
+      "net finished goods",
+      "explode components",
+      "round procurement",
+      "review capacity separately"
+    ]
+  },
+  "deliverables": [
+    "planning table",
+    "exception list",
+    "test plan",
+    "estimate"
+  ],
+  "failure": [
+    "double demand",
+    "expired BOM",
+    "late receipt counted",
+    "capacity conflated"
+  ],
+  "verification": {
+    "demand": 100,
+    "stock": 20,
+    "receipt": 10,
+    "safety": 5,
+    "finished": 75,
+    "a": {
+      "factor": 2,
+      "stock": 70,
+      "receipt": 30,
+      "lot": 20,
+      "gross": 150,
+      "shortage": 50,
+      "order": 60,
+      "lateShortage": 80
+    },
+    "b": {
+      "factor": 3,
+      "stock": 200,
+      "receipt": 0,
+      "gross": 225,
+      "shortage": 25
+    },
+    "estimate": {
+      "prep": 4,
+      "count": 5,
+      "hours": 1.5,
+      "review": 3,
+      "total": 14.5
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "demand IDs",
+      "quantity",
+      "units",
+      "date",
+      "master revision",
+      "stock eligibility"
+    ],
+    "output": [
+      "net",
+      "gross",
+      "shortage",
+      "candidate",
+      "hold",
+      "owner"
+    ],
+    "forbidden": [
+      "release order",
+      "purchase order",
+      "master write",
+      "blind retry"
+    ],
+    "human_gate": "planning and purchasing/production authorized owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-4hana-cloud-public-edition-manufacturing-production-planning/outlining-program-planning_be612648-050c-4353-a60a-808b38c67c5a",
+      "https://learning.sap.com/courses/applying-business-processes-in-production-planning-and-manufacturing-operations/production-version_a243f1ee-fc0d-4bfc-b263-c251276ee9cf"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search snippets",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "revision": 2,
+  "review_case": {
+    "trigger": "納期分割",
+    "expected": "月25・金50。40純増時は週115",
+    "source": "01-demand-mrp-bom.md",
+    "owner": "生産管理",
+    "status": "synthetic"
+  }
+}
