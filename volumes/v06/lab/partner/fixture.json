@@ -1,0 +1,175 @@
+{
+  "base": {
+    "sent": 120,
+    "unused": 10,
+    "wip": 12,
+    "scrap": 6,
+    "accepted": 80,
+    "inspection": 8,
+    "transit": 4,
+    "target": 110,
+    "yieldPct": 90,
+    "original": 3,
+    "substitute": 8,
+    "approvedLimit": 4,
+    "approved": false,
+    "sameCut": true
+  },
+  "cases": [
+    [
+      "base",
+      {},
+      [
+        30,
+        24,
+        6,
+        7,
+        4
+      ]
+    ],
+    [
+      "permit",
+      {
+        "approved": true
+      },
+      [
+        30,
+        24,
+        6,
+        7,
+        0
+      ]
+    ],
+    [
+      "limit",
+      {
+        "approved": true,
+        "approvedLimit": 2
+      },
+      [
+        30,
+        24,
+        6,
+        7,
+        2
+      ]
+    ],
+    [
+      "stock",
+      {
+        "approved": true,
+        "substitute": 1
+      },
+      [
+        30,
+        24,
+        6,
+        7,
+        3
+      ]
+    ],
+    [
+      "received",
+      {
+        "transit": 0,
+        "inspection": 12
+      },
+      [
+        30,
+        24,
+        6,
+        7,
+        4
+      ]
+    ],
+    [
+      "released",
+      {
+        "inspection": 0,
+        "accepted": 88
+      },
+      [
+        22,
+        16,
+        6,
+        7,
+        4
+      ]
+    ],
+    [
+      "loss",
+      {
+        "inspection": 6,
+        "scrap": 8
+      },
+      [
+        30,
+        22,
+        8,
+        9,
+        6
+      ]
+    ],
+    [
+      "perfect",
+      {
+        "yieldPct": 100
+      },
+      [
+        30,
+        24,
+        6,
+        6,
+        3
+      ]
+    ],
+    [
+      "covered",
+      {
+        "target": 80
+      },
+      [
+        0,
+        24,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "missing",
+      {
+        "transit": 0
+      },
+      "hold:balance"
+    ],
+    [
+      "duplicate",
+      {
+        "inspection": 12
+      },
+      "hold:balance"
+    ],
+    [
+      "late",
+      {
+        "sameCut": false
+      },
+      "hold:cutoff"
+    ],
+    [
+      "unknown",
+      {
+        "yieldPct": null
+      },
+      "hold:input"
+    ],
+    [
+      "negative",
+      {
+        "unused": -1
+      },
+      "hold:input"
+    ]
+  ]
+}

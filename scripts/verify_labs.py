@@ -34,6 +34,7 @@ SUITES = [
     (6, "maintenance", "volumes/v06/lab/maintenance/validate.mjs", [], "lines", 10),
     (6, "qm", "volumes/v06/lab/qm/validate.mjs", [], "lines", 12),
     (6, "trace", "volumes/v06/lab/trace/validate.mjs", [], "lines", 12),
+    (6, "partner", "volumes/v06/lab/partner/validate.mjs", [], "lines", 14),
     (6, "p75", "volumes/v06/lab/p75/validate.mjs", [], "lines", 24),
     (7, "resume", "volumes/v07/lab/resume/validate.mjs", [], "lines", 14),
     (7, "reconcile", "volumes/v07/lab/reconcile/validate.mjs", [], "lines", 16),

@@ -4,6 +4,7 @@ SAP非公式の合成演習。Node.js 18以上で各フォルダに移動し、n
 
 | 実習 | 内容 | 検査数 |
 | --- | --- | ---: |
+| [partner](lab/partner/README.md) | 外注先の数量照合と代替材 | 14 |
 | [p75](lab/p75/README.md) | 計画・部品・能力・原価と総合照合 | 24 |
 | [version](lab/version/README.md) | 生産バージョン | 10 |
 | [maintenance](lab/maintenance/README.md) | 保全と残存能力 | 10 |
