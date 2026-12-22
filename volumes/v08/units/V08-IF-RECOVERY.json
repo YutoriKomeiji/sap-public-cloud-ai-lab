@@ -1,0 +1,160 @@
+{
+  "unit_id": "V08-IF-RECOVERY",
+  "volume_id": "V08",
+  "context": {
+    "purpose": "API effect reconciliation",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "independent interface ledger, not SAP idempotency",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "operation scope",
+    "external key grain",
+    "payload revision",
+    "readback coverage",
+    "pending effects",
+    "authorization"
+  ],
+  "options": [
+    "standard",
+    "released API",
+    "approved extension",
+    "hold"
+  ],
+  "dependencies": [
+    "communication scenario",
+    "API contract",
+    "auth",
+    "order",
+    "warehouse",
+    "finance"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "bind key and payload",
+      "classify result",
+      "read back independent effect",
+      "route repair",
+      "revalidate authority"
+    ]
+  },
+  "deliverables": [
+    "mapping",
+    "effect ledger",
+    "recovery plan",
+    "estimate"
+  ],
+  "failure": [
+    "HTTP success treated as transaction proof",
+    "blind retry",
+    "unknown search treated as absence"
+  ],
+  "verification": {
+    "cases": [
+      {
+        "count": 1,
+        "match": true,
+        "complete": true,
+        "pending": false,
+        "expected": "reconciled",
+        "response": "success"
+      },
+      {
+        "count": 1,
+        "match": true,
+        "complete": true,
+        "pending": false,
+        "expected": "reconciled",
+        "response": "timeout"
+      },
+      {
+        "count": null,
+        "match": false,
+        "complete": false,
+        "pending": null,
+        "expected": "hold"
+      },
+      {
+        "count": 0,
+        "match": false,
+        "complete": true,
+        "pending": false,
+        "expected": "retry_candidate"
+      },
+      {
+        "count": 2,
+        "match": false,
+        "complete": true,
+        "pending": false,
+        "expected": "repair"
+      },
+      {
+        "count": 0,
+        "match": false,
+        "complete": true,
+        "pending": true,
+        "expected": "hold"
+      },
+      {
+        "count": 1,
+        "match": false,
+        "complete": true,
+        "pending": false,
+        "expected": "repair"
+      }
+    ],
+    "estimate": {
+      "analysis": 6,
+      "design": 4,
+      "count": 5,
+      "hours": 2,
+      "review": 3,
+      "total": 23
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "attempt",
+      "scope",
+      "readback",
+      "key",
+      "revision",
+      "authority"
+    ],
+    "output": [
+      "effect state",
+      "candidate",
+      "evidence",
+      "owner",
+      "resume"
+    ],
+    "forbidden": [
+      "call real API",
+      "blind retry",
+      "delete",
+      "credential export"
+    ],
+    "human_gate": "approved integration and business owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-4hana-cloud-public-edition/setting-up-an-sap-best-practices-integration-in-sap-4hana-cloud-public-edition_dead9d77-e318-46b6-b571-ba2e70cc3889",
+      "https://learning.sap.com/courses/commerce-and-s4hana-integration-foundations/examining-the-functions-of-sap-s-4hana-cloud-apis-for-the-integration_dd7cfbbd-6ff4-450a-9d2d-4cb803aee269"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search snippets",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "revision": 2,
+  "exercise": {
+    "prompt": "E-41 初版24個の応答待ちに第2版12個を受け付けた。",
+    "review": "初版の遅延成功で変更依頼を閉じない。",
+    "scope": "synthetic only"
+  }
+}

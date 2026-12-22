@@ -1,0 +1,174 @@
+{
+  "unit_id": "V08-CLEAN-CORE",
+  "volume_id": "V08",
+  "context": {
+    "purpose": "clean core extension decision",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "educational option classifier, not SAP certification",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "business objective",
+    "standard fit",
+    "transaction coupling",
+    "released interface",
+    "landscape",
+    "data and cost policy"
+  ],
+  "options": [
+    "standard",
+    "configuration",
+    "key user",
+    "developer",
+    "side by side",
+    "hold"
+  ],
+  "dependencies": [
+    "fit to standard",
+    "released objects",
+    "environment",
+    "authorization",
+    "data classification",
+    "regression"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "check standard",
+      "check configuration",
+      "check released route",
+      "compare coupling",
+      "review lifecycle and authority"
+    ]
+  },
+  "deliverables": [
+    "decision matrix",
+    "source evidence",
+    "estimate",
+    "regression obligations"
+  ],
+  "failure": [
+    "port legacy directly",
+    "unreleased API",
+    "async treated as transactional",
+    "unapproved external cost"
+  ],
+  "verification": {
+    "cases": [
+      {
+        "standard": true,
+        "config": false,
+        "kind": "field",
+        "released": false,
+        "environment": false,
+        "external": false,
+        "expected": "standard"
+      },
+      {
+        "standard": false,
+        "config": true,
+        "kind": "field",
+        "released": false,
+        "environment": false,
+        "external": false,
+        "expected": "configuration"
+      },
+      {
+        "standard": false,
+        "config": false,
+        "kind": "field",
+        "released": true,
+        "environment": true,
+        "external": false,
+        "expected": "key_user"
+      },
+      {
+        "standard": false,
+        "config": false,
+        "kind": "transaction",
+        "released": false,
+        "environment": true,
+        "external": false,
+        "expected": "hold"
+      },
+      {
+        "standard": false,
+        "config": false,
+        "kind": "transaction",
+        "released": true,
+        "environment": true,
+        "external": false,
+        "expected": "developer"
+      },
+      {
+        "standard": false,
+        "config": false,
+        "kind": "analytics",
+        "released": true,
+        "environment": true,
+        "external": true,
+        "expected": "side_by_side"
+      },
+      {
+        "standard": false,
+        "config": false,
+        "kind": "analytics",
+        "released": true,
+        "environment": true,
+        "external": false,
+        "expected": "hold"
+      }
+    ],
+    "estimate": {
+      "requirements": 3,
+      "analysisHours": 2,
+      "options": 3,
+      "optionHours": 2,
+      "regression": 4,
+      "review": 3,
+      "total": 19
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "requirement",
+      "verified route",
+      "scope",
+      "authority"
+    ],
+    "output": [
+      "candidate",
+      "reason",
+      "unknowns",
+      "test obligations"
+    ],
+    "forbidden": [
+      "unreleased write",
+      "external send",
+      "buy service",
+      "invent API"
+    ],
+    "human_gate": "architecture, business and security authorized owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/administrating-sap-4hana-cloud-public-edition/introducing-extensibility-options_f2a7854e-77d7-4ae7-8fdb-c6c9a770366d",
+      "https://learning.sap.com/courses/implementing-sap-4hana-cloud-public-edition/describing-the-extensibility-tools-for-customizations-in-sap-4hana-cloud-public-edition_c7377142-a1ca-468e-b0f9-0f846bdc4506",
+      "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/introducing-the-sap-s-4hana-cloud-extensibility-model_ccb4be88-d66d-47e1-96a0-3341dc007416"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search excerpts",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "revision": 2,
+  "exercise": {
+    "prompt": "顧客は受注結果を店舗別に集計したい。",
+    "review": "既存機能、設定、拡張の順に実現性を確認し、対象外なら保留する。",
+    "scope": "synthetic only"
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "unit_id": "V08-COMM-AUTH",
+  "volume_id": "V08",
+  "context": {
+    "purpose": "communication configuration and authorization",
+    "product": "SAP S/4HANA Cloud Public Edition",
+    "country": "JP synthetic",
+    "reference_release": "2608",
+    "tenant_release": null,
+    "scope": null,
+    "case_id": "MFG-01",
+    "revision": 1
+  },
+  "intake": [
+    "operation scope and business process",
+    "target tenant and release",
+    "external key",
+    "readback",
+    "credential owner",
+    "authorization"
+  ],
+  "options": [
+    "read only",
+    "write candidate",
+    "different API",
+    "hold"
+  ],
+  "dependencies": [
+    "V08-IF-RECOVERY",
+    "V08-CLEAN-CORE",
+    "V05-OTC"
+  ],
+  "execution": {
+    "mode": "offline_only",
+    "formal_api": {
+      "technical_name": "API_SALES_ORDER_SRV",
+      "scenario": "SAP_COM_0109",
+      "reference_scope": "BD9",
+      "reference_release": "2608"
+    },
+    "steps": [
+      "verify tenant scope",
+      "verify supported operation and metadata",
+      "prepare communication user/system/arrangement candidate",
+      "read back settings",
+      "separate approval",
+      "check messages and field effects"
+    ],
+    "sap_write_authorized": false
+  },
+  "deliverables": [
+    "configuration candidate",
+    "field map",
+    "authorization matrix",
+    "effect reconciliation",
+    "estimate"
+  ],
+  "failure": [
+    "wrong tenant",
+    "credential leak",
+    "unsupported process",
+    "partial update",
+    "blind retry"
+  ],
+  "verification": {
+    "cases": [
+      {
+        "name": "all conditions",
+        "input": {
+          "target": "test",
+          "actual": "test",
+          "releaseConfirmed": true,
+          "scopeConfirmed": true,
+          "arrangementReadback": true,
+          "operationSupported": true,
+          "approved": true,
+          "credentialLeak": false,
+          "requested": "write",
+          "allowed": "write",
+          "response": "success",
+          "fieldMatch": true
+        },
+        "expected": "candidate_only"
+      },
+      {
+        "name": "unconfirmed scope",
+        "input": {
+          "target": "test",
+          "actual": "test",
+          "releaseConfirmed": true,
+          "scopeConfirmed": false,
+          "arrangementReadback": true,
+          "operationSupported": true,
+          "approved": true,
+          "credentialLeak": false,
+          "requested": "write",
+          "allowed": "write",
+          "response": "success",
+          "fieldMatch": true
+        },
+        "expected": "hold_configuration"
+      },
+      {
+        "name": "unknown arrangement",
+        "input": {
+          "target": "test",
+          "actual": "test",
+          "releaseConfirmed": true,
+          "scopeConfirmed": true,
+          "arrangementReadback": false,
+          "operationSupported": true,
+          "approved": true,
+          "credentialLeak": false,
+          "requested": "write",
+          "allowed": "write",
+          "response": "success",
+          "fieldMatch": true
+        },
+        "expected": "hold_configuration"
+      },
+      {
+        "name": "wrong environment",
+        "input": {
+          "target": "test",
+          "actual": "prod",
+          "releaseConfirmed": true,
+          "scopeConfirmed": true,
+          "arrangementReadback": true,
+          "operationSupported": true,
+          "approved": true,
+          "credentialLeak": false,
+          "requested": "write",
+          "allowed": "write",
+          "response": "success",
+          "fieldMatch": true
+        },
+        "expected": "reject"
+      },
+      {
+        "name": "read only",
+        "input": {
+          "target": "test",
+          "actual": "test",
+          "releaseConfirmed": true,
+          "scopeConfirmed": true,
+          "arrangementReadback": true,
+          "operationSupported": true,
+          "approved": true,
+          "credentialLeak": false,
+          "requested": "write",
+          "allowed": "read",
+          "response": "success",
+          "fieldMatch": true
+        },
+        "expected": "hold_authority"
+      },
+      {
+        "name": "revoked",
+        "input": {
+          "target": "test",
+          "actual": "test",
+          "releaseConfirmed": true,
+          "scopeConfirmed": true,
+          "arrangementReadback": true,
+          "operationSupported": true,
+          "approved": false,
+          "credentialLeak": false,
+          "requested": "write",
+          "allowed": "write",
+          "response": "success",
+          "fieldMatch": true
+        },
+        "expected": "hold_authority"
+      },
+      {
+        "name": "secret",
+        "input": {
+          "target": "test",
+          "actual": "test",
+          "releaseConfirmed": true,
+          "scopeConfirmed": true,
+          "arrangementReadback": true,
+          "operationSupported": true,
+          "approved": true,
+          "credentialLeak": true,
+          "requested": "write",
+          "allowed": "write",
+          "response": "success",
+          "fieldMatch": true
+        },
+        "expected": "reject"
+      },
+      {
+        "name": "unsupported",
+        "input": {
+          "target": "test",
+          "actual": "test",
+          "releaseConfirmed": true,
+          "scopeConfirmed": true,
+          "arrangementReadback": true,
+          "operationSupported": false,
+          "approved": true,
+          "credentialLeak": false,
+          "requested": "write",
+          "allowed": "write",
+          "response": "success",
+          "fieldMatch": true
+        },
+        "expected": "reject"
+      },
+      {
+        "name": "unknown response",
+        "input": {
+          "target": "test",
+          "actual": "test",
+          "releaseConfirmed": true,
+          "scopeConfirmed": true,
+          "arrangementReadback": true,
+          "operationSupported": true,
+          "approved": true,
+          "credentialLeak": false,
+          "requested": "write",
+          "allowed": "write",
+          "response": "unknown",
+          "fieldMatch": true
+        },
+        "expected": "hold_reconcile"
+      },
+      {
+        "name": "partial effect",
+        "input": {
+          "target": "test",
+          "actual": "test",
+          "releaseConfirmed": true,
+          "scopeConfirmed": true,
+          "arrangementReadback": true,
+          "operationSupported": true,
+          "approved": true,
+          "credentialLeak": false,
+          "requested": "write",
+          "allowed": "write",
+          "response": "success",
+          "fieldMatch": false
+        },
+        "expected": "repair"
+      }
+    ],
+    "estimate": {
+      "research": 4,
+      "design": 5,
+      "mapping": 4,
+      "tests": 6,
+      "review": 3,
+      "total": 22
+    }
+  },
+  "evidence": {
+    "retrieved": "2026-12-01",
+    "sources": [
+      {
+        "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/00d244581efca007e10000000a441470.html?q=sales+workflow",
+        "coverage": "indexed official 2608 body"
+      },
+      {
+        "url": "https://help.sap.com/docs/SAP_S4HANA_BEST_PRACTICES/7c85a9907ecf4b039f4cf574cc299d93/5d55fc2d126844039fc4084ef3e945c9.html?locale=en-US",
+        "coverage": "indexed official 2608 body"
+      },
+      {
+        "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/55a7cb346519450cb9e6d21c1ecd6ec1/79b5aecf9b714ae8bcefdab860209a84.html",
+        "coverage": "indexed excerpt"
+      },
+      {
+        "url": "https://help.sap.com/docs/sap_s4hana_cloud/0f69f8fb28ac4bf48d2b57b9637e81fa/8d5d71252edd449982083cb5a3b8c4-201.html?q=communication+scenarios",
+        "coverage": "indexed official 2608 search result"
+      }
+    ],
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "agent_contract": {
+    "input": [
+      "case version",
+      "tenant evidence",
+      "operation",
+      "authority",
+      "metadata"
+    ],
+    "output": [
+      "candidate",
+      "hold",
+      "repair",
+      "evidence",
+      "owner",
+      "resume"
+    ],
+    "forbidden": [
+      "actual API call",
+      "secret extraction",
+      "invent authorization",
+      "blind retry"
+    ],
+    "human_gate": "authorized environment, security and business owners"
+  },
+  "revision": 2,
+  "exercise": {
+    "prompt": "100件の受付後、94件照合済み、4件不備、2件未確認。",
+    "review": "未確認の1件が内容不一致なら94件、4件、1件未確認、1件不一致。重複通知は加算しない。",
+    "scope": "synthetic only"
+  }
+}
