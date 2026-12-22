@@ -1,0 +1,131 @@
+{
+  "unit_id": "V07-POSTCHECK",
+  "volume_id": "V07",
+  "context": {
+    "purpose": "post-migration reconciliation by business key",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "independent keyed comparison",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "cutover snapshot",
+    "mapping revision",
+    "target scope",
+    "key and unit",
+    "post-load movements",
+    "evidence"
+  ],
+  "options": [
+    "accept comparison",
+    "hold incomparable",
+    "repair scoped rows"
+  ],
+  "dependencies": [
+    "V07-MIG-MAP",
+    "V07-MIG-DEP",
+    "V04-ASSET",
+    "V09-CUTOVER"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_app_candidate": "Migrate Your Data - Migration Cockpit",
+    "steps": [
+      "freeze snapshot",
+      "verify comparable scope",
+      "compare keyed rows",
+      "route differences",
+      "reconcile correction"
+    ]
+  },
+  "deliverables": [
+    "reconciliation matrix",
+    "difference ledger",
+    "repair plan",
+    "estimate"
+  ],
+  "failure": [
+    "success count equals acceptance",
+    "aggregate cancellation",
+    "mixed timestamps",
+    "blind full reload"
+  ],
+  "verification": {
+    "stock": {
+      "source": {
+        "A": 60,
+        "B": 40
+      },
+      "target": {
+        "A": 50,
+        "B": 50
+      },
+      "expectedDiff": {
+        "A": -10,
+        "B": 10
+      }
+    },
+    "ar": {
+      "source": {
+        "X": 120000,
+        "Y": 80000
+      },
+      "target": {
+        "X": 100000,
+        "Y": 100000
+      },
+      "expectedDiff": {
+        "X": -20000,
+        "Y": 20000
+      }
+    },
+    "estimate": {
+      "count": 5,
+      "hours": 2,
+      "design": 4,
+      "review": 4,
+      "total": 18
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "snapshots",
+      "keys",
+      "units",
+      "mapping",
+      "authority"
+    ],
+    "output": [
+      "differences",
+      "hold",
+      "owner",
+      "resume"
+    ],
+    "forbidden": [
+      "actual load",
+      "overwrite",
+      "blind reload"
+    ],
+    "human_gate": "migration and business data owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/dc93398a61044ab68a5830219e75fa1f.html",
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/0d1045ac50ad427e8a124699f2cc2cb5.html",
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/672733a85a824bb6a86449daa1082d10.html?locale=en-us"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search excerpts",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "revision": 2,
+  "practice": {
+    "prompt": "工場間で差が相殺されるなら移行を承認してよいですか。",
+    "acceptance": "Aは10個不足、Bは10個超過。絶対差20個を移動量に使わない。対象時点をそろえて出荷影響を確認。",
+    "recheck": "取引再開後は前後の入出庫を特定し、基準時点に戻せない場合は照合を保留する。",
+    "lab": "lab/reconcile"
+  }
+}

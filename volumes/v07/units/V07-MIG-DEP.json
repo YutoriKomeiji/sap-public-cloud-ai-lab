@@ -1,0 +1,185 @@
+{
+  "unit_id": "V07-MIG-DEP",
+  "volume_id": "V07",
+  "context": {
+    "purpose": "migration prerequisites and partial effect",
+    "country": "JP synthetic",
+    "release": "2602.500 profit center reference only",
+    "scope": null,
+    "model": "independent dependency graph",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "object version",
+    "technical predecessors",
+    "business mapping",
+    "target key",
+    "snapshot",
+    "owner"
+  ],
+  "options": [
+    "prepare eligible rows",
+    "hold unknown",
+    "repair failed"
+  ],
+  "dependencies": [
+    "organization",
+    "business partner",
+    "material",
+    "open items",
+    "stock",
+    "closing"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity_candidate": "Migrate Your Data - Migration Cockpit",
+    "steps": [
+      "validate graph",
+      "bind target scope",
+      "classify row effect",
+      "route dependent rows",
+      "reconcile before retry"
+    ]
+  },
+  "deliverables": [
+    "dependency graph",
+    "row ledger",
+    "resume plan",
+    "estimate"
+  ],
+  "failure": [
+    "job complete equals all success",
+    "unknown effect treated as failure",
+    "fake reference",
+    "blind retry"
+  ],
+  "verification": {
+    "nodes": {
+      "ORG": [],
+      "BP": [
+        "ORG"
+      ],
+      "MAT": [
+        "ORG"
+      ],
+      "AR": [
+        "BP"
+      ],
+      "STOCK": [
+        "MAT"
+      ],
+      "CLOSE": [
+        "AR",
+        "STOCK"
+      ]
+    },
+    "master": {
+      "C01": "verified",
+      "C02": "failed",
+      "C03": "unknown"
+    },
+    "items": [
+      {
+        "key": "C01",
+        "amount": 120
+      },
+      {
+        "key": "C01",
+        "amount": 80
+      },
+      {
+        "key": "C02",
+        "amount": 50
+      },
+      {
+        "key": "C03",
+        "amount": 70
+      }
+    ],
+    "expected": {
+      "eligible": 2,
+      "eligibleAmount": 200,
+      "hold": 2,
+      "holdAmount": 120
+    },
+    "estimate": {
+      "design": 4,
+      "count": 6,
+      "hours": 1,
+      "exercise": 4,
+      "review": 3,
+      "total": 17
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "graph",
+      "object version",
+      "row evidence",
+      "authority"
+    ],
+    "output": [
+      "eligible candidates",
+      "hold",
+      "evidence",
+      "resume"
+    ],
+    "forbidden": [
+      "actual migration",
+      "overwrite",
+      "delete",
+      "blind retry"
+    ],
+    "human_gate": "migration and data owners"
+  },
+  "evidence": {
+    "sources": [
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/af2f6672319d4fafb0a4592bec8c0c50.html",
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/121b34742a904d10bca907bbf2fd5617.html",
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/e355dd7f9b374496abc3573bda7348ef.html?locale=en-US&state=PRODUCTION&version=2602.500"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search excerpts",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "revision": 3,
+  "restart_case": {
+    "currency": "JPY",
+    "verified": 120,
+    "candidate": [
+      80,
+      70
+    ],
+    "hold": 50,
+    "total": 320,
+    "receipt": 20,
+    "open_after_receipt": 60,
+    "rule": "基準時点を固定し入金は一度だけ反映。検索不能時は再送しない",
+    "status": "synthetic"
+  },
+  "practice": {
+    "prompt": "得意先を移行済みなら、そのまま未回収明細を全件送れますか。",
+    "acceptance": "得意先の対象組織と各請求の処理結果を別々に確認。調査対象200円、追加照合後の候補150円、入金反映後の候補130円を区別する。",
+    "recheck": "対象組織、処理結果、差分の基準時刻のいずれかが変わったら旧一覧を保留する。",
+    "lab": "lab/resume"
+  },
+  "object_selection": {
+    "approach": "Staging Table",
+    "candidates": [
+      "Customer / CUSTOMER_2",
+      "Customer - extend existing record by new org levels",
+      "FI - Accounts receivable open item / OPEN_ITEM_AR"
+    ],
+    "contrast": "Direct Transfer - SAP ERP",
+    "sources": [
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/b251af240d9c41e9b9baf94603b9491a.html",
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/b127a62235874379bd4f8fbaf1cea619.html",
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/c633ded541d44facae2a4938fd3c2e3c.html",
+      "https://help.sap.com/docs/SAP_S4HANA_CLOUD/d5699934e7004d048c4801b552f3b013/a839bb462b024fcfb3ca06eb41d17abd.html"
+    ],
+    "checked": "2026-12-22 SAP Help excerpts only",
+    "tenant_verified": false
+  }
+}

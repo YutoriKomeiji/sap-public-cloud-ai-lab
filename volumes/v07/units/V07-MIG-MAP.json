@@ -1,0 +1,146 @@
+{
+  "unit_id": "V07-MIG-MAP",
+  "volume_id": "V07",
+  "context": {
+    "purpose": "migration mapping and reconciliation",
+    "country": "JP synthetic",
+    "release": null,
+    "scope": null,
+    "model": "independent fixture, not SAP template",
+    "product": "SAP S/4HANA Cloud Public Edition"
+  },
+  "intake": [
+    "legacy screen meaning",
+    "leading zero",
+    "unit by material",
+    "key grain",
+    "cutover timestamp",
+    "data owner"
+  ],
+  "options": [
+    "candidate",
+    "hold unknown conversion",
+    "hold entire duplicate group"
+  ],
+  "dependencies": [
+    "mapping approval",
+    "target master",
+    "target key",
+    "migration object",
+    "reconciliation"
+  ],
+  "execution": {
+    "mode": "offline",
+    "formal_activity": null,
+    "steps": [
+      "preserve strings",
+      "map units",
+      "detect source and target key collisions",
+      "classify all rows",
+      "prepare post-load reconciliation"
+    ]
+  },
+  "deliverables": [
+    "mapping contract",
+    "row decision table",
+    "reconciliation plan",
+    "estimate"
+  ],
+  "failure": [
+    "numeric coercion",
+    "unit guess",
+    "merge duplicate",
+    "blind retry"
+  ],
+  "verification": {
+    "rows": [
+      {
+        "material": "000123",
+        "site": "A",
+        "qty": 2,
+        "unit": "BOX",
+        "state": "usable"
+      },
+      {
+        "material": "000124",
+        "site": "A",
+        "qty": 7,
+        "unit": "EA",
+        "state": "usable"
+      },
+      {
+        "material": "000123",
+        "site": "B",
+        "qty": 3,
+        "unit": "PACK",
+        "state": "usable"
+      },
+      {
+        "material": "000123",
+        "site": "A",
+        "qty": 1,
+        "unit": "EA",
+        "state": "usable"
+      }
+    ],
+    "factor": {
+      "000123:BOX": 6
+    },
+    "expected": {
+      "candidate": 1,
+      "hold": 3,
+      "qty": 7
+    },
+    "estimate": {
+      "fields": 8,
+      "fieldHours": 0.5,
+      "rules": 3,
+      "ruleHours": 1,
+      "tests": 5,
+      "testHours": 1,
+      "review": 2,
+      "total": 14
+    }
+  },
+  "agent_contract": {
+    "input": [
+      "source rows",
+      "approved map",
+      "units",
+      "target key",
+      "decision revision"
+    ],
+    "output": [
+      "row status",
+      "candidate rows",
+      "hold reason",
+      "totals",
+      "owner"
+    ],
+    "forbidden": [
+      "guess mapping",
+      "load SAP",
+      "delete",
+      "blind retry"
+    ],
+    "human_gate": "data owner and authorized migration lead"
+  },
+  "evidence": {
+    "sources": [
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/migrating-data-to-sap-s-4hana-cloud-public-edition-with-local-templates_d46f2417-0824-4596-9da0-319ef99e562e",
+      "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/introducing-the-sap-s-4hana-migration-cockpit_ca4ff972-d855-448b-a69a-42b2501d6ea7"
+    ],
+    "retrieved": "2026-11-30",
+    "scope": "official search snippets",
+    "synthetic": true,
+    "actual_sap": false,
+    "separate_ai": false
+  },
+  "revision": 2,
+  "practice": {
+    "prompt": "元の4行のうち、先頭2行だけ取り込む案を判定してください。",
+    "acceptance": "1行目は4行目とキーが重なる。先頭だけ選ばず両方保留。2行目の7EAだけが候補。",
+    "recheck": "換算表の版、品目コードの桁数、集約単位のいずれかが変わったら再計算する。",
+    "lab": "lab/reconcile"
+  }
+}
