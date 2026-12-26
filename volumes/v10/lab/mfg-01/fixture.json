@@ -1,0 +1,61 @@
+{
+  "case_id": "MFG-01",
+  "revision": 1,
+  "environment": "synthetic_only",
+  "currency": "JPY",
+  "quantity_unit": "EA",
+  "company": "青葉精機",
+  "execution": {
+    "allowed": "offline_only",
+    "sap_write_authorized": false
+  },
+  "configuration": {
+    "tenant_release": null,
+    "scope_ids": null,
+    "accounting_entries": null
+  },
+  "inputs": {
+    "demand": 75,
+    "opening_finished": 0,
+    "production": 100,
+    "bom": 2,
+    "opening_material": 140,
+    "receipt": 60,
+    "consumption": 200,
+    "manufactured": 100,
+    "accepted": 80,
+    "rejected": 10,
+    "pending": 10,
+    "available": 70,
+    "isolated": 10,
+    "inspection": 20,
+    "issued": 70,
+    "price": 3000,
+    "prior_billed_qty": 0,
+    "payment": 150000
+  },
+  "evidence": {
+    "receipt": "confirmed",
+    "consumption": "confirmed",
+    "manufacture": "confirmed",
+    "quality_transfer": "confirmed",
+    "issue": "confirmed",
+    "invoice": "confirmed",
+    "payment_allocation": "confirmed"
+  },
+  "decision": {
+    "id": "MFG-D-PARTIAL",
+    "revision": 1,
+    "owner": "fictional-sales-owner",
+    "status": "approved_for_mock",
+    "billing_basis": "issued_quantity"
+  },
+  "expected": {
+    "required_material": 200,
+    "remaining_material": 0,
+    "remaining_demand": 5,
+    "billing_candidate": 210000,
+    "receivable": 60000,
+    "remaining_finished": 30
+  }
+}
