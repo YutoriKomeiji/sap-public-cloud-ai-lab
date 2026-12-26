@@ -1,0 +1,350 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "revision",
+    "environment",
+    "currency",
+    "quantity_unit",
+    "company",
+    "execution",
+    "configuration",
+    "inputs",
+    "evidence",
+    "decision",
+    "expected"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "const": "MFG-01"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "const": 1
+    },
+    "environment": {
+      "type": "string",
+      "const": "synthetic_only"
+    },
+    "currency": {
+      "type": "string",
+      "const": "JPY"
+    },
+    "quantity_unit": {
+      "type": "string",
+      "const": "EA"
+    },
+    "company": {
+      "type": "string"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed",
+        "sap_write_authorized"
+      ],
+      "properties": {
+        "allowed": {
+          "type": "string",
+          "const": "offline_only"
+        },
+        "sap_write_authorized": {
+          "type": "boolean",
+          "const": false
+        }
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_release",
+        "scope_ids",
+        "accounting_entries"
+      ],
+      "properties": {
+        "tenant_release": {
+          "type": "null"
+        },
+        "scope_ids": {
+          "type": "null"
+        },
+        "accounting_entries": {
+          "type": "null"
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "demand",
+        "opening_finished",
+        "production",
+        "bom",
+        "opening_material",
+        "receipt",
+        "consumption",
+        "manufactured",
+        "accepted",
+        "rejected",
+        "pending",
+        "available",
+        "isolated",
+        "inspection",
+        "issued",
+        "price",
+        "prior_billed_qty",
+        "payment"
+      ],
+      "properties": {
+        "demand": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "opening_finished": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "production": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "bom": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "opening_material": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "receipt": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "consumption": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "manufactured": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "accepted": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "rejected": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "pending": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "available": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "isolated": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "inspection": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "issued": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "price": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prior_billed_qty": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "payment": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt",
+        "consumption",
+        "manufacture",
+        "quality_transfer",
+        "issue",
+        "invoice",
+        "payment_allocation"
+      ],
+      "properties": {
+        "receipt": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_confirmed"
+          ]
+        },
+        "consumption": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_confirmed"
+          ]
+        },
+        "manufacture": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_confirmed"
+          ]
+        },
+        "quality_transfer": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_confirmed"
+          ]
+        },
+        "issue": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_confirmed"
+          ]
+        },
+        "invoice": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_confirmed"
+          ]
+        },
+        "payment_allocation": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unknown",
+            "not_confirmed"
+          ]
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "owner",
+        "status",
+        "billing_basis"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "owner": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "approved_for_mock",
+            "revoked",
+            "unresolved"
+          ]
+        },
+        "billing_basis": {
+          "type": "string"
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_material",
+        "remaining_material",
+        "remaining_demand",
+        "billing_candidate",
+        "receivable",
+        "remaining_finished"
+      ],
+      "properties": {
+        "required_material": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "remaining_material": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "remaining_demand": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "billing_candidate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "receivable": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "remaining_finished": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
