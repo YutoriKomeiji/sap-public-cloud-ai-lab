@@ -1,0 +1,120 @@
+{
+  "case_id": "MFG-01",
+  "revision": 1,
+  "environment": "synthetic_only",
+  "decisions": [
+    {
+      "id": "MFG-D-PARTIAL",
+      "revision": 1,
+      "owner": "fictional-sales-owner",
+      "status": "approved_for_mock",
+      "billing_basis": "issued_quantity"
+    },
+    {
+      "id": "MFG-D-ORG",
+      "revision": 1,
+      "owner": "fictional-project-owner",
+      "status": "synthetic_assumption",
+      "value": "国内一法人・一工場"
+    },
+    {
+      "id": "MFG-D-VALUATION",
+      "revision": 1,
+      "owner": "fictional-finance-owner",
+      "status": "unresolved",
+      "value": null
+    }
+  ],
+  "artifacts": [
+    {
+      "volume": "V01",
+      "deliverable": "environment and delegated authority",
+      "decision_id": "MFG-D-ORG",
+      "revision": 1,
+      "status": "not_started",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "volume": "V02",
+      "deliverable": "Fit decision, WBS, exclusions",
+      "decision_id": "MFG-D-ORG",
+      "revision": 1,
+      "status": "not_started",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "volume": "V03",
+      "deliverable": "organization and configuration candidates",
+      "decision_id": "MFG-D-ORG",
+      "revision": 1,
+      "status": "not_started",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "volume": "V04",
+      "deliverable": "invoice/payment reconciliation; valuation unresolved",
+      "decision_id": "MFG-D-VALUATION",
+      "revision": 1,
+      "status": "not_started",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "volume": "V05",
+      "deliverable": "receipt/issue/billing reconciliation",
+      "decision_id": "MFG-D-PARTIAL",
+      "revision": 1,
+      "status": "not_started",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "volume": "V06",
+      "deliverable": "BOM/production/quality reconciliation",
+      "decision_id": "MFG-D-ORG",
+      "revision": 1,
+      "status": "not_started",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "volume": "V07",
+      "deliverable": "mapping, migration opening balance",
+      "decision_id": "MFG-D-ORG",
+      "revision": 1,
+      "status": "not_started",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "volume": "V08",
+      "deliverable": "interface contract and unknown-effect recovery",
+      "decision_id": "MFG-D-PARTIAL",
+      "revision": 1,
+      "status": "not_started",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "volume": "V09",
+      "deliverable": "acceptance, incident and resume",
+      "decision_id": "MFG-D-PARTIAL",
+      "revision": 1,
+      "status": "not_started",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "volume": "V10",
+      "deliverable": "integrated handoff and residual obligations",
+      "decision_id": "MFG-D-PARTIAL",
+      "revision": 1,
+      "status": "not_started",
+      "evidence": [],
+      "owner": null
+    }
+  ]
+}
